@@ -1,3 +1,4 @@
+38.20261128 switch from Instantiate to constructor
 37.20261128 clean up objects when removed or destroyed
 36.20261128 some outlines of objects
 35.20261128 make render layers work

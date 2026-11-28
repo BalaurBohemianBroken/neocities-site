@@ -17,10 +17,6 @@ class BActivity extends BMOH {
     
     // See SetEnabled
     enabled = true;
-
-    static Instantiate() {
-        
-    }
     
     // == Events == //
     
@@ -49,5 +45,4 @@ class BActivity extends BMOH {
         
     }
 }
-
 customElements.define("b-activity", BActivity);

@@ -1,12 +1,10 @@
 // TODO: Double click on card to flip it and reveal more info. This should not be explained to the player.
 class BCard extends BMOH {
-    static _prefab = Helpers.ElementFromString(
-        `<b-card style="display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute; transform: translate(-50%, -50%);">
+    static _innerHTML = `
         <div class="CardArt" style="width: 100%; justify-content: center; align-content: center; display: grid; grid-template: 30px 30px/30px 30px; gap: 5px; border-radius: 10px 10px 0 0; background-color: #1d0d36; padding: 10px;"></div>
         <div class="CardNameContainer" style="width: 100%; display: flex; align-items: center; justify-content: center;">
             <p class="CardName" style="font-size: var(--text-mid);">INSIGHT</p>
-        </div>
-    </b-card>`);
+        </div>`;
     
     static artHeight = 90;
     static nameHeight = 40;
@@ -73,29 +71,30 @@ class BCard extends BMOH {
     dragOffset = [0, 0];
     draggingFunction = null;
     disposition = [];
-
-    static Instantiate(card_name, parent, position, disposition = []) {
-        let card = BCard._prefab.cloneNode(true);
+    
+    constructor(card_name, parent, position, disposition = []) {
+        super();
+        this.style.cssText = `display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute; transform: translate(-50%, -50%);`;
+        this.innerHTML = BCard._innerHTML;
         // Child elements don't exist unless I append to the parent first. Dunno why.
-        parent.appendChild(card);
-        
-        card.addEventListener("pointerdown", card.PointerDown);
-        card.addEventListener("pointerup", card.PointerUp);
-        card.name = card_name;
-        card.position = position;
-        card.AddDispositions(disposition);
-        
-        card.collider = new Collider(card, BCard.width, BCard.height, "Card");
-        card.collider.onCollide.add(card.OnCollide.bind(card));
-        card.renderController = new RenderController(card, "Card")
-        
-        card.updateInstance = card.Update.bind(card);
-        MOH.updateEvents.add(card.updateInstance);
+        parent.appendChild(this);
 
-        card.style.width = BCard.width + "px";
-        card.cardArt_e.style.height = BCard.artHeight + "px";
-        card.cardNameContainer_e.style.height = BCard.nameHeight + "px";
-        return card;
+        this.addEventListener("pointerdown", this.PointerDown);
+        this.addEventListener("pointerup", this.PointerUp);
+        this.name = card_name;
+        this.position = position;
+        this.AddDispositions(disposition);
+
+        this.collider = new Collider(this, BCard.width, BCard.height, "Card");
+        this.collider.onCollide.add(this.OnCollide.bind(this));
+        this.renderController = new RenderController(this, "Card")
+
+        this.updateInstance = this.Update.bind(this);
+        MOH.updateEvents.add(this.updateInstance);
+
+        this.style.width = BCard.width + "px";
+        this.cardArt_e.style.height = BCard.artHeight + "px";
+        this.cardNameContainer_e.style.height = BCard.nameHeight + "px";
     }
     
     disconnectedCallback() {

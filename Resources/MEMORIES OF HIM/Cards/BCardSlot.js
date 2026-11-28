@@ -1,9 +1,4 @@
 class BCardSlot extends BMOH {
-    static _prefab = Helpers.ElementFromString(`
-    <b-card-slot>
-        
-    </b-card-slot>`);
-
     static _border_thickness = 2;
 
     static get width() {
@@ -36,17 +31,13 @@ class BCardSlot extends BMOH {
     collider = null;
     grabbedCard = null;
 
-    static Instantiate(parent, position) {
-        let card_slot = BCardSlot._prefab.cloneNode(true);
-        parent.appendChild(card_slot);
-        card_slot.position = position;
-        card_slot.collider = new Collider(card_slot, BCardSlot.width, BCardSlot.height, "CardSlot");
-        card_slot.collider.onCollide.add(card_slot.OnCollide.bind(card_slot))
-        return card_slot;
-    }
-
-    constructor() {
+    constructor(parent, position) {
         super();
+        parent.appendChild(this);
+        this.position = position;
+        this.collider = new Collider(this, BCardSlot.width, BCardSlot.height, "CardSlot");
+        this.collider.onCollide.add(this.OnCollide.bind(this))
+        return this;
     }
 
     connectedCallback() {

@@ -1,0 +1,3 @@
+class Fatigue extends BCard {
+    
+}

@@ -99,15 +99,15 @@ class MOH {
     }
     
     SpawnCard() {
-        BCardSlot.Instantiate(this.playArea_e, this.spawnZone_e.spawnPositions[0]);
+        new BCardSlot(this.playArea_e, this.spawnZone_e.spawnPositions[0]);
         let d = new Longing();
         let d2 = new Insight();
-        BCard.Instantiate("DESPAIR", this.playArea_e, this.spawnZone_e.spawnPositions[1], [d, new Insight(),new Longing(),new Insight()]);
-        BCard.Instantiate("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
-        BCard.Instantiate("PASSION", this.playArea_e, this.spawnZone_e.spawnPositions[3], [new Longing()]);
+        new BCard("DESPAIR", this.playArea_e, this.spawnZone_e.spawnPositions[1], [d, new Insight(),new Longing(),new Insight()]);
+        new BCard("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
+        new BCard("PASSION", this.playArea_e, this.spawnZone_e.spawnPositions[3], [new Longing()]);
         d.exhausted = true;
         d2.exhausted = true;
-        BActivityOption.Instantiate(this.actionOptions_e);
+        new BActivityOption(this.actionOptions_e);
     }
 
     static EClockTriggers = {
