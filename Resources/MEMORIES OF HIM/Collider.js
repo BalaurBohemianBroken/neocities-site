@@ -1,3 +1,4 @@
+// Could split some of this off into a CollisionLayer class.
 class Collider extends BMOH {
     static eLayerName = {
         "Card": 0,
@@ -66,6 +67,16 @@ class Collider extends BMOH {
 
         this.style.display = "none";
         this.parent.appendChild(this);
+    }
+    
+    disconnectedCallback() {
+        this.Destroy();
+    }
+    
+    Destroy() {
+        Collider.allColliders.delete(this);
+        Collider.collisionLayers[this.layer_i].delete(this);
+        this.remove();
     }
 
     IsColliding(other) {

@@ -1,3 +1,4 @@
+// TODO: Double click on card to flip it and reveal more info. This should not be explained to the player.
 class BCard extends BMOH {
     static _prefab = Helpers.ElementFromString(
         `<b-card style="display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute; transform: translate(-50%, -50%);">
@@ -73,16 +74,6 @@ class BCard extends BMOH {
     draggingFunction = null;
     disposition = [];
 
-    constructor() {
-        super();
-    }
-
-    connectedCallback() {
-        this.style.width = BCard.width + "px";
-        this.cardArt_e.style.height = BCard.artHeight + "px";
-        this.cardNameContainer_e.style.height = BCard.nameHeight + "px";
-    }
-
     static Instantiate(card_name, parent, position, disposition = []) {
         let card = BCard._prefab.cloneNode(true);
         // Child elements don't exist unless I append to the parent first. Dunno why.
@@ -100,7 +91,34 @@ class BCard extends BMOH {
         
         card.updateInstance = card.Update.bind(card);
         MOH.updateEvents.add(card.updateInstance);
+
+        card.style.width = BCard.width + "px";
+        card.cardArt_e.style.height = BCard.artHeight + "px";
+        card.cardNameContainer_e.style.height = BCard.nameHeight + "px";
         return card;
+    }
+    
+    disconnectedCallback() {
+        this.Destroy();
+    }
+    
+    Destroy() {
+        this.remove();
+        try {
+            this.collider.Destroy();
+        } catch (e) {
+            console.warn(e);
+        }
+        try {
+            this.renderController.Destroy();
+        } catch (e) {
+            console.warn(e);
+        }
+        try {
+            MOH.updateEvents.delete(this.updateInstance);
+        } catch (e) {
+            console.warn(e);
+        }
     }
     
     Update() {

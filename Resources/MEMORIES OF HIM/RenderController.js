@@ -76,4 +76,10 @@ class RenderController {
         this._layer = RenderLayer.layers[layer_name];
         this._layer.Add(this);
     }
+    
+    Destroy() {
+        if (this._layer != null) {
+            this._layer.Remove(this);
+        }
+    }
 }

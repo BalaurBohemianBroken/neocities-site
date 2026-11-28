@@ -1,15 +1,4 @@
 class BMOH extends HTMLElement {
-    constructor() {
-        super();
-    }
-
-    connectedCallback() {
-
-    }
-
-    disconnectedCallback() {
-
-    }
 }
 
 class BSpawnZone extends BMOH {
