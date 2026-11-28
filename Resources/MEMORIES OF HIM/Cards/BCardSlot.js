@@ -32,8 +32,7 @@ class BCardSlot extends BMOH {
     set y(value) {
         this.style.top = value + "px";
     }
-
-    update_instance = null;
+    
     collider = null;
     grabbedCard = null;
 
@@ -59,37 +58,6 @@ class BCardSlot extends BMOH {
         this.style.border = `${BCardSlot._border_thickness}px solid #261e57`;
         this.style.backgroundColor = "#1d0d36";
         this.style.position = "absolute";
-    }
-    
-    Update() {
-        if (this.pullingCard) {
-            // Move card towards this point
-            let delta = this.position.Subtract(this.grabbedCard.position);
-            let distance = delta.Magnitude();
-            let speed_mult = Math.min(distance / this.grabRadiusSlow, 1);
-            let speed = this.grabMaxSpeed * speed_mult;
-            speed = Math.max(this.grabMinSpeed, speed) * MOH.deltaS;
-            let distance_to_move = Math.min(speed, distance);
-            let move_vector = delta.Normalize().Multiply(distance_to_move);
-            this.grabbedCard.position = this.grabbedCard.position.Add(move_vector);
-            
-            if (this.position.Subtract(this.grabbedCard.position).Magnitude() === 0) {
-                this.pullingCard = false;
-                this.grabbedCard.beingGrabbed = false;
-            }
-        }
-    }
-    
-    GrabCard(card) {
-        if (this.grabbedCard !== null)
-            return;
-        
-        // Lock the card to prevent other things from taking it
-        this.grabbedCard = card;
-        card.OnCardSlotGrab(this);
-        this.pullingCard = true;
-        
-        // TODO: sfx for grabbing
     }
     
     OnCollide(other) {

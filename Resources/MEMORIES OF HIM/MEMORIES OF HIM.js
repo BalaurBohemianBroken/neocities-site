@@ -138,8 +138,8 @@ scripts_required = [
     "/Resources/GenericScripts/Vector2.js",
 
     "/Resources/MEMORIES OF HIM/b-prefabs.js",
-    "/Resources/MEMORIES OF HIM/BCard.js",
-    "/Resources/MEMORIES OF HIM/BCardSlot.js",
+    "/Resources/MEMORIES OF HIM/Cards/BCard.js",
+    "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
     "/Resources/MEMORIES OF HIM/BDisposition.js",
     "/Resources/MEMORIES OF HIM/Collider.js",
     "/Resources/MEMORIES OF HIM/RenderController.js",

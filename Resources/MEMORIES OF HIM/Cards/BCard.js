@@ -161,6 +161,8 @@ class BCard extends BMOH {
         this.inCardSlot = card_slot;
         this.moveTarget = card_slot.position;
         card_slot.grabbedCard = this;
+        
+        // TODO: Grab sfx
     }
     
     LeaveSlot() {
