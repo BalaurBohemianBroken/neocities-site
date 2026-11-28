@@ -135,12 +135,14 @@ function OnScriptLoaded() {
 
 // request all the other scripts this game needs to run
 scripts_required = [
+    "/Resources/GenericScripts/Vector2.js",
+
     "/Resources/MEMORIES OF HIM/b-prefabs.js",
     "/Resources/MEMORIES OF HIM/BCard.js",
     "/Resources/MEMORIES OF HIM/BCardSlot.js",
     "/Resources/MEMORIES OF HIM/BDisposition.js",
     "/Resources/MEMORIES OF HIM/Collider.js",
-    "/Resources/GenericScripts/Vector2.js",
+    "/Resources/MEMORIES OF HIM/RenderController.js",
 ]
 scripts_loaded = 0;
 scripts_count = scripts_required.length;

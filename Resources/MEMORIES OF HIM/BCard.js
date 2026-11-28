@@ -57,7 +57,10 @@ class BCard extends BMOH {
     // static allCards = [];
     
     updateInstance = null;
+    
     collider = null;
+    renderController = null;
+    
     inCardSlot = null;
 
     moveTarget = null;
@@ -90,8 +93,10 @@ class BCard extends BMOH {
         card.name = card_name;
         card.position = position;
         card.AddDispositions(disposition);
+        
         card.collider = new Collider(card, BCard.width, BCard.height, "Card");
         card.collider.onCollide.add(card.OnCollide.bind(card));
+        card.renderController = new RenderController(card, "Card")
         
         card.updateInstance = card.Update.bind(card);
         MOH.updateEvents.add(card.updateInstance);
@@ -137,6 +142,7 @@ class BCard extends BMOH {
     
     StartDrag(event) {
         this.LeaveSlot();
+        this.renderController.MoveToTop();
         this.dragOffset = [this.x - event.pageX, this.y - event.pageY];
         this.beingDragged = true;
     }
