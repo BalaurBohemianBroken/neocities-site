@@ -1,3 +1,4 @@
+40.20261129 add fatigue card
 39.20261129 fix script dependency issues
 38.20261128 switch from Instantiate to constructor
 37.20261128 clean up objects when removed or destroyed
