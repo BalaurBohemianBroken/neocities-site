@@ -116,38 +116,50 @@ class MOH {
     };
 }
 
-function LoadScript(url, onload)  {
-    let head = document.getElementsByTagName('head')[0];
-    let script = document.createElement('script');
-    script.onload = onload;
-    script.type = 'text/javascript';
-    script.src = url;
-    head.appendChild(script);
-}
+async function LoadScripts() {
+    // request all the other scripts this game needs to run
+    scripts_required = [
+        // Broken up into sets based on dependencies. Sets are loaded in blocks.
+        // Dependencies are primarily because of extends. Occasionally because of static variable access.
+        [
+            "/Resources/GenericScripts/Vector2.js",
+            "/Resources/GenericScripts/random.js",
 
-function OnScriptLoaded() {
-    // hopefully no race conditions here
-    scripts_loaded += 1;
+            "/Resources/MEMORIES OF HIM/b-prefabs.js",
+        ],
+        [
+            "/Resources/MEMORIES OF HIM/BDisposition.js",
+            "/Resources/MEMORIES OF HIM/Collider.js",
+            "/Resources/MEMORIES OF HIM/RenderController.js",
+            "/Resources/MEMORIES OF HIM/Cards/BCard.js",
+            "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
+        ],
+        [
+            "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Fatigue.js",
+        ],
+        // "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
+    ]
     
-    if (scripts_loaded >= scripts_count)
-        new MOH();
+    for (const script_batch of scripts_required) {
+        await Promise.all(script_batch.map(url => LoadScript(url)))
+    }
 }
 
-// request all the other scripts this game needs to run
-scripts_required = [
-    "/Resources/GenericScripts/Vector2.js",
-
-    "/Resources/MEMORIES OF HIM/b-prefabs.js",
-    "/Resources/MEMORIES OF HIM/Cards/BCard.js",
-    "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
-    "/Resources/MEMORIES OF HIM/BDisposition.js",
-    "/Resources/MEMORIES OF HIM/Collider.js",
-    "/Resources/MEMORIES OF HIM/RenderController.js",
-]
-scripts_loaded = 0;
-scripts_count = scripts_required.length;
-for (const s of scripts_required) {
-    LoadScript(s, OnScriptLoaded);
+function LoadScript(url)  {
+    return new Promise(resolve => {
+        let script = document.createElement('script');
+        script.src = url;
+        script.type = 'text/javascript';
+        script.onload = resolve;
+        document.head.appendChild(script);
+    })
 }
+
+async function Start() {
+    await LoadScripts();
+    new MOH();
+}
+
+Start();
 
 // document.addEventListener('DOMContentLoaded', function() {new MOH()});
