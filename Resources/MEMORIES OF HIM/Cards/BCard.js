@@ -153,14 +153,14 @@ class BCard extends BMOH {
 
     // TODO: Limit positions the card can go. Prevent it from going off screen, overlapping UI elements.
     FollowMouse() {
-        this.x = MOH.mousePosition[0] + this.dragOffset[0];
-        this.y = MOH.mousePosition[1] + this.dragOffset[1];
+        this.x = MOH.mousePosition.x + this.dragOffset.x;
+        this.y = MOH.mousePosition.y + this.dragOffset.y;
     }
     
     StartDrag(event) {
         this.LeaveSlot();
         this.renderController.MoveToTop();
-        this.dragOffset = [this.x - event.pageX, this.y - event.pageY];
+        this.dragOffset = new Vector2(this.x - event.pageX, this.y - event.pageY);
         this.beingDragged = true;
     }
     

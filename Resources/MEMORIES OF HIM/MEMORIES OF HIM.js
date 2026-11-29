@@ -10,8 +10,10 @@ class MOH {
     playArea_e = null;
     actionOptions_e = null;
 
-    static mousePosition = [0, 0];
+    static mousePosition = null;
     static updateEvents = new Set();
+    static tickEvents = new Set();
+    static tockEvents = new Set();
     
     lastFrameTime = -1;
     frameTime = -1;
@@ -35,6 +37,7 @@ class MOH {
         MOH.instance = this;
         this.lastFrameTime = MOH.realTime;
         this.frameTime = this.lastFrameTime;
+        this.mousePosition = new Vector2();
         document.addEventListener("mousemove", this.MouseMove);
 
         this.StartGame();
@@ -53,7 +56,7 @@ class MOH {
     }
     
     MouseMove(event) {
-        MOH.mousePosition = [event.pageX, event.pageY]; 
+        MOH.mousePosition = new Vector2(event.pageX, event.pageY); 
     }
     
     Update() {
@@ -89,6 +92,10 @@ class MOH {
         console.log("tick");
         MOH.sfxTick.play();
         this.clockNextTrigger = MOH.EClockTriggers.tock;
+        
+        for (let event of MOH.tickEvents) {
+            event();
+        }
     }
 
     Tock() {
@@ -96,6 +103,10 @@ class MOH {
         console.log("tock");
         MOH.sfxTock.play();
         this.clockNextTrigger = MOH.EClockTriggers.tick;
+
+        for (let event of MOH.tockEvents) {
+            event();
+        }
     }
     
     SpawnCard() {
@@ -104,7 +115,7 @@ class MOH {
         let d2 = new Insight();
         new BCard("DESPAIR", this.playArea_e, this.spawnZone_e.spawnPositions[1], [d, new Insight(),new Longing(),new Insight()]);
         new BCard("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
-        new BCard("PASSION", this.playArea_e, this.spawnZone_e.spawnPositions[3], [new Longing()]);
+        new Fatigue(this.playArea_e, this.spawnZone_e.spawnPositions[3]);
         d.exhausted = true;
         d2.exhausted = true;
         new BActivityOption(this.actionOptions_e);
