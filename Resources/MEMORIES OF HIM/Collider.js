@@ -37,19 +37,16 @@ class Collider extends BMOH {
     y_offset = 0;
     w = 0;
     h = 0;
+    get bounds() {
+        return new Bounds(this.x, this.y, this.w, this.h);
+    }
+    
     layer = "";
     layer_i = -1;
 
     onCollide = new Set();
     
     collidingWith = new Set();
-
-    _OnCollide(collided_with) {
-        this.collidingWith.add(collided_with);
-        for (const event of this.onCollide) {
-            event(collided_with);
-        }
-    }
 
     constructor(parent, width, height, layer, x_offset = 0, y_offset = 0) {
         super();
@@ -72,20 +69,27 @@ class Collider extends BMOH {
     disconnectedCallback() {
         this.Destroy();
     }
+
+    _OnCollide(collided_with) {
+        this.collidingWith.add(collided_with);
+        for (const event of this.onCollide) {
+            event(collided_with);
+        }
+    }
     
     Destroy() {
         Collider.allColliders.delete(this);
         Collider.collisionLayers[this.layer_i].delete(this);
         this.remove();
     }
-
+    
     IsColliding(other) {
-        return (
-            this.x < other.x + other.w &&
-            this.x + this.w > other.x &&
-            this.y < other.y + other.h &&
-            this.y + this.h > other.y
-        );
+        // other is either a Collider, or a Bounds.
+        let bounds = other;
+        if (other instanceof Collider) {
+            bounds = other.bounds;
+        }
+        return this.bounds.BoundsInBounds(bounds);
     }
 
     static CheckCollisions() {

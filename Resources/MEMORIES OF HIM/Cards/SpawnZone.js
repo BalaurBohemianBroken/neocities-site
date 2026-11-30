@@ -33,15 +33,24 @@ class SpawnZone extends BMOH {
         return this.spawnRight - this.spawnLeft;
     }
 
-    get spawnPositions() {
-        return [
-            new Vector2(this.spawnLeft + (this.spawnWidth * (0)), this.yMiddle),
-            new Vector2(this.spawnLeft + (this.spawnWidth * (1/5)), this.yMiddle),
-            new Vector2(this.spawnLeft + (this.spawnWidth * (2/5)), this.yMiddle),
-            new Vector2(this.spawnLeft + (this.spawnWidth * (3/5)), this.yMiddle),
-            new Vector2(this.spawnLeft + (this.spawnWidth * (4/5)), this.yMiddle),
-            new Vector2(this.spawnLeft + (this.spawnWidth * (5/5)), this.yMiddle),
-        ];
+    spawnPositions = [
+        new Vector2(this.spawnLeft + (this.spawnWidth * (0)), this.yMiddle),
+        new Vector2(this.spawnLeft + (this.spawnWidth * (1/5)), this.yMiddle),
+        new Vector2(this.spawnLeft + (this.spawnWidth * (2/5)), this.yMiddle),
+        new Vector2(this.spawnLeft + (this.spawnWidth * (3/5)), this.yMiddle),
+        new Vector2(this.spawnLeft + (this.spawnWidth * (4/5)), this.yMiddle),
+        new Vector2(this.spawnLeft + (this.spawnWidth * (5/5)), this.yMiddle),
+    ];    
+    
+    // Used to get the "next" spawn position
+    incrementalPosition = 0;
+    
+    GetSpace() {
+        // Try incremental position
+        
+        // Try remaining positions
+        
+        // Place at incremental position
     }
 }
 customElements.define("b-spawn-zone", SpawnZone);

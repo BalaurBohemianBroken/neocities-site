@@ -134,6 +134,7 @@ async function LoadScripts() {
         // Dependencies are primarily because of extends. Occasionally because of static variable access.
         [
             "/Resources/GenericScripts/Vector2.js",
+            "/Resources/GenericScripts/Bounds.js",
             "/Resources/GenericScripts/random.js",
 
             "/Resources/MEMORIES OF HIM/BMOH.js",
@@ -142,11 +143,11 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/BDisposition.js",
             "/Resources/MEMORIES OF HIM/Collider.js",
             "/Resources/MEMORIES OF HIM/RenderController.js",
-            "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
             
             "/Resources/MEMORIES OF HIM/Activities/BActivity.js",
             "/Resources/MEMORIES OF HIM/Cards/BCard.js",
             "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
+            "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
         ],
         [
             "/Resources/MEMORIES OF HIM/Activities/Actions/Action.js",
