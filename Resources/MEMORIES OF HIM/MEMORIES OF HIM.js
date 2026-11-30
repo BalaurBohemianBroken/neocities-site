@@ -136,17 +136,26 @@ async function LoadScripts() {
             "/Resources/GenericScripts/Vector2.js",
             "/Resources/GenericScripts/random.js",
 
-            "/Resources/MEMORIES OF HIM/b-prefabs.js",
+            "/Resources/MEMORIES OF HIM/BMOH.js",
         ],
         [
             "/Resources/MEMORIES OF HIM/BDisposition.js",
             "/Resources/MEMORIES OF HIM/Collider.js",
             "/Resources/MEMORIES OF HIM/RenderController.js",
+            "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
+            
+            "/Resources/MEMORIES OF HIM/Activities/BActivity.js",
             "/Resources/MEMORIES OF HIM/Cards/BCard.js",
             "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/Activities/Actions/Action.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Fatigue.js",
+        ],
+        [
+            "/Resources/MEMORIES OF HIM/Activities/Actions/Sleep.js",
+            "/Resources/MEMORIES OF HIM/Activities/Actions/Work.js",
+            "/Resources/MEMORIES OF HIM/Activities/Actions/Explore.js",
         ],
         // "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
     ]

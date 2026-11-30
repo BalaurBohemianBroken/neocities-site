@@ -1,0 +1,2 @@
+class BMOH extends HTMLElement {
+}

@@ -1,6 +1,10 @@
 // When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
-class Dream extends BMOH {
-    content = "";
+class Dream extends Action {
+    constructor() {
+        super();
+    }
+    
+    
 }
 
 class DreamInterrogation extends Dream {

@@ -36,7 +36,7 @@ class BCardSlot extends BMOH {
         parent.appendChild(this);
         this.position = position;
         this.collider = new Collider(this, BCardSlot.width, BCardSlot.height, "CardSlot");
-        this.collider.onCollide.add(this.OnCollide.bind(this))
+        // this.collider.onCollide.add(this.OnCollide.bind(this))
         return this;
     }
 
@@ -51,8 +51,8 @@ class BCardSlot extends BMOH {
         this.style.position = "absolute";
     }
     
-    OnCollide(other) {
-
+    EjectCard() {
+        
     }
 }
 customElements.define("b-card-slot", BCardSlot);
