@@ -52,7 +52,7 @@ class MOH {
         this.playArea_e = document.getElementById("playArea");
         this.actionOptions_e = document.getElementById("actionOptions");
         
-        this.SpawnCard();
+        this.Testing();
     }
     
     MouseMove(event) {
@@ -109,15 +109,17 @@ class MOH {
         }
     }
     
-    SpawnCard() {
+    Testing() {
         new BCardSlot(this.playArea_e, this.spawnZone_e.spawnPositions[0]);
         let d = new Longing();
         let d2 = new Insight();
-        new BCard("DESPAIR", this.playArea_e, this.spawnZone_e.spawnPositions[1], [d, new Insight(),new Longing(),new Insight()]);
-        new BCard("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
-        new Fatigue(this.playArea_e, this.spawnZone_e.spawnPositions[3]);
         d.exhausted = true;
         d2.exhausted = true;
+        
+        new CardDisposition("DESPAIR", this.playArea_e, this.spawnZone_e.spawnPositions[1], [d, new Insight(),new Longing(),new Insight()]);
+        new CardDisposition("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
+        new Fatigue(this.playArea_e, this.spawnZone_e.spawnPositions[3]);
+        new FitchCard(this.playArea_e, this.spawnZone_e.spawnPositions[4]);
         new BActivityOption(this.actionOptions_e);
     }
 
@@ -153,6 +155,7 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Action.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Fatigue.js",
+            "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
         ],
         [
             "/Resources/MEMORIES OF HIM/Activities/Actions/Sleep.js",
