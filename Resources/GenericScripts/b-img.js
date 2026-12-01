@@ -1,88 +1,46 @@
-b_img = {
-    popup_container: null,
-    popup_img: null,
-}
+import { ElementFromString } from '/Resources/all.js';
 
-document.addEventListener("DOMContentLoaded", BImgInit);
-
-function BImgInit() {
-    b_img.popup_container = document.createElement("div");
-    b_img.popup_container.classList.add("b_popup_image_container");
-    b_img.popup_container.addEventListener("click", function() {SetPopupState(false)});
-
-    b_img.popup_img = document.createElement("img");
-    b_img.popup_img.classList.add("b_popup_image");
-    b_img.popup_img.addEventListener("click", function() {SetPopupState(false)});
-
-    b_img.popup_container.appendChild(b_img.popup_img);
-    SetPopupState(false);
-    document.body.appendChild(b_img.popup_container);
-
-    const style = document.createElement("style");
-    style.textContent = `
-.b_popup_image_container {
-    position: fixed;
-    width: 100vw;
-    height: 100vh;
-    min-width: 900px;
-    background-color: #120120a3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    z-index: 10;
-    top: 0;
-}
-
-.b_popup_image {
-    margin: auto;
-    max-width: 80vw;
-    max-height: 80vh;
-    z-index: 10;
-}
-    `;
-    document.head.appendChild(style);
-}
-
-// img that loads lazily, and can be clicked on to enlarge.
-// based on: https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements
 class BImg extends HTMLElement {
-    constructor() {
-        // Always call super first in constructor
-        super();
+    static popupPrefab = ElementFromString(`
+<div style="position: fixed; width: 100vw; height: 100vh; min-width: 900px; background-color: #120120a3; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
+    <img style="margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
+</div>`);
+    popupContainer = null;
+    img = null;
+    get popupImg() {
+        return this.popupContainer.getElementsByTagName('img')[0];
     }
 
-    connectedCallback() {
-        // shadow root - This caused way more problems than was worth. i couldn't find a way to detach the shadow, so my DOM fuckery really upset it.
-        // const shadow = this.attachShadow({ mode: "open" });
-        const img = document.createElement("img");
+    constructor() {
+        super();
+        this.popupContainer = BImg.popupPrefab.cloneNode(true);
+        this.img = document.createElement("img");
+        
+        // Limitation note: this doesn't update if src is changed at runtime.
+        this.img.src = this.getAttribute("src");
+        this.popupImg.src = this.getAttribute("src");
+        
         if (!this.hasAttribute("eager")) {
-            img.setAttribute("loading", "lazy");
+            this.img.setAttribute("loading", "lazy");
         }
         
-        img.src = this.getAttribute("src");
-        img.addEventListener("click", function() {SetPopupState(true, img.src)});
-        if (this.hasAttribute("style")) {
-            img.style.cssText = this.getAttribute("style");
-        }
-        img.style.cursor = "pointer";
-
-        // Attach the created elements to the shadow dom
-        this.appendChild(img);
+        this.style.cursor = "pointer";
+        this.img.src = this.getAttribute("src");
+        this.img.style.cssText = this.getAttribute("style");
+        
+        this.addEventListener("click", this.OpenImg.bind(this));
+        this.popupContainer.addEventListener("click", this.CloseImg.bind(this));
+        this.popupImg.addEventListener("click", this.CloseImg.bind(this));
+        
+        this.appendChild(this.img);
     }
     
-    disconnectedCallback() {
-        this.innerHTML = "";
+    OpenImg() {
+        document.body.appendChild(this.popupContainer);
+    }
+
+    CloseImg() {
+        this.popupContainer.remove();
     }
 }
-
-function SetPopupState(state, src="") {
-    if (state !== true) {
-        b_img.popup_container.style.display = "none";
-        return;
-    }
-    b_img.popup_container.style.display = "";
-    b_img.popup_img.src = src;
-}
-
 customElements.define("b-img", BImg);
