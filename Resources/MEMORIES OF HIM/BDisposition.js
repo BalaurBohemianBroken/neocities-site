@@ -25,12 +25,11 @@ class BDisposition extends BMOH {
     }
     
     AddImg(src) {
-        const img = document.createElement("img");
+        const img = new MOHImg();
         img.src = src;
         img.style.width = "100%";
         img.style.height = "100%";
         img.style.object_fit = "contain";
-        img.draggable = false;
         this.appendChild(img);
     }
 }

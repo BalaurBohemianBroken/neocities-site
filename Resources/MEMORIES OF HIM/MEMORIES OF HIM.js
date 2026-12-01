@@ -140,6 +140,7 @@ async function LoadScripts() {
             "/Resources/GenericScripts/random.js",
 
             "/Resources/MEMORIES OF HIM/BMOH.js",
+            "/Resources/MEMORIES OF HIM/moh-img.js",
         ],
         [
             "/Resources/MEMORIES OF HIM/BDisposition.js",

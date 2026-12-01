@@ -198,7 +198,7 @@ class BCard extends BMOH {
     }
     
     AddImage(path, background_hex = null) {
-        let img = document.createElement("img");
+        let img = new MOHImg();
         img.src = path;
         img.width = BCard.width;
         img.height = BCard.artHeight;
