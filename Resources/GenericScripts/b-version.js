@@ -25,7 +25,6 @@ class BVersion extends HTMLElement {
     }
     
     OnLoad(data) {
-        console.log(data);
         this.versionData = data;
         this.popupContent.innerText = data;
     }

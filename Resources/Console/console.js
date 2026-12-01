@@ -161,7 +161,7 @@ Camera:
 }
 
 globalThis.b_console = {
-    get version(){ return document.getElementById("version").innerText; },
+    get version(){ return document.getElementsByTagName("b-version")[0].innerText; },
     
     file_system_e: null,
     cwd_e: null,

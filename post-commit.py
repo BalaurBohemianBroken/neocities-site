@@ -20,7 +20,7 @@ from datetime import datetime
 class SubRepo:
     versions_location = Path("Resources/PageData/Version")
     re_version = r"(\d+)\.(\d+)"
-    re_html_version = r'(<p id="version".*?>)(.+?)(</p>)'
+    re_html_version = r'(<b-version src=.+?>)(.+?)(</b-version>)'
     
     def __init__(self, write_to, master_file, *patterns):
         self.write_to = SubRepo.versions_location / Path(write_to)
@@ -28,7 +28,7 @@ class SubRepo:
         self.patterns = patterns  # Regex for any other files that should trigger an update.
     
     def check_match(self, path_to_check):
-        if (path_to_check == self.master_file):
+        if path_to_check == self.master_file:
             return True
         for pattern in self.patterns:
             if re.match(pattern, path_to_check):
@@ -84,10 +84,11 @@ def get_commit_files():
     return staged_files
 
 
-trackers = []
-trackers.append(SubRepo("_.txt", "index.html", r"Resources\/Console\/.+"))
-trackers.append(SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+"))
-trackers.append(SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+"))
+trackers = [
+    SubRepo("_.txt", "index.html", r"Resources\/Console\/.+"),
+    SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+"),
+    SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+")
+]
 
 to_check = get_commit_files()
 trackers_to_run = set()
