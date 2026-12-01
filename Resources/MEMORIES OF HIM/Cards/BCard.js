@@ -1,7 +1,7 @@
 // TODO: Double click on card to flip it and reveal more info. This should not be explained to the player.
 class BCard extends BMOH {
     static _innerHTML = `
-        <div class="CardArt" style="width: 100%; justify-content: center; align-content: center; display: grid; grid-template: 30px 30px/30px 30px; gap: 5px; border-radius: 10px 10px 0 0; background-color: #1d0d36; padding: 10px;"></div>
+        <div class="CardArt" style="width: 100%; border-radius: 10px 10px 0 0; background-color: #1d0d36; justify-content: center; align-content: center;"></div>
         <div class="CardNameContainer" style="width: 100%; display: flex; align-items: center; justify-content: center;">
             <p class="CardName" style="font-size: var(--text-mid);">INSIGHT</p>
         </div>`;
@@ -72,7 +72,7 @@ class BCard extends BMOH {
     draggingFunction = null;
     disposition = [];
     
-    constructor(card_name, parent, position, disposition = []) {
+    constructor(card_name, parent, position) {
         super();
         this.style.cssText = `display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute; transform: translate(-50%, -50%);`;
         this.innerHTML = BCard._innerHTML;
@@ -83,10 +83,9 @@ class BCard extends BMOH {
         this.addEventListener("pointerup", this.PointerUp);
         this.name = card_name;
         this.position = position;
-        this.AddDispositions(disposition);
 
         this.collider = new Collider(this, BCard.width, BCard.height, "Card");
-        this.collider.onCollide.add(this.OnCollide.bind(this));
+        // this.collider.onCollide.add(this.OnCollide.bind(this));
         this.renderController = new RenderController(this, "Card")
 
         this.updateInstance = this.Update.bind(this);
@@ -127,10 +126,6 @@ class BCard extends BMOH {
         else if (this.moveTarget) {
             this.MoveToward(this.moveTarget);
         }
-    }
-    
-    OnCollide(other) {
-
     }
     
     PointerDown(event) {
@@ -202,11 +197,16 @@ class BCard extends BMOH {
         this.position = this.position.Add(move_vector);
     }
     
-    AddDispositions(disposition = []) {
-        for (const d of disposition) {
-            this.cardArt_e.appendChild(d);
-            this.disposition.push(d);
+    AddImage(path, background_hex = null) {
+        let img = document.createElement("img");
+        img.src = path;
+        img.width = BCard.width;
+        img.height = BCard.artHeight;
+        this.cardArt_e.style.padding = "0";
+        if (background_hex) {
+            this.cardArt_e.style.background = background_hex;
         }
+        this.cardArt_e.appendChild(img);
     }
 }
 customElements.define("b-card", BCard);

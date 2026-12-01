@@ -1,3 +1,4 @@
+44.20261201 make disposition cards their own class
 43.20261130 some writing & collision work
 42.20261130 a little file reorganizing
 41.20261129 switch mousePosition to Vector2

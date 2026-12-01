@@ -147,9 +147,10 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Activities/BActivity.js",
             "/Resources/MEMORIES OF HIM/Cards/BCard.js",
             "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
-            "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/Cards/CardDisposition.js",
+            "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Action.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Fatigue.js",
         ],
@@ -158,7 +159,6 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Activities/Actions/Work.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Explore.js",
         ],
-        // "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
     ]
     
     for (const script_batch of scripts_required) {
