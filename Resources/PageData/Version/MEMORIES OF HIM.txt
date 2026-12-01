@@ -1,3 +1,4 @@
+49.20261201 add collider debug overlay
 48.20261201 update post-commit to new format
 47.20261201 add clickable version history
 46.20261201 make images non draggable by default

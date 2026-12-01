@@ -24,6 +24,10 @@ class Collider extends BMOH {
         [0, 1],  // Cards
         [1, 0],  // Card slots
     ]
+    
+    static debugCollider = false;
+    static debugColorShiftAmount = 30;
+    static debugColorShiftCount = 0;
 
     // For now, I'm assuming that objects have an x/y value that can be read.
     // I'd like to have an interface or component to handle this in the future, but for now i can't justify the extra work.
@@ -62,7 +66,15 @@ class Collider extends BMOH {
         this.x_offset = x_offset;
         this.y_offset = y_offset;
 
-        this.style.display = "none";
+        // Dimensions used for debugging.
+        let hue = (Collider.debugColorShiftAmount * Collider.debugColorShiftCount++) % 360;
+        this.style.backgroundColor = `hsl(${hue}, 100%, 50%, 0.4)`;
+        this.style.width = width + "px";
+        this.style.height = height + "px";
+        this.style.position = "absolute";
+        if (!Collider.debugCollider) {
+            this.classList.add("Deactivated");
+        }
         this.parent.appendChild(this);
     }
     
@@ -125,6 +137,20 @@ class Collider extends BMOH {
 
     static CanLayersCollide(matrix1, matrix2) {
         return Collider.collisionMatrix[matrix1][matrix2] !== 0;
+    }
+    
+    static ToggleDebug() {
+        Collider.debugCollider = !Collider.debugCollider;
+        if (Collider.debugCollider) {
+            for (let collider of Collider.allColliders) {
+                collider.classList.remove("Deactivated");
+            }
+        }
+        if (!Collider.debugCollider) {
+            for (let collider of Collider.allColliders) {
+                collider.classList.add("Deactivated");
+            }
+        }
     }
 }
 customElements.define("b-collider", Collider);

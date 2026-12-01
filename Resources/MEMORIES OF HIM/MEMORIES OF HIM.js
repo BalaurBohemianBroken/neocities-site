@@ -48,6 +48,8 @@ class MOH {
         // This wrapping is necessary because otherwise this. is set to Window in setInterval
         setInterval(function () {MOH.instance.Update()}, MOH.tickSpeed);
 
+        document.addEventListener("keydown", this.KeyboardInput.bind(this));
+
         this.spawnZone_e = document.getElementById("spawnZone");
         this.playArea_e = document.getElementById("playArea");
         this.actionOptions_e = document.getElementById("actionOptions");
@@ -57,6 +59,12 @@ class MOH {
     
     MouseMove(event) {
         MOH.mousePosition = new Vector2(event.pageX, event.pageY); 
+    }
+    
+    KeyboardInput(event) {
+        if (event.key === "C") {
+            Collider.ToggleDebug();
+        }
     }
     
     Update() {

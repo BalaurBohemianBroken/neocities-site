@@ -43,3 +43,7 @@ p {
         filter: grayscale(1);
     }
 }
+
+.Deactivated {
+    display: none;
+}
