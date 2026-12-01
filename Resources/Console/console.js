@@ -1,3 +1,4 @@
+import { RequestText } from "/Resources/GenericScripts/requests.js";
 // TODO: Make the side panels load up sequentially in the boot process, flicking on one after another as though read from slow CPU.
 // TODO: startup/ambient sounds
 //   help
@@ -159,7 +160,7 @@ Camera:
     }
 }
 
-b_console = {
+globalThis.b_console = {
     get version(){ return document.getElementById("version").innerText; },
     
     file_system_e: null,

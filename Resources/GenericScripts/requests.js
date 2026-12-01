@@ -1,4 +1,4 @@
-function RequestJSON(url, callback) {
+export function RequestJSON(url, callback) {
     const my_request = new Request(url);
     fetch(my_request)
         .then((response) => response.json())
@@ -6,7 +6,7 @@ function RequestJSON(url, callback) {
         .catch(console.error);
 }
 
-function RequestText(url, callback) {
+export function RequestText(url, callback) {
     const my_request = new Request(url);
     fetch(my_request)
         .then((response) => response.text())

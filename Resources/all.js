@@ -1,21 +1,19 @@
 /// This provides general helper functions,
 // and cross-site functionality, such as which pages have been visited.
 
-class Helpers {
-    static ElementFromString(html) {
-        // From: https://stackoverflow.com/a/35385518
-        const template = document.createElement('template');
-        template.innerHTML = html.trim();
-        const nNodes = template.content.childNodes.length;
-        if (nNodes !== 1) {
-            throw new Error("string does not represent a single element.");
-        }
-        return template.content.firstChild;
+export function ElementFromString(html) {
+    // From: https://stackoverflow.com/a/35385518
+    const template = document.createElement('template');
+    template.innerHTML = html.trim();
+    const nNodes = template.content.childNodes.length;
+    if (nNodes !== 1) {
+        throw new Error("string does not represent a single element.");
     }
+    return template.content.firstChild;
 }
 
 function all_main() {
-    all = {
+    globalThis.all = {
         keyboard_history: [],
         keyboard_history_max: 20,
 
