@@ -1,2 +1,98 @@
 class BMOH extends HTMLElement {
+    // A parent should only ever be a bmoh object. This is not the DOM parent, but something to copy transforms from.
+    // No parent should mean, relative to document body.
+    _parent = null;
+    get parent() { return this._parent; }
+    set parent(parent) {
+        this._parent = parent;
+        this.x = this.x;
+        this.y = this.y;
+    }
+    
+    // Origin position. This is where it is before any translation or rotation
+    get position() {
+        return new Vector2(this.x, this.y);
+    };
+    set position(value) {
+        this.x = value.x;
+        this.y = value.y;
+    };
+    
+    
+    _xLocal = 0;
+    _yLocal = 0;
+    get x() { 
+        let pp = 0;
+        if (this.parent) { pp = this.parent.x; }
+        return this._xLocal + pp;
+    }
+    set x(value) {
+        if (value === 0)
+            console.trace()
+        let pp = 0;
+        if (this.parent) { pp = this.parent.x; }
+        this._xLocal = value - pp;
+        this.style.left = value + 'px';
+    }
+    get y() {
+        let pp = 0;
+        if (this.parent) { pp = this.parent.y; }
+        return this._yLocal + pp;
+    }
+    set y(value) {
+        let pp = 0;
+        if (this.parent) { pp = this.parent.y; }
+        this._yLocal = value - pp;
+        this.style.top = value + 'px';
+    }
+    
+    // Where the content is positioned relative to the true x/y
+    _offsetX = 0;
+    _offsetY = 0;
+    get offsetX() {
+        return this._offsetX;
+    }
+    set offsetX(value) {
+        this._offsetX = value;
+        this.style.transform = `translate(${this.offsetX}px, ${this.offsetY}px)`;
+    }
+    get offsetY() {
+        return this._offsetY;
+    }
+    set offsetY(value) {
+        this._offsetY = value;
+        this.style.transform = `translate(${this.offsetX}px, ${this.offsetY}px)`;
+    }
+    
+    // I have manual width and height because hidden elements will report 0 otherwise.
+    _width = 0;
+    _height = 0;
+    get width() {
+        return this._width;
+    }
+    set width(value) {
+        this._width = value;
+        this.style.width = value + "px";
+    }
+    get height() {
+        return this._height;
+    }
+    set height(value) {
+        this._height = value;
+        this.style.height = value + "px";
+    }
+    get size() {
+        return new Vector2(this.width, this.height);
+    }
+    
+    get bounds() {
+        let r = this.getBoundingClientRect();
+        return new Bounds(r.x, r.y, this.width, this.height);
+    }
+    
+    AlignCenter() {
+        let b = this.getBoundingClientRect();
+        this.offsetX = -b.width / 2;
+        this.offsetY = -b.height / 2;
+    }
 }

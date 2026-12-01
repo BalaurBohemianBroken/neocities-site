@@ -40,13 +40,28 @@ class SpawnZone extends BMOH {
         new Vector2(this.spawnLeft + (this.spawnWidth * (3/5)), this.yMiddle),
         new Vector2(this.spawnLeft + (this.spawnWidth * (4/5)), this.yMiddle),
         new Vector2(this.spawnLeft + (this.spawnWidth * (5/5)), this.yMiddle),
-    ];    
+    ];
+    
+    spawnColliders = [
+        
+    ];
     
     // Used to get the "next" spawn position
     incrementalPosition = 0;
     
+    constructor() {
+        super();
+        // Since spawnPosition is the center of the card, this is used to get the top left corner.
+        let card_half = BCard.size.Divide(2);
+        for (let pos of this.spawnPositions) {
+            let bounds = new Bounds(pos.Subtract(card_half), BCard.size);
+            this.spawnColliders.push(new Collider(this, bounds.w, bounds.h, "Ghost", bounds.left, bounds.top));
+        }
+    }
+    
     GetSpace() {
         // Try incremental position
+        
         
         // Try remaining positions
         

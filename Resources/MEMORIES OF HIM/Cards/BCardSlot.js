@@ -1,3 +1,5 @@
+// TODO: The rounded corners don't match the cards.
+// TODO: Hitbox is a few pixels too large.
 class BCardSlot extends BMOH {
     static _border_thickness = 2;
 

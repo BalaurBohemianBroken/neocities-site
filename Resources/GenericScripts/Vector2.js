@@ -19,6 +19,10 @@ class Vector2 {
         return new Vector2(this.x * amount, this.y * amount);
     }
     
+    Divide(amount) {
+        return new Vector2(this.x / amount, this.y / amount);
+    }
+    
     Magnitude() {
         return Math.sqrt(this.x * this.x + this.y * this.y);
     }

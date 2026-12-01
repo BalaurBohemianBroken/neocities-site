@@ -23,8 +23,16 @@ class Bounds {
     }
     
     constructor(x, y, w, h) {
-        this.position = new Vector2(x, y);
-        this.size = new Vector2(w, h);
+        // provided 2 vector2s
+        if (x instanceof Vector2 && y instanceof Vector2) {
+            this.position = x;
+            this.size = y;
+        }
+        // provided 4 ints
+        else {
+            this.position = new Vector2(x, y);
+            this.size = new Vector2(w, h);
+        }
     }
     
     PointInBounds(position) {

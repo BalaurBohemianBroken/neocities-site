@@ -9,32 +9,9 @@ class BCard extends BMOH {
     static artHeight = 90;
     static nameHeight = 40;
     
-    static get width() {
-        return 90;
-    }
-    static get height() {
-        return BCard.artHeight + BCard.nameHeight;
-    }
-
-    get position() {
-        return new Vector2(this.x, this.y);
-    }
-    set position(to) {
-        this.x = to.x;
-        this.y = to.y;
-    }
-    get x() {
-        return Number(this.style.left.slice(0, -2));
-    }
-    set x(value) {
-        this.style.left = value + "px";
-    }
-    get y() {
-        return Number(this.style.top.slice(0, -2));
-    }
-    set y(value) {
-        this.style.top = value + "px";
-    }
+    static width = 90;
+    static height = BCard.artHeight + BCard.nameHeight;
+    static get size() { return new Vector2(BCard.width, BCard.height); } 
 
     get cardNameContainer_e() {
         return this.getElementsByClassName("CardNameContainer")[0];
@@ -74,7 +51,7 @@ class BCard extends BMOH {
     
     constructor(card_name, parent, position) {
         super();
-        this.style.cssText = `display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute; transform: translate(-50%, -50%);`;
+        this.style.cssText = `display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute;`;
         this.innerHTML = BCard._innerHTML;
         // Child elements don't exist unless I append to the parent first. Dunno why.
         parent.appendChild(this);
@@ -90,10 +67,13 @@ class BCard extends BMOH {
 
         this.updateInstance = this.Update.bind(this);
         MOH.updateEvents.add(this.updateInstance);
-
-        this.style.width = BCard.width + "px";
+        
+        this.width = BCard.width;
+        this.height = BCard.height;
         this.cardArt_e.style.height = BCard.artHeight + "px";
         this.cardNameContainer_e.style.height = BCard.nameHeight + "px";
+        
+        this.AlignCenter();
     }
     
     disconnectedCallback() {
