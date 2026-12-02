@@ -40,9 +40,9 @@ class BCard extends BMOH {
     inCardSlot = null;
 
     moveTarget = null;
-    moveMaxSpeed = 1000;
+    moveMaxSpeed = 3000;
     moveMinSpeed = 100;
-    moveRadiusSlow = 100;
+    moveRadiusSlow = 300;
     
     beingDragged = false;
     dragOffset = [0, 0];
