@@ -1,3 +1,4 @@
+55.20261202 smarter spawner space getting
 54.20261202 eject card from slot if new one enters
 53.20261202 fix card hitbox nulling out when reaching move target
 52.20261202 fix colliders

@@ -4,10 +4,12 @@ class Collider extends BMOH {
         "Card": 0,
         "CardSlot": 1,
         "Ghost": 2,
+        "All": 3,
     }
     
     static allColliders = new Set();
     static collisionLayers = [
+        new Set(),
         new Set(),
         new Set(),
         new Set(),
@@ -20,12 +22,13 @@ class Collider extends BMOH {
     //      d  
     //   C  s  G
     //   a  l  h
-    //   r  o  o
-    //   d  t  s
-    //   s  s  t
-        [0, 1, 0],  // Cards
-        [1, 0, 0],  // Card slots
-        [0, 0, 0],  // Ghost
+    //   r  o  o  a
+    //   d  t  s  l
+    //   s  s  t  l
+        [0, 1, 0, 1],  // Cards
+        [1, 0, 0, 1],  // Card slots
+        [0, 0, 0, 0],  // Ghost
+        [1, 1, 0, 1],  // All
     ]
     
     static debugCollider = false;
@@ -40,6 +43,7 @@ class Collider extends BMOH {
 
     onCollide = new Set();
     
+    // TODO: For some reason, colliders collide with themselves.
     collidingWith = new Set();
 
     constructor(parent, layer, left, top, right, bottom) {

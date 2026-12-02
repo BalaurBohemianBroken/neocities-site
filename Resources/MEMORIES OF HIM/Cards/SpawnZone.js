@@ -56,7 +56,7 @@ class SpawnZone extends BMOH {
         let card_half = BCard.size.Divide(2);
         for (let pos of this.spawnPositions) {
             let bounds = new Bounds(pos.Subtract(card_half), BCard.size);
-            this.spawnColliders.push(new Collider(this, "Ghost", bounds.left, bounds.top, bounds.right, bounds.bottom));
+            this.spawnColliders.push(new Collider(this, "CardSlot", bounds.left, bounds.top, bounds.right, bounds.bottom));
         }
     }
     
@@ -75,12 +75,7 @@ class SpawnZone extends BMOH {
     }
     
     SpaceHasCard(index) {
-        for (let col of this.spawnColliders[index].collidingWith) {
-            if (col instanceof BCard) {
-                return true;
-            }
-        }
-        return false;
+        return this.spawnColliders[index].collidingWith.size > 0;
     }
 }
 customElements.define("b-spawn-zone", SpawnZone);
