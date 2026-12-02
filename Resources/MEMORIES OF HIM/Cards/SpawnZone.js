@@ -75,7 +75,12 @@ class SpawnZone extends BMOH {
     }
     
     SpaceHasCard(index) {
-        return this.spawnColliders[index].collidingWith.size > 0;
+        let checked_col = this.spawnColliders[index];
+        for (let col of checked_col.collidingWith) {
+            if (checked_col.bounds.PointInBounds(col))
+                return true;
+        }
+        return false;
     }
 }
 customElements.define("b-spawn-zone", SpawnZone);
