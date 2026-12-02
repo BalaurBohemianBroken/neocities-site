@@ -5,7 +5,7 @@ class BVersion extends HTMLElement {
     static popupPrefab = ElementFromString(`
 <div style="position: fixed; width: 100vw; height: 100vh; min-width: 900px; background-color: #120120a3; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 999999; top: 0;">
     <div style="width: 30%; height: 80%; background-color: #190020; overflow: scroll;">
-    <p style="margin: 0; font-family: l-monospace-sub;">content!</p>
+    <p style="margin: 5px; font-family: l-monospace-sub;">content!</p>
     </div>
 </div>`);
     popupContainer = null;
