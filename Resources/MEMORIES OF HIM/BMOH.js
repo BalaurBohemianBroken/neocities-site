@@ -96,7 +96,7 @@ class BMOH extends HTMLElement {
         return this.y + this.offsetY + this.height;
     }
     get middle() {
-        return new Vector2(this.right - this.left, this.bottom - this.top);
+        return new Vector2((this.right + this.left) / 2, (this.bottom + this.top) / 2);
     }
     
     get bounds() {

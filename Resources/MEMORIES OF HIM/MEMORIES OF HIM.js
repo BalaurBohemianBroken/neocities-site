@@ -65,6 +65,9 @@ class MOH {
         if (event.key === "C") {
             Collider.ToggleDebug();
         }
+        if (event.key === "a") {
+            console.log(MOH.mousePosition);
+        }
     }
     
     Update() {

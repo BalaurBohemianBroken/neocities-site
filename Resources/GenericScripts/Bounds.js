@@ -36,8 +36,8 @@ class Bounds {
     }
     
     PointInBounds(position) {
-        return (position.left < this.right && position.left > this.left
-        && position.top < this.bottom && position.top > this.top);
+        return (this.left <= position.x && this.right >= position.x
+        && this.top <= position.y && this.bottom >= position.y);
     }
     
     BoundsInBounds(bounds) {
