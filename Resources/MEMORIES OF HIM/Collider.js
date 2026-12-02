@@ -43,7 +43,6 @@ class Collider extends BMOH {
     collidingWith = new Set();
 
     constructor(parent, layer, left, top, right, bottom) {
-        // TODO: If the parent's offsetX or Y changes after this is added, the hitbox does not update to match. Could maybe propagate downwards.
         super();
         this.layer = layer;
         this.layer_i = Collider.eLayerName[layer];

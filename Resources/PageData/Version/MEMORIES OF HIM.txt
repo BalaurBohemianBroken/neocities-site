@@ -1,3 +1,4 @@
+53.20261202 fix card hitbox nulling out when reaching move target
 52.20261202 fix colliders
 51.20261202 fix stupid issue with debug colliders
 50.20261201 add highly dysfunctional transform component

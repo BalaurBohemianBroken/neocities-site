@@ -167,6 +167,8 @@ class BCard extends BMOH {
     MoveToward(point) {
         // Move card towards this point
         let delta = point.Subtract(this.position);
+        if (delta.Magnitude() === 0)
+            return;
         let distance = delta.Magnitude();
         let speed_mult = Math.min(distance / this.moveRadiusSlow, 1);
         let speed = this.moveMaxSpeed * speed_mult;

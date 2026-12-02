@@ -1,6 +1,6 @@
 class BMOH extends HTMLElement {
     // A parent should only ever be a bmoh object. This is not the DOM parent, but something to copy transforms from.
-    // No parent should mean, relative to document body.
+    // No parent should mean relative to document body.
     _parent = null;
     get parent() { return this._parent; }
     set parent(parent) {
