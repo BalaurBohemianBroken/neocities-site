@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--    <meta http-equiv="refresh" content="0; url=/terminus" />-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ba-lOr-S</title>
+  <link href="/Resources/default.css" rel="stylesheet" type="text/css" media="all">
+  <link href="/Resources/common.css" rel="stylesheet" type="text/css" media="all">
+  <script type="module" src="/Resources/all.js"></script>
+  <script type="module" src="/Resources/GenericScripts/b-version.js"></script>
+
+  <script src="/Resources/GenericScripts/datetime.js"></script>
+  
+  <script src="/Resources/Console/b-console.js"></script>
+
+  <link href="/Resources/Console/console.css" rel="stylesheet" type="text/css" media="all">
+  <script type="module" src="/Resources/Console/console.js"></script>
+</head>
+<body style="width: max(500px, 100vw); height: max(500px, 100vh); overflow: hidden; display: flex; margin: 0; line-height: 1;">
+<div id="console" class="VerticalBorder" style="width: 75%; height: 100%; display: flex; white-space: pre; font-size: 1em; overflow-y: scroll;">
+  <!-- TODO: Fix size of input field -->
+  <p style="width: 100%; text-align: right;"><span id="console_log"></span><span id="active_line" class="AlignLeft"><span id="prompt"></span><input type="text" id="console_secret_input"/></span></p>
+</div>
+<div id="main_right" style="display: none; width: 25%; height: 100%;">
+  <div class="HorizontalBorder">
+    <p style="margin: 2px; font-size: 0.8em;">
+      <span style="color: red">○</span> <span class="ColorBalaur">balaur</span>.service - <span
+        class="ColorBalaur">balaur</span> daemon<br>
+      Active: inactive (dead)<br>
+      TriggeredBy: <span style="color: green;">●</span> <span class="ColorBalaur">balaur</span>.socket<br>
+      Loaded: loaded (/etc/systemd/system/<span class="ColorBalaur">balaur</span>.service; static)<br>
+    </p>
+  </div>
+  <div class="HorizontalBorder" style="aspect-ratio: 4/3; width: 100%;">
+    <img src="/Resources/Sona/Corruptions/corrupt01.png" style="object-fit: contain; width: 100%; height: 100%;">
+  </div>
+  <div class="HorizontalBorder" style="height: 70px;"></div>
+</div>
+<bc-folder id="file_system" name="~" home>
+  <bc-folder name="otd">
+    <bc-folder name="aotd" sudo>
+
+    </bc-folder>
+    <bc-folder name="sotd">
+
+    </bc-folder>
+  </bc-folder>
+</bc-folder>
+
+<b-version src="/Resources/PageData/Version/_.txt" style="display:none">49.20261202</b-version>
+</body>
+</html>

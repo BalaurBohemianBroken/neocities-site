@@ -85,7 +85,7 @@ def get_commit_files():
 
 
 trackers = [
-    SubRepo("_.txt", "index.html", r"Resources\/Console\/.+"),
+    SubRepo("console.txt", "console.html", r"Resources\/Console\/.+"),
     SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+"),
     SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+")
 ]
