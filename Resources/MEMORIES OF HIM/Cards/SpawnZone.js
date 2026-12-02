@@ -55,7 +55,7 @@ class SpawnZone extends BMOH {
         let card_half = BCard.size.Divide(2);
         for (let pos of this.spawnPositions) {
             let bounds = new Bounds(pos.Subtract(card_half), BCard.size);
-            this.spawnColliders.push(new Collider(this, bounds.w, bounds.h, "Ghost", bounds.left, bounds.top));
+            this.spawnColliders.push(new Collider(this, "Ghost", bounds.left, bounds.top, bounds.right, bounds.bottom));
         }
     }
     

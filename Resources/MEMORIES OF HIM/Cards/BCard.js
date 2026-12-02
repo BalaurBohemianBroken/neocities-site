@@ -60,9 +60,7 @@ class BCard extends BMOH {
         this.addEventListener("pointerup", this.PointerUp);
         this.name = card_name;
         this.position = position;
-
-        this.collider = new Collider(this, BCard.width, BCard.height, "Card");
-        // this.collider.onCollide.add(this.OnCollide.bind(this));
+        
         this.renderController = new RenderController(this, "Card")
 
         this.updateInstance = this.Update.bind(this);
@@ -74,6 +72,7 @@ class BCard extends BMOH {
         this.cardNameContainer_e.style.height = BCard.nameHeight + "px";
         
         this.AlignCenter();
+        this.GenericCollider("Card");
     }
     
     disconnectedCallback() {

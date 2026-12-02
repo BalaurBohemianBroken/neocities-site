@@ -27,8 +27,6 @@ class BMOH extends HTMLElement {
         return this._xLocal + pp;
     }
     set x(value) {
-        if (value === 0)
-            console.trace()
         let pp = 0;
         if (this.parent) { pp = this.parent.x; }
         this._xLocal = value - pp;
@@ -85,14 +83,30 @@ class BMOH extends HTMLElement {
         return new Vector2(this.width, this.height);
     }
     
+    get left() {
+        return this.x + this.offsetX;
+    }
+    get right() {
+        return this.x + this.offsetX + this.width;
+    }
+    get top() {
+        return this.y + this.offsetY;
+    }
+    get bottom() {
+        return this.y + this.offsetY + this.height;
+    }
+    
     get bounds() {
-        let r = this.getBoundingClientRect();
-        return new Bounds(this.x, this.y, this.width, this.height);
+        return new Bounds(this.left, this.top, this.width, this.height);
     }
     
     AlignCenter() {
-        let b = this.getBoundingClientRect();
-        this.offsetX = -b.width / 2;
-        this.offsetY = -b.height / 2;
+        this.offsetX = -this.width / 2;
+        this.offsetY = -this.height / 2;
+    }
+    
+    GenericCollider(layer) {
+        this.collider = new Collider(this, layer, this.left, this.top, this.right, this.bottom)
+        return this.collider;
     }
 }

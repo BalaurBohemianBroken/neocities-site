@@ -42,24 +42,28 @@ class Collider extends BMOH {
     
     collidingWith = new Set();
 
-    constructor(parent, width, height, layer, x_offset = 0, y_offset = 0) {
+    constructor(parent, layer, left, top, right, bottom) {
+        // TODO: If the parent's offsetX or Y changes after this is added, the hitbox does not update to match. Could maybe propagate downwards.
         super();
         this.layer = layer;
         this.layer_i = Collider.eLayerName[layer];
         
         Collider.allColliders.add(this);
+        if (!(layer in Collider.eLayerName)) {
+            console.trace("Layer " + layer + " does not exist.");
+            return;
+        }
         Collider.collisionLayers[this.layer_i].add(this);
         
         this.style.display = "none";
         this.parent = parent;
-        this.width = width;
-        this.height = height;
-        this.offsetX = x_offset;
-        this.offsetY = y_offset;
+        this.x = left;
+        this.y = top;
+        this.width = right - left;
+        this.height = bottom - top;
         
         this.debugHue = (Collider.debugColorShiftAmount * Collider.debugColorShiftCount++) % 360;  // Keeps hue consistent as collider list changes.
         this.parent.appendChild(this);
-        console.log(this.bounds);
     }
     
     disconnectedCallback() {
