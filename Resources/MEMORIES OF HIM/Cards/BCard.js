@@ -144,8 +144,7 @@ class BCard extends BMOH {
     }
     
     EnterSlot(card_slot) {
-        if (card_slot.grabbedCard !== null) {
-            console.warn("Cannot be grabbed by slot, it is already filled!", this, card_slot);
+        if (!card_slot.TryEjectCard()) {
             return;
         }
         

@@ -51,6 +51,7 @@ class SpawnZone extends BMOH {
     
     constructor() {
         super();
+        SpawnZone.instance = this;
         // Since spawnPosition is the center of the card, this is used to get the top left corner.
         let card_half = BCard.size.Divide(2);
         for (let pos of this.spawnPositions) {
@@ -60,12 +61,26 @@ class SpawnZone extends BMOH {
     }
     
     GetSpace() {
-        // Try incremental position
-        
-        
-        // Try remaining positions
-        
+        let try_count = this.spawnColliders.length;
+        this.incrementalPosition = this.incrementalPosition % try_count;  // Ensures no overflow
+        // Try positions starting from incremental
+        for (let i = 0; i < try_count; i++) {
+            if (!this.SpaceHasCard(this.incrementalPosition)) {
+                return this.spawnPositions[this.incrementalPosition++];
+            }
+            this.incrementalPosition = (this.incrementalPosition + 1) % try_count;
+        }
         // Place at incremental position
+        return this.spawnPositions[this.incrementalPosition++];
+    }
+    
+    SpaceHasCard(index) {
+        for (let col of this.spawnColliders[index].collidingWith) {
+            if (col instanceof BCard) {
+                return true;
+            }
+        }
+        return false;
     }
 }
 customElements.define("b-spawn-zone", SpawnZone);

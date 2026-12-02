@@ -118,7 +118,7 @@ class MOH {
     }
     
     Testing() {
-        new BCardSlot(this.playArea_e, this.spawnZone_e.spawnPositions[0]);
+        new BCardSlot(this.playArea_e, this.spawnZone_e.spawnPositions[5]);
         let d = new Longing();
         let d2 = new Insight();
         d.exhausted = true;

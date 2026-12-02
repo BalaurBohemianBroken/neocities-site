@@ -12,6 +12,7 @@ class BCardSlot extends BMOH {
     
     collider = null;
     grabbedCard = null;
+    locked = false;
 
     constructor(parent, position) {
         super();
@@ -31,8 +32,17 @@ class BCardSlot extends BMOH {
         this.style.position = "absolute";
     }
     
-    EjectCard() {
-        
+    TryEjectCard() {
+        if (this.grabbedCard == null) {
+            return true;
+        }
+        if (this.locked) {
+            return false;
+        }
+        let ejected = this.grabbedCard; 
+        ejected.LeaveSlot();
+        ejected.moveTarget = SpawnZone.instance.GetSpace();
+        return true;
     }
 }
 customElements.define("b-card-slot", BCardSlot);
