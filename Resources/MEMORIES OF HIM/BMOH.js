@@ -87,7 +87,7 @@ class BMOH extends HTMLElement {
     
     get bounds() {
         let r = this.getBoundingClientRect();
-        return new Bounds(r.x, r.y, this.width, this.height);
+        return new Bounds(this.x, this.y, this.width, this.height);
     }
     
     AlignCenter() {

@@ -1,3 +1,4 @@
+51.20261202 fix stupid issue with debug colliders
 50.20261201 add highly dysfunctional transform component
 49.20261201 add collider debug overlay
 48.20261201 update post-commit to new format
