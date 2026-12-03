@@ -8,8 +8,9 @@ class SoulRenderCard extends BCard {
     
     constructor(parent, position) {
         super("soul render", parent, position);
-        this.AddImage("/Resources/MEMORIES OF HIM/Sprites/SoulRender.png");
-        
+        this.AddImage("/Resources/MEMORIES OF HIM/Sprites/SoulRender.svg");
+        this.cardArt_e.style.background = "linear-gradient(166deg,rgba(0, 0, 0, 1) 0%, rgba(0, 32, 0, 1) 61%, rgba(0, 36, 1, 1) 100%)";
+
         let l =`A sense of impending doom, prickling cold and racing heart. She is anxiety, she is desire, and is often a prompt and grizzling demise.
         But in you, she feels kinship. Are your her friend? Pet? Toy? Maybe, everyone thinks that, maybe that's how she works, to make you think that you're different, you're safe.`
         l = `She holds your paw, and the tissue is wet because it's not hers. Copper fills your lungs. You suppress a tremor that threatens to shatter you. You hold a paw to your heart, focus on the thumps, focus on being alive. 
