@@ -1,3 +1,4 @@
+59.20261203 add soul render
 58.20261202 fix busted middle and bounds calculations
 57.20261202 boost card move speed
 56.20261202 even smarter spawn zone choosing

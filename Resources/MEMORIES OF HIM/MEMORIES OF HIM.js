@@ -131,6 +131,7 @@ class MOH {
         new CardDisposition("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
         new Fatigue(this.playArea_e, this.spawnZone_e.spawnPositions[3]);
         new FitchCard(this.playArea_e, this.spawnZone_e.spawnPositions[4]);
+        new SoulRenderCard(this.playArea_e, this.spawnZone_e.spawnPositions[5]);
         new BActivityOption(this.actionOptions_e);
     }
 

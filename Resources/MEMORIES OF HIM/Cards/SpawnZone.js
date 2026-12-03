@@ -77,7 +77,7 @@ class SpawnZone extends BMOH {
     SpaceHasCard(index) {
         let checked_col = this.spawnColliders[index];
         for (let col of checked_col.collidingWith) {
-            if (checked_col.bounds.PointInBounds(col))
+            if (checked_col.bounds.PointInBounds(col.middle))
                 return true;
         }
         return false;
