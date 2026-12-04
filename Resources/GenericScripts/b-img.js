@@ -1,22 +1,30 @@
 import { ElementFromString } from '/Resources/all.js';
 
+// TODO: Auto centering option
 class BImg extends HTMLElement {
     static popupPrefab = ElementFromString(`
 <div style="position: fixed; width: 100vw; height: 100vh; min-width: 900px; background-color: #120120a3; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
     <img style="margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
 </div>`);
     popupContainer = null;
-    img = null;
+    get img() {
+        return this.querySelector(':scope > img');
+    }
     get popupImg() {
         return this.popupContainer.getElementsByTagName('img')[0];
     }
     
-    constructor() {
-        super();
-        this.innerHTML = null;
-        this.popupContainer = BImg.popupPrefab.cloneNode(true);
-        this.img = document.createElement("img");
-        
+    connectedCallback() {
+        if (this.popupContainer == null)
+            this.popupContainer = BImg.popupPrefab.cloneNode(true);
+        if (this.img === null)
+            this.appendChild(document.createElement("img"));
+
+        // i almost always define my images by width. if i ever don't, i'll find a solution.
+        if (!this.style.width)
+            this.style.width = "100%";
+        this.img.style.width = "100%";
+
         // Limitation note: this doesn't update if src is changed at runtime.
         this.img.src = this.getAttribute("src");
         this.popupImg.src = this.getAttribute("src");
@@ -24,16 +32,14 @@ class BImg extends HTMLElement {
         if (!this.hasAttribute("eager")) {
             this.img.setAttribute("loading", "lazy");
         }
-        
+
         this.style.cursor = "pointer";
         this.img.src = this.getAttribute("src");
-        this.img.style.cssText = this.getAttribute("style");
-        
+        // this.img.style.cssText = this.getAttribute("style");
+
         this.addEventListener("click", this.OpenImg.bind(this));
         this.popupContainer.addEventListener("click", this.CloseImg.bind(this));
         this.popupImg.addEventListener("click", this.CloseImg.bind(this));
-        
-        this.appendChild(this.img);
     }
     
     OpenImg() {

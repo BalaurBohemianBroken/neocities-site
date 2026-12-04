@@ -1,3 +1,4 @@
+84.20261204 improve b-img defaults + tidy styles
 83.20261204 add picture to dani entry
 82.20261204 tidy up css, move to style elements - it's my design pattern now
 81.20261204 add more details to section on terminus
