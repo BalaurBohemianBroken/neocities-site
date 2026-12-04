@@ -31,17 +31,7 @@
       
     </div>
   </div>
-  <b-version src="/Resources/PageData/Version/terminus.txt">80.20261204</b-version>
-  <!--
-      This element stores what populates the main and side panel. It gets parsed in javascript.
-      I thought of using json, but that disallows new lines and would require constant character escaping.
-      
-      DataPoint - Represents a class that contains data.
-      name - attribute on DataPoint that provides its simple name. If this is omitted, must and can only have MenuContent. Internally, names are referenced as belonging to the namespace of their parent, kinda like C#. e.g. writing.poetry.Breakpoint;
-      MenuName - optional. A custom element that gets placed in the menu. uses <p>name</p> if none provided.
-      BodyContent - optional. Element to be placed in body when this is clicked.
-      NestedContent - optional. Content that is revealed in the menu when clicked on. Should usually contain more DataPoint's
-  -->
+  <b-version src="/Resources/PageData/Version/terminus.txt">81.20261204</b-version>
   <b-data id="unparsed_data" style="display: none">
     <b-data name="whoami">
       <!-- TODO: Decorate this with some artwork. White lineart, or a small sticker at bottom. -->
@@ -67,7 +57,18 @@
     <b-data name="sitemap">
       <p class="BodyContent">some of the pages on this website that function</p>
       <b-data name="/terminus">
-        <p class="BodyContent">helo</p>
+        <div class="BodyContent">
+          <p>
+            you're here! :)<br>
+            this page actually constructed entirely of custom HTML elements, linked together with some javascript<br>
+            i do this so that i can group all of the info about an entry in one spot. it's pretty much a custom storage format<br>
+            there's a lot of other ways i could have done this, buut putting my data in the html was the simplest answer at the time.<br>
+          </p>
+          <br>
+          <div style="width: 100%; display: flex; align-content: center; align-items: center;">
+            <b-img src="/Resources/Terminus/TerminusCode.png" style="margin: auto;"></b-img>
+          </div>
+        </div>
       </b-data>
       <b-data name="/music">
         <p class="BodyContent"><a href="/music" target="_blank">link</a><br>
@@ -968,7 +969,7 @@
         </b-data>
       </b-data>
       <b-data name="games">
-        <p class="BodyContent">none of them are really playable</p> actually
+        <p class="BodyContent">none of them are really playable</p>
         <b-data name="chek">
           <p class="BodyContent">
             <a href="https://github.com/BalaurBohemianBroken/chek" target="_blank">source</a><br>
@@ -1490,13 +1491,13 @@
         <p class="BodyContent">
           long time trusted friend and my main artist (paid in noodles)<br>
           the 2d + 3d <a href="https://www.instagram.com/pidgezz" target="_blank">art guy</a>
-          <img src="/Resources/Terminus/PidgePortfolio.png" style="width: 100%;">
+          <b-img src="/Resources/Terminus/PidgePortfolio.png" style="width: 100%;"></b-img>
         </p>
       </b-data>
       <b-data name="kev">
         <div class="BodyContent" style="display: flex;">
           <div style="width: 33%; display: flex;">
-            <img style="width: 100%; margin: auto;" src="/Resources/Terminus/kev.webp">
+            <b-img style="width: 100%; margin: auto;" src="/Resources/Terminus/kev.webp"></b-img>
           </div>
           <p style="width: 66%; margin-left: 10px;">
             obscenely talented guitarist who offered me a lot in my time of need<br>

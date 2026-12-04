@@ -1,3 +1,4 @@
+81.20261204 add more details to section on terminus
 80.20261204 fix gaps between menu items
 79.20261204 forgot to push chek mp4 file oops
 78.20261204 fix fragments misbehaving

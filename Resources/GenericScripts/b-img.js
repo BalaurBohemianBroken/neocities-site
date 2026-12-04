@@ -20,7 +20,7 @@ class BImg extends HTMLElement {
         // Limitation note: this doesn't update if src is changed at runtime.
         this.img.src = this.getAttribute("src");
         this.popupImg.src = this.getAttribute("src");
-        
+
         if (!this.hasAttribute("eager")) {
             this.img.setAttribute("loading", "lazy");
         }
