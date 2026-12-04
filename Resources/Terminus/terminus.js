@@ -38,21 +38,26 @@ class Terminus {
         
         let counter = 0;  // Guard against reference loops.
         let chain = [target_data_point];
-        while (target_data_point.parent !== null && !target_data_point.parent.isRoot) {
+        while (true) {
             if (counter >= 10) {
                 console.error("Hit forcebreak while trying to open DataPoint named: " + full_name);
                 return;
             }
             target_data_point = target_data_point.parent;
-            chain.unshift(target_data_point.parent);
+            if (target_data_point == null || target_data_point.isRoot) {
+                break;
+            }
+            chain.unshift(target_data_point);
+            counter++;
         }
 
         // Click down the chain!
         for (const data_point of chain) {
-            if (data_point.isCollapsible && data_point.collapsed) {
+            if (data_point.isCollapsible && !data_point.collapsed) {
                 data_point.menuNameElement.click();  // Double click ensures it remains open.
             }
             data_point.menuNameElement.click();
+            console.log("clicked:", data_point.name);
         }
     }
 }

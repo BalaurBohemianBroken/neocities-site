@@ -62,7 +62,7 @@ export class BDataPoint extends HTMLElement {
             this.menuNameElement.innerText = BDataPoint.symbolCollapsed + this.menuNameElement.innerText;
             this.menuNameElement.style.cursor = "pointer";
         }
-        if (this.hasContent || this.children.length > 0) {
+        if (!this.isRoot && (this.hasContent || this.children.length > 0)) {
             this.menuNameElement.addEventListener("click", this.DisplayBodyContent.bind(this))
             this.menuNameElement.style.cursor = "pointer";
         }
@@ -90,18 +90,6 @@ export class BDataPoint extends HTMLElement {
         return this.menuContainerElement;
     }
     
-    HandleCollapse() {
-        this.collapsed = !this.collapsed;
-        if (this.collapsed) {
-            this.collapsibleContent.classList.add("Deactivated");
-            this.menuNameElement.innerText = BDataPoint.symbolCollapsed + this.menuNameElement.innerText.slice(3);
-        }
-        else {
-            this.collapsibleContent.classList.remove("Deactivated");
-            this.menuNameElement.innerText = BDataPoint.symbolUncollapsed + this.menuNameElement.innerText.slice(3);
-        }
-    }
-    
     DisplayBodyContent() {
         // If I'm a collapsible, and we're about to collapse, don't update body content
         if (this.isCollapsible) {
@@ -122,6 +110,18 @@ export class BDataPoint extends HTMLElement {
         BDataPoint.mainPanel.scroll(0, 0);
         // Putting it here makes it only update if there is body content. 
         window.location.hash = "#" + encodeURI(this.fullName);
+    }
+
+    HandleCollapse() {
+        this.collapsed = !this.collapsed;
+        if (this.collapsed) {
+            this.collapsibleContent.classList.add("Deactivated");
+            this.menuNameElement.innerText = BDataPoint.symbolCollapsed + this.menuNameElement.innerText.slice(3);
+        }
+        else {
+            this.collapsibleContent.classList.remove("Deactivated");
+            this.menuNameElement.innerText = BDataPoint.symbolUncollapsed + this.menuNameElement.innerText.slice(3);
+        }
     }
 }
 customElements.define("b-data", BDataPoint);
