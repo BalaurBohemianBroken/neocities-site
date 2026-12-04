@@ -1,3 +1,4 @@
+85.20261204 add some links to javascript files
 84.20261204 improve b-img defaults + tidy styles
 83.20261204 add picture to dani entry
 82.20261204 tidy up css, move to style elements - it's my design pattern now

@@ -1,3 +1,4 @@
+50.20261204 add some links to javascript files
 49.20261202 change index
 48.20261201 update post-commit to new format
 47.20261201 add clickable version history
