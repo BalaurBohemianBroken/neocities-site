@@ -1,3 +1,4 @@
+75.20261204 update chek entry to be better
 74.20261202 fix dumb misalignment of image
 73.20261202 better styling on kev section
 72.20261202 add cool friends section to terminus
