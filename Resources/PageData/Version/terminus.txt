@@ -1,3 +1,4 @@
+79.20261204 forgot to push chek mp4 file oops
 78.20261204 fix fragments misbehaving
 77.20261204 update terminus javascript to be cleaner
 76.20261204 "about 2 of solid work" - i forgot "months"
