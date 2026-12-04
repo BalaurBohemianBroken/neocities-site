@@ -56,7 +56,7 @@ a:link {
 }
 
 #side_panel p {
-    margin: 8px 0;
+    padding: 4px 0;
     line-height: 1em;
     font-size: 1em;
     /*border-bottom: 1px solid #5b095e;*/

@@ -57,7 +57,6 @@ class Terminus {
                 data_point.menuNameElement.click();  // Double click ensures it remains open.
             }
             data_point.menuNameElement.click();
-            console.log("clicked:", data_point.name);
         }
     }
 }

@@ -58,13 +58,13 @@ export class BDataPoint extends HTMLElement {
         }
         this.menuNameElement.classList = this.classList;
 
-        if (this.children.length > 0) {
-            this.menuNameElement.innerText = BDataPoint.symbolCollapsed + this.menuNameElement.innerText;
-            this.menuNameElement.style.cursor = "pointer";
-        }
         if (!this.isRoot && (this.hasContent || this.children.length > 0)) {
             this.menuNameElement.addEventListener("click", this.DisplayBodyContent.bind(this))
             this.menuNameElement.style.cursor = "pointer";
+
+            if (this.children.length > 0) {
+                this.menuNameElement.innerText = BDataPoint.symbolCollapsed + this.menuNameElement.innerText;
+            }
         }
         
         BDataPoint.register[this.fullName] = this;
