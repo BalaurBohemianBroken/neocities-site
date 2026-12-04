@@ -1,3 +1,4 @@
+63.20261204 some love for version readability
 62.20261204 bits of work to move to laptop
 61.20261204 add some links to javascript files
 60.20261203 work on soul render

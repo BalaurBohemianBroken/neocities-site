@@ -4,7 +4,7 @@ import { RequestText } from '/Resources/GenericScripts/requests.js';
 class BVersion extends HTMLElement {
     static popupPrefab = ElementFromString(`
 <div style="position: fixed; width: 100vw; height: 100vh; min-width: 900px; background-color: #120120a3; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 999999; top: 0;">
-    <div style="width: 30%; height: 80%; background-color: #190020; overflow: scroll;">
+    <div style="width: 70%; height: 80%; background-color: #190020; overflow: scroll;">
     <p style="margin: 5px; font-family: l-monospace-sub;">content!</p>
     </div>
 </div>`);
@@ -26,7 +26,7 @@ class BVersion extends HTMLElement {
     
     OnLoad(data) {
         this.versionData = data;
-        this.popupContent.innerText = data;
+        this.popupContent.innerHTML = this.SyntaxHighlighting(data);
     }
 
     OpenVersion() {
@@ -36,69 +36,46 @@ class BVersion extends HTMLElement {
     CloseVersion() {
         this.popupContainer.remove();
     }
+    
+    SyntaxHighlighting(string) {
+        let new_string = "";
+        let regex = /(\d+)\.(\d+)(.+)/g;
+        let re;
+        let hue = 60;
+        let hue_shift = 60;
+        let last_date = "";
+        while ((re = regex.exec(string)) !== null) {
+            // needlessly separated wrt performance, but a lil easier to read
+            if (last_date !== re[2]) {
+                hue = (hue + hue_shift) % 360;
+                last_date = re[2];
+            }
+            new_string += `<span class="VersionCount">${re[1]}.</span>`;
+            new_string += `<span class="VersionDate" style="color: hsl(${hue}, 60%, 50%);">${re[2]}</span>`;
+            new_string += `<span class="VersionMessage">${re[3]}</span>`;
+            new_string += "<br>";
+        }
+        new_string = new_string.slice(0, -1);
+        return new_string;
+    }
 }
 customElements.define("b-version", BVersion);
 
-// this is MASSIVELY unnecessary for basic syntax highlighting
-// buuut it's been a while since i wrote a lexer,
-// and i want some practice before i write one for javascript
-class Tokenizer {
-    static lookupContext = {Version}
-    startIndex = 0;
-    index = 0;
-    endIndex = 0;
-    content = null;
-    
-    constructor(content = "", end_index = 0) {
-        this.content = content;
-        this.endIndex = end_index;
-    }
-    
-    static CreateTokens(string) {
-        while (index < string.length) {
-            Version.CreateTokens();
-        }
-    }
+let styles = `
+.VersionCount {
+    color: aquamarine;
+    font-size: 0.7em;
 }
 
-class Version extends Tokenizer {
-    iteration = null;
-    separater = null;
-    date = null;
-    
-    static CreateTokens(string) {
-        let v = new Version();
-        v.iteration = Iteration.CreateTokens(string);
-        return false;
-    }
+.VersionDate {
+    font-size: 0.7em;
 }
 
-class Iteration extends Tokenizer {
-    static CreateTokens(string) {
-        let match = string.match(/\d+/);
-        if (!match) {
-            return null;
-        }
-        return new Iteration(match[0], match.lastIndex);
-    }
+.VersionMessage {
+    color: #4db0c0;   
+    font-size: 0.85em; 
 }
-
-class VersionDate extends Tokenizer {
-    static CreateTokens(string) {
-        let match = string.match(/\d+/);
-        if (!match) {
-            return null;
-        }
-        return new VersionDate(match[0], match.lastIndex);
-    }
-}
-
-class Separator extends Tokenizer {
-    static CreateTokens(string) {
-        let match = string.match(/\./);
-        if (!match) {
-            return null;
-        }
-        return new Separator(match[0], match.lastIndex);
-    }
-}
+`;
+let style_sheet = document.createElement("style");
+style_sheet.textContent = styles;
+document.head.appendChild(style_sheet);
