@@ -79,7 +79,6 @@ export class BDataPoint extends HTMLElement {
             this.collapsibleContent.classList.add("Indented");
 
             this.collapsibleContent.classList.add("Deactivated");
-            this.menuContainerElement.classList.add("Collapsible");  // TODO: Is this needless now?
             
             this.menuContainerElement.appendChild(this.collapsibleContent);
             // data_point.nesting_element = collapsible_content;

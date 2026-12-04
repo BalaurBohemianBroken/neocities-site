@@ -1,3 +1,4 @@
+82.20261204 tidy up css, move to style elements - it's my design pattern now
 81.20261204 add more details to section on terminus
 80.20261204 fix gaps between menu items
 79.20261204 forgot to push chek mp4 file oops

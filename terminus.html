@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <!-- TODO: make a new +- symbol for ubuntu font, theirs is bad -->
+<!-- TODO: new ~ symbol -->
+<!-- TODO: fix poetry + sticker count -->
 <html>
 <head>
   <meta charset="UTF-8">
@@ -10,28 +12,21 @@
   <script type="module" src="/Resources/all.js"></script>
   <script type="module" src="/Resources/GenericScripts/b-img.js"></script>
   <script type="module" src="/Resources/GenericScripts/b-version.js"></script>
-
-<!--  <script src="/Resources/GenericScripts/hover_tooltip.js"></script>-->
-<!--  <link href="/Resources/GenericStyles/hover_tooltip.css" rel="stylesheet" type="text/css" media="all">-->
-
-<!--  <link href="/Resources/Schedule/schedule.css" rel="stylesheet" type="text/css" media="all">-->
-<!--  <script src="/Resources/Schedule/schedule.js"></script>-->
-  
   <link href="/Resources/Terminus/terminus.css" rel="stylesheet" type="text/css" media="all">
   <script type="module" src="/Resources/Terminus/terminus.js"></script>
 </head>
 <body>
-<div id="content">
-  <p id="title">Terminus</p>
-  <div id="panel_containers">
-    <div id="main_panel" class="GayBorder">
+<div id="content" style="display: flex; flex-direction: column; width: max(60vw, 400px); height: 100%; margin: auto; align-items: center; min-width: 900px;">
+  <p id="title" style="text-align: center; font-size: 2em;">Terminus</p>
+  <div id="panel_containers" style="height: 100%; margin: 20px 0 0 0; display: flex; width: 100%; overflow: hidden;">
+    <div id="main_panel" class="GayBorder" style="border-left: 0; border-right: 0; width: 100%; padding: 10px; overflow: scroll; font-family: l-monospace-main;">
       
     </div>
-    <div id="side_panel" class="GayBorder">
+    <div id="side_panel" class="GayBorder" style="overflow: scroll; width: 50%; padding: 10px; font-family: l-ubuntu;">
       
     </div>
   </div>
-  <b-version src="/Resources/PageData/Version/terminus.txt">81.20261204</b-version>
+  <b-version src="/Resources/PageData/Version/terminus.txt">82.20261204</b-version>
   <b-data id="unparsed_data" style="display: none">
     <b-data name="whoami">
       <!-- TODO: Decorate this with some artwork. White lineart, or a small sticker at bottom. -->
