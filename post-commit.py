@@ -85,9 +85,9 @@ def get_commit_files():
 
 
 trackers = [
-    SubRepo("console.txt", "console.html", r"Resources\/Console\/.+"),
-    SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+"),
-    SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+")
+    SubRepo("console.txt", "console.html", r"Resources\/Console\/.+", r"Resources\/GenericScripts\/b-version.js"),
+    SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+", r"Resources\/GenericScripts\/b-version.js"),
+    SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+", r"Resources\/GenericScripts\/b-version.js")
 ]
 
 to_check = get_commit_files()

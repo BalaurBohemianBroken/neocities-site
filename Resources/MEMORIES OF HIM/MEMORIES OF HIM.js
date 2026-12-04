@@ -121,17 +121,18 @@ class MOH {
     }
     
     Testing() {
-        new BCardSlot(this.playArea_e, this.spawnZone_e.spawnPositions[5]);
+        new BCardSlot(this.playArea_e, this.spawnZone_e.GetSpace());
         let d = new Longing();
         let d2 = new Insight();
         d.exhausted = true;
         d2.exhausted = true;
         
-        new CardDisposition("DESPAIR", this.playArea_e, this.spawnZone_e.spawnPositions[1], [d, new Insight(),new Longing(),new Insight()]);
-        new CardDisposition("HOPE", this.playArea_e, this.spawnZone_e.spawnPositions[2], [new Longing(), d2]);
-        new Fatigue(this.playArea_e, this.spawnZone_e.spawnPositions[3]);
-        new FitchCard(this.playArea_e, this.spawnZone_e.spawnPositions[4]);
-        new SoulRenderCard(this.playArea_e, this.spawnZone_e.spawnPositions[5]);
+        new CardDisposition("DESPAIR", this.playArea_e, this.spawnZone_e.GetSpace(), [d, new Insight(), new Longing(), new Insight()]);
+        new CardDisposition("HOPE", this.playArea_e, this.spawnZone_e.GetSpace(), [new Longing(), d2]);
+        new Fatigue(this.playArea_e, this.spawnZone_e.GetSpace());
+        new CardFitch(this.playArea_e, this.spawnZone_e.GetSpace());
+        new CardSoulRender(this.playArea_e, this.spawnZone_e.GetSpace());
+        new CardWish(this.playArea_e, this.spawnZone_e.GetSpace());
         new BActivityOption(this.actionOptions_e);
     }
 
@@ -155,11 +156,11 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/moh-img.js",
         ],
         [
-            "/Resources/MEMORIES OF HIM/BDisposition.js",
             "/Resources/MEMORIES OF HIM/Collider.js",
             "/Resources/MEMORIES OF HIM/RenderController.js",
             
             "/Resources/MEMORIES OF HIM/Activities/BActivity.js",
+            "/Resources/MEMORIES OF HIM/Cards/BDisposition.js",
             "/Resources/MEMORIES OF HIM/Cards/BCard.js",
             "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
         ],
@@ -169,6 +170,7 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Activities/Actions/Action.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Fatigue.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
+            "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Wish.js",
         ],
         [
             "/Resources/MEMORIES OF HIM/Activities/Actions/Sleep.js",

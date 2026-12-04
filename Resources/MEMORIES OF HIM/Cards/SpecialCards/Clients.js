@@ -1,5 +1,5 @@
 // dog-faced thing
-class SoulRenderCard extends BCard {
+class CardSoulRender extends BCard {
     // Soul render provides you double payment, but provides the protagonist with a horrific memory of someone's death.
     // Soul render feels a kinship with the protagonist, as the protagonist lives through others' most emotional experiences, and soul render creates them.
     // Soul Render is an open secret in the underworld. People have stories, but no one has much information on them, other than that they are vaguely malicious.
@@ -11,7 +11,7 @@ class SoulRenderCard extends BCard {
         this.AddImage("/Resources/MEMORIES OF HIM/Sprites/SoulRender.svg");
         this.cardArt_e.style.background = "linear-gradient(166deg,rgba(0, 0, 0, 1) 0%, rgba(0, 32, 0, 1) 61%, rgba(0, 36, 1, 1) 100%)";
 
-        let l =`A sense of impending doom, prickling cold and racing heart. She is anxiety, she is desire, and is often a prompt and grizzling demise.
+        let l = `A sense of impending doom, prickling cold and racing heart. She is anxiety, she is desire, and is often a prompt and grizzling demise.
         But in you, she feels kinship. Are your her friend? Pet? Toy? Maybe, everyone thinks that, maybe that's how she works, to make you think that you're different, you're safe.`
         l = `She holds your paw, and the tissue is wet because it's not hers. Copper fills your lungs. You suppress a tremor that threatens to shatter you. You hold a paw to your heart, focus on the thumps, focus on being alive. 
         "You, understand?"
@@ -19,9 +19,9 @@ class SoulRenderCard extends BCard {
         But maybe, you <i>do</i> understand. There is a twinge of longing to stay with her, to truly connect, remain special for a moment longer. You let her in. She knows this.`
     }
 }
-customElements.define("b-soul-render", SoulRenderCard);
+customElements.define("b-card-soul-render", CardSoulRender);
 
-class FitchCard extends BCard {
+class CardFitch extends BCard {
     description = "The smell of soot and gunpowder. An underlying intensity. You fear it.";
 
     constructor(parent, position) {
@@ -30,4 +30,4 @@ class FitchCard extends BCard {
         this.cardArt_e.style.backgroundColor = "rgb(54, 21, 13)";
     }
 }
-customElements.define("b-fitch-card", FitchCard);
+customElements.define("b-card-fitch", CardFitch);

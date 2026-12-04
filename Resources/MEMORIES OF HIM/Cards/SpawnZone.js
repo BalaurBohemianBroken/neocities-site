@@ -1,3 +1,4 @@
+// TODO: At some point I should rewrite this to use BMOH and rely on html element positioning less
 class SpawnZone extends BMOH {
     static instance = null;
     
@@ -7,9 +8,6 @@ class SpawnZone extends BMOH {
     }
     get right() {
         return this.left + this.offsetWidth;
-    }
-    get xMiddle() {
-        return this.left + (this.right - this.left) / 2;
     }
 
     get top() {
