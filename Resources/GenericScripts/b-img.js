@@ -10,9 +10,10 @@ class BImg extends HTMLElement {
     get popupImg() {
         return this.popupContainer.getElementsByTagName('img')[0];
     }
-
+    
     constructor() {
         super();
+        this.innerHTML = null;
         this.popupContainer = BImg.popupPrefab.cloneNode(true);
         this.img = document.createElement("img");
         

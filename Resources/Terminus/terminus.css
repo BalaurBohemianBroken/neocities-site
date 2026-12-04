@@ -89,7 +89,7 @@ a:link {
     cursor: pointer;
 }
 
-.HasBodyContent.Selected {
+.Selected {
     background-color: #5b095e88;
 }
 
