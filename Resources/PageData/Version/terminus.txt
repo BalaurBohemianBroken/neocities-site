@@ -1,3 +1,4 @@
+88.20261205 some more work on javascript lexer
 87.20261205 add guide on clearing page cache to un-break things
 86.20261204 some love for version readability
 85.20261204 add some links to javascript files
