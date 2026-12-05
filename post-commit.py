@@ -55,7 +55,8 @@ class SubRepo:
         print(f"Prepended line to {self.write_to}: {prepend}")
         subprocess.check_output(["git", "add", self.write_to])
         
-        self.update_html_version(version)
+        if self.master_file is not None:
+            self.update_html_version(version)
     
     def update_html_version(self, new_version):
         content = ""
@@ -87,7 +88,8 @@ def get_commit_files():
 trackers = [
     SubRepo("console.txt", "console.html", r"Resources\/Console\/.+", r"Resources\/GenericScripts\/b-version.js"),
     SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+", r"Resources\/GenericScripts\/b-version.js"),
-    SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+", r"Resources\/GenericScripts\/b-version.js")
+    SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+", r"Resources\/GenericScripts\/b-version.js"),
+    SubRepo("core functionality.txt", None, r"Resources\/GenericScripts\/.+", r"Resources\/GenericStyles\/.+", r"post-commit\.py"),
 ]
 
 to_check = get_commit_files()
