@@ -1,3 +1,4 @@
+4.20261206 fully rewrite lexer to be more modular
 3.20261206 fix broken keyword matching
 2.20261205 some more work on javascript lexer
 1.20261205 made a basic js lexer
