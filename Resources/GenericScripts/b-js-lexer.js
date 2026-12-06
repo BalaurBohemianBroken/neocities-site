@@ -13,7 +13,7 @@ import { RequestText } from "/Resources/GenericScripts/requests.js";
 class Token {
     static colors = {
         green: "#090",
-        blue: "#5959ff",
+        blue: "#4f4fc2",
         lightBlue: "#689ac7",
         orange: "#a9682f",
         pink: "#ee9cff",
@@ -212,7 +212,6 @@ class GlobalContext extends TokenEater {
         Comment,
         // new FunctionDeclaration(),
         ClassDeclaration,
-        VariableDeclaration,
         // new FunctionCall(),
         Keyword,
         Digit,
@@ -361,11 +360,6 @@ class BracketOpen extends TokenEater {
 class BracketClose extends TokenEater {
     regex = /\)/y
     color = Token.colors.blue;
-}
-
-class VariableDeclaration extends TokenEater {
-    color = Token.colors.blue;
-    regex = /(var|let|const)(?=\W)/y;
 }
 
 class Variable extends TokenEater {

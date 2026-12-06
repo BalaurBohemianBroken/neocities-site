@@ -1,3 +1,4 @@
+6.20261206 tie up lexer for now
 5.20261206 update lexer again to not cause infinite loops
 4.20261206 fully rewrite lexer to be more modular
 3.20261206 fix broken keyword matching
