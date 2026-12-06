@@ -139,7 +139,7 @@ class Keyword extends Tokenizer {
     color = Tokenizer.colors["blue"];
     // any keyword that doesn't force a specific context
     // well i mean a lot of them do but i don't account for it
-    regex = /(true|import|from|continue|break|false|undefined|null|extends|static|return|get|set|constructor|super|this|if|else|for|while|export|new|fetch|then|catch)(?=[\W\D])/y;
+    regex = /(true|import|from|continue|break|false|undefined|null|extends|static|return|get|set|constructor|super|this|if|else|for|while|export|new|fetch|then|catch)(?=[\W])/y;
 }
 
 class ClassName extends Tokenizer {
