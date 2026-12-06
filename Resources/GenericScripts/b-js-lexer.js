@@ -12,16 +12,17 @@ import { RequestText } from "/Resources/GenericScripts/requests.js";
 
 class Token {
     static colors = {
-        "green": "#090",
-        "blue": "#5959ff",
-        "light blue": "#689ac7",
-        "orange": "#a9682f",
-        "pink": "#ee9cff",
-        "white": "#ccc",
+        green: "#090",
+        blue: "#5959ff",
+        lightBlue: "#689ac7",
+        orange: "#a9682f",
+        pink: "#ee9cff",
+        white: "#888",
+        purple: "#9a399e"
     }
 
     content;
-    color = Token.colors["white"];
+    color = Token.colors.white;
     lastIndex;
     
     constructor(content, lastIndex, color, type) {
@@ -49,23 +50,19 @@ class Tokenizer {
         console.trace("not implemented");
         return null;
     }
-    
-    // added so i can do chained called like let val = new t().terminal()
-    terminal() {
-        this.isTerminal = true;
-        return this;
-    }
-    
-    optional() {
-        this.isOptional = true;
-        return this;
-    }
 }
 
 class TokenEater extends Tokenizer {
+    static genericRegex = {
+        variable: /([a-zA-Z]\w*)(?=\W)/y,
+    }
     // can't think of a better name atm
     regex;
-    color;
+    color = Token.colors.white;
+    
+    constructor(){
+        super();
+    }
     
     GetTokens(str, start_index) {
         let tokens = [];
@@ -106,8 +103,14 @@ class TokenEater extends Tokenizer {
             return null;
         }
         this.lastIndex = start_index + match[0].length;
-
-        return [new Token(match[0], this.lastIndex, this.color, this.constructor.name)];
+        
+        let t = new Token(match[0], this.lastIndex, this.color, this.constructor.name);
+        return [t];
+    }
+    
+    color_override(new_color) {
+        this.color = new_color;
+        return this;
     }
 }
 
@@ -117,6 +120,29 @@ class TokenOperator extends Tokenizer {
     constructor() {
         super();
         this.tokenizers = Array.from(arguments);
+    }
+    
+    GetTokenizer(index) {
+        let tokenizer = this.tokenizers[index];
+        if (tokenizer instanceof TokenOperator)
+            return tokenizer;
+
+        if (!Array.isArray(tokenizer)) {
+            return new tokenizer();
+        }
+
+        let t = new tokenizer[0]();
+        for (let i = 1; i < tokenizer.length; i++) {
+            switch (tokenizer[i]) {
+                case "optional":
+                    t.isOptional = true;
+                    break;
+                case "terminal":
+                    t.isTerminal = true;
+                    break;
+            }
+        }
+        return t;
     }
 }
 
@@ -128,7 +154,8 @@ class TokenStack extends TokenOperator {
         this.lastIndex = start_index;
         for (let i = 0; i < Tokenizer.tokenChildLimit; i++) {
             let got_match = false;
-            for (let tokenizer of this.tokenizers) {
+            for (let j = 0; j < this.tokenizers.length; j++) {
+                let tokenizer = this.GetTokenizer(j);
                 let found_tokens = tokenizer.GetTokens(string, this.lastIndex);
                 if (found_tokens !== null) {
                     this.lastIndex = tokenizer.lastIndex;
@@ -155,20 +182,24 @@ class TokenChain extends TokenOperator {
     
     GetTokens(string, start_index) {
         this.lastIndex = start_index;
-        for (let token of this.tokenizers) {
-            if (token.GetTokens(string, this.lastIndex)) {
-                this.lastIndex = token.lastIndex;
-                this.containedTokens.push(token);
-                if (token.isTerminal)
-                    return true;
+        let tokens = [];
+        for (let i = 0; i < this.tokenizers.length; i++) {
+            let tokenizer = this.GetTokenizer(i);
+            let found_tokens = tokenizer.GetTokens(string, this.lastIndex);
+            if (found_tokens !== null) {
+                this.lastIndex = tokenizer.lastIndex;
+                tokens = tokens.concat(found_tokens);
+                if (tokenizer.isTerminal) {
+                    return tokens;
+                }
                 continue;
             }
-            else if (token.isOptional) {
+            if (tokenizer.isOptional) {
                 continue;
             }
-            return false;
+            return null;
         }
-        return true;
+        return tokens;
     }
 }
 
@@ -178,44 +209,63 @@ class GlobalContext extends TokenEater {
     // They're in an array, where the first is the tokenizer, additional are tags. recognized tags:
     // "terminal"
     tokenOperator = new TokenStack(
-        new Comment(),
+        Comment,
         // new FunctionDeclaration(),
-        new ClassDeclaration(),
-        new VariableDeclaration(),
-        new Keyword(),
-        new Digit(),
-        new StringToken(),
-        new Variable(),
-        new Whitespace(),
-        new VariousUnregisteredCharacters(),
-        new Unrecognized(),
-        new EndOfFile().terminal(),
+        ClassDeclaration,
+        VariableDeclaration,
+        // new FunctionCall(),
+        Keyword,
+        Digit,
+        StringToken,
+        Variable,
+        Whitespace,
+        VariousUnregisteredCharacters,
+        Unrecognized,
+        [EndOfFile, "terminal"],
     );
 }
 
 class Comment extends TokenEater {
     regex = /\/\/.*/y;
-    color = Token.colors["green"];
+    color = Token.colors.green;
 }
 
 class ClassDeclaration extends TokenEater {
     regex = /class(?=\W)/y;
-    color = Token.colors["blue"];
-    tokenOperator = new TokenStack(
-        new ClassName(),
+    color = Token.colors.blue;
+    tokenOperator = new TokenChain(
+        Whitespace,
+        ClassName,
+        Whitespace,
+        [ClassExtends, "optional"],
+        BlockStart,
     )
 }
 
+class ClassExtends extends TokenEater {
+    regex = /extends(?=\W)/y;
+    color = Token.colors.blue;
+    tokenOperator = new TokenChain(
+        Whitespace,
+        ClassName,
+        Whitespace,
+    )
+}
+
+class BlockStart extends TokenEater {
+    regex = /{/y;
+}
+
 class Keyword extends TokenEater {
-    color = Token.colors["blue"];
+    color = Token.colors.blue;
     // any keyword that doesn't force a specific context
     // well i mean a lot of them do but i don't account for it
-    regex = /(true|import|from|continue|break|false|undefined|null|extends|static|return|get|set|constructor|super|this|if|else|for|while|export|new|fetch|then|catch)(?=[\W])/y;
+    regex = /(true|import|from|continue|break|false|undefined|null|extends|static|return|get|set|constructor|super|this|if|else|for|while|export|new|fetch|then|catch)(?=\W)/y;
 }
 
 class ClassName extends TokenEater {
-    color = Token.colors["pink"];
-    regex = /([\w\d]+)/y;
+    color = Token.colors.pink;
+    regex = TokenEater.genericRegex.variable;
 }
 
 // class FunctionDeclaration extends TokenEater {
@@ -271,23 +321,82 @@ class ClassName extends TokenEater {
 //     }
 // }
 
+class FunctionName extends TokenEater {
+    color = Token.colors.green;
+    regex = TokenEater.genericRegex.variable;
+}
+
+class FunctionCall extends TokenEater {
+    color = Token.colors.green;
+    tokenOperator = new TokenChain(
+        FunctionName,
+        [Whitespace, "optional"],
+        Bracket,
+    )
+}
+
+class Bracket extends TokenEater {
+    tokenOperator = new TokenChain(
+        BracketOpen,
+        [Whitespace, "optional"],
+        new TokenStack(
+            // new Bracket(),
+            Variable,
+            Whitespace,
+            [BracketClose, "terminal"],
+        ),
+    )
+}
+
+class BracketSeparator extends TokenEater {
+    regex = /,/y;
+    color = Token.colors.blue;
+}
+
+class BracketOpen extends TokenEater {
+    regex = /\(/y
+    color = Token.colors.blue;
+}
+
+class BracketClose extends TokenEater {
+    regex = /\)/y
+    color = Token.colors.blue;
+}
+
 class VariableDeclaration extends TokenEater {
-    color = Token.colors["blue"];
+    color = Token.colors.blue;
     regex = /(var|let|const)(?=\W)/y;
 }
 
 class Variable extends TokenEater {
-    color = Token.colors["light blue"];
-    regex = /([\w\d]+)/y;
+    color = Token.colors.purple;
+    regex = /([a-zA-Z]\w*)(?=\W)/y;
+    tokenOperator = new TokenStack(
+        [VariableAccessor, "terminal"],
+        [Whitespace, "terminal"],
+        [CommandEnd, "terminal"],
+    )
+}
+
+class CommandEnd extends TokenEater {
+    regex = /[\n;]/y
+}
+
+class VariableAccessor extends TokenEater {
+    color = Token.colors.white;
+    regex = /\./y;
+    tokenOperator = new TokenChain(
+        Variable,
+    )
 }
 
 class StringToken extends TokenEater {
-    color = Token.colors["orange"];
-    regex = /(['"]).+?(['"])/y
+    color = Token.colors.orange;
+    regex = /(['"`]).+?(\1)/ym
 }
 
 class Digit extends TokenEater {
-    color = Token.colors["blue"];
+    color = Token.colors.blue;
     regex = /(\d+(\.\d+)?)/y
 }
 
