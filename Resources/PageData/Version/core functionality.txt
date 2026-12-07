@@ -1,3 +1,4 @@
+8.20261207 improve lexer primitives
 7.20261207 new angle of attack for the lexer!!
 6.20261206 tie up lexer for now
 5.20261206 update lexer again to not cause infinite loops

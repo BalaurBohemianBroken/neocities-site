@@ -1,4 +1,5 @@
 import { RequestText } from "/Resources/GenericScripts/requests.js";
+import { AddCSS } from "/Resources/GenericScripts/helpers.js";
 
 // these are kinda gross, but i've structured it like this so i can chain token declarations in a way akin to functional languages
 // stack(
@@ -10,59 +11,85 @@ import { RequestText } from "/Resources/GenericScripts/requests.js";
 // )
 // i'm sorta hijacking javascript's syntax to be nicer to work with, instead of needing new() declarations
 
+const PrimitiveTokenTypes = {
+    "unrecognized": 0,
+    "comment": 1,
+    "whitespace": 2,
+    "string": 3,
+    "literal": 4,
+    "number": 5,
+    "name": 6,
+    "regex": 7,
+    "symbol": 8,
+}
+export { PrimitiveTokenTypes };
+
+let cssText = `
+    .PrimitiveToken {
+        /* these match the names in primitiveTokenTypes */
+        &.unrecognized {
+            color: red;
+        }
+        &.comment {
+            color: green;
+        }
+        &.string, &.literal {
+            color: #a9761b;
+        }
+        &.number {
+            color: #4453cd;
+        }
+        &.name {
+            color: #2795a0;
+        }
+        &.regex {
+            color: #c37bd2;
+        }
+        &.symbol {
+            color: #a213a2;
+        }
+    }
+`;
+AddCSS(cssText);
+
 class PrimitiveToken {
     // Key rules about a primitive token:
     // Combining all tokens will recreate the original file exactly.
     // Primitives can never contain other primitives.
     //   - When it comes to things like strings with variables, they can be further broken down by more complex token types.
-    static types = {
-        unrecognized: 0,  // uh oh
-        comment: 1,
-        whitespace: 2,
-        string: 3,
-        number: 4,
-        name: 5,  // Mostly variables, a few keywords, like false, that represent a value.
-        symbol: 6,  // NOTE: \n is a symbol. This is because javascript allows you to omit ;.
-    }
-    
-    static typeColor = [
-        "red",
-        "green",
-        "white",
-        "orange",
-        "blue",
-        "yellow",
-        "purple",
-    ]
     
     static globalIndex = 0;  // bad form but oh well
     index;  // PrimitiveToken in master array.
     content;  // The token without any whitespace.
     type;  // Which primitive this is.
-    subtype;  // Type from the relevant Primitive class.
     
-    color;
+    startPos;
+    endPos;
     
-    constructor(content, type, subtype) {
+    constructor(content, type, start, end) {
         this.index = PrimitiveToken.globalIndex++;
         this.content = content;
         this.type = type;
-        this.subtype = subtype;
-        
-        this.color = PrimitiveToken.typeColor[this.type];
+        this.startPos = start;
+        this.endPos = end;
     }
     
     GetColoredString() {
-        return `<span style="color: ${this.color}">${this.content}</span>`;
+        return `<span class="PrimitiveToken ${this.type}">${this.content}</span>`;
     }
     
     static CreatePrimitiveTokens(javascript) {
+        PrimitiveToken.globalIndex = 0;
         let tokenizerStack = [
             PrimitiveComment,
             PrimitiveWhitespace,
+            
             PrimitiveString,
+            PrimitiveLiteral,
             PrimitiveNumber,
             PrimitiveName,
+            PrimitiveRegex,
+            
             PrimitiveSymbol,
             PrimitiveUnrecognized,
         ]
@@ -71,20 +98,29 @@ class PrimitiveToken {
         let index = 0;
         let length = javascript.length;
         let token_list = [];
-
+        
         while (index < length && loop_number++ < token_limit) {
             // could improve this by making things static but ehh
+            let got_token = false;
             for (let tokenizer of tokenizerStack) {
                 let t = new tokenizer();
                 let token = t.TryGetToken(javascript, index);
                 if (!token)
                     continue;
-                index += token.content.length;
+                got_token = true;
                 token_list.push(token);
                 break;
             }
+            if (!got_token) {
+                console.error("Failed to get token at index: " + index);
+                index += 1;
+            }
+            else {
+                index = token_list[token_list.length - 1].endPos;
+            }
         }
-        console.trace("Hit token limit!");
+        if (loop_number >= token_limit)
+            console.trace("Hit token limit!");
 
         return token_list;
     }
@@ -98,88 +134,76 @@ class PrimitiveTokenizer {
         return this.CheckPattern(str, index, this.regex);
     }
     
-    CheckPattern(str, index, pattern, subtype = -1) {
+    CheckPattern(str, index, pattern) {
         pattern.lastIndex = index;
         let match = pattern.exec(str);
         if (match) {
-            return new PrimitiveToken(match[0], this.type, subtype);
+            return new PrimitiveToken(match[0], this.type, index, index + match[0].length);
         }
         return null;
     }
 }
 
 class PrimitiveComment extends PrimitiveTokenizer {
-    static types = {
-        line: 0,
-        block: 1,
-    }
-    type = PrimitiveToken.types.comment;
+    type = "comment";
     line = /\/\/[^\n\r]*/y;
     block = /\/\*.*?\*\//ys;
     
     TryGetToken(str, index) {
-        let match = this.CheckPattern(str, index, this.line, PrimitiveComment.types.line);
+        let match = this.CheckPattern(str, index, this.line);
         if (match !== null)
             return match;
-        return this.CheckPattern(str, index, this.block, PrimitiveComment.types.block);
+        return this.CheckPattern(str, index, this.block);
     }
 }
 
 class PrimitiveWhitespace extends PrimitiveTokenizer {
-    type = PrimitiveToken.types.whitespace;
+    type = "whitespace";
     regex = /[ \t]+/y;
 }
 
 class PrimitiveString extends PrimitiveTokenizer {
-    static types = {
-        normal: 0,
-        literal: 1,
-    }
-    type = PrimitiveToken.types.string;
+    type = "string";
     speech = /"(?:[^"\\\n]|\\.)*"/y
     quote = /'(?:[^'\\\n]|\\.)*'/y
-    literal = /`(?:[^`\\\n]|\\.)*`/y
     
     TryGetToken(str, index) {
-        this.speech.lastIndex = index;
-        let match = this.speech.exec(str);
-        if (match) {
-            return new PrimitiveToken(match[0], this.type, PrimitiveString.types.normal);
-        }
-        
-        this.quote.lastIndex = index;
-        match = this.quote.exec(str);
-        if (match) {
-            return new PrimitiveToken(match[0], this.type, PrimitiveString.types.normal);
-        }
-
-        this.literal.lastIndex = index;
-        match = this.literal.exec(str);
-        if (match) {
-            return new PrimitiveToken(match[0], this.type, PrimitiveString.types.literal);
-        }
-        
-        return null;
+        let match = this.CheckPattern(str, index, this.speech);
+        if (match)
+            return match;
+        return this.CheckPattern(str, index, this.quote);
     }
 }
 
+class PrimitiveLiteral extends PrimitiveTokenizer {
+    type = "literal";
+    regex = /`(?:[^`\\\n]|\\.)*`/y;
+}
+
 class PrimitiveNumber extends PrimitiveTokenizer {
-    type = PrimitiveToken.types.number;
+    type = "number";
     regex = /-?[0-9]+(\.[0-9]+)?/y;  // I think technically negative can be defined with whitepsace, but i don't do that.
 }
 
 class PrimitiveName extends PrimitiveTokenizer {
-    type = PrimitiveToken.types.name;
+    type = "name";
     regex = /[a-zA-Z][a-zA-Z0-9_]*/y;
 }
 
 class PrimitiveSymbol extends PrimitiveTokenizer {
-    type = PrimitiveToken.types.symbol;
+    type = "symbol";
     regex = /[\n<>,./?;:'"\\|\[{\]}`~!@#$%^&*()\-_=+]/y;
 }
 
+class PrimitiveRegex extends PrimitiveTokenizer {
+    type = "regex";
+    // From: https://stackoverflow.com/a/17843773
+    // Good heavens.
+    regex = /\/((?![*+?])(?:[^\r\n\[/\\]|\\.|\[(?:[^\r\n\]\\]|\\.)*\])+)\/((?:g(?:im?|mi?)?|i(?:gm?|mg?)?|m(?:gi?|ig?)?)?)/y;
+}
+
 class PrimitiveUnrecognized extends PrimitiveTokenizer {
-    type = PrimitiveToken.types.unrecognized;
+    type = "unrecognized";
     regex = /./y;
 }
 
@@ -413,9 +437,7 @@ class Token {
 //     regex = /class(?=\W)/y;
 //     color = Token.colors.blue;
 //     tokenOperator = new TokenChain(
-//         Whitespace,
 //         ClassName,
-//         Whitespace,
 //         [ClassExtends, "optional"],
 //         BlockStart,
 //     )
@@ -608,6 +630,7 @@ class BJSLexer extends HTMLElement {
         this.innerHTML = "";
         let tokens = PrimitiveToken.CreatePrimitiveTokens(text);
         let new_text = "";
+        console.log(tokens);
         for (let token of tokens) {
             new_text += token.GetColoredString();
         }
