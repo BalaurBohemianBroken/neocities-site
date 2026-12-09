@@ -1,3 +1,4 @@
+18.20261209 add contexts to lexer; add property and function identification
 17.20261209 add keyword and keywordvar to lexer primitives
 16.20261209 fix bug causing token injection into lexer
 15.20261209 dramatically improve terminus performance

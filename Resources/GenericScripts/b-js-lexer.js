@@ -20,8 +20,13 @@ let css = `
     &.import {
         color: #8F37C0;
     }
-}
-`;
+    &.property {
+        color: #9e2e72;
+    }
+    &.function {
+        color: #8F37C0;
+    }
+}`;
 AddCSS(css);
 
 const TokenTypes = new Set([
@@ -30,6 +35,8 @@ const TokenTypes = new Set([
     "class",
     "import",
     "keyword",
+    "property",
+    "function",
 ])
 
 class Token {
@@ -238,7 +245,7 @@ class ClassReference extends TokenEater {
             return null;
 
         stream.Eat(2);
-        state.classes.add(second.content);
+        state.AddClass(second.content);
         return [
             new Token(stream, "keyword", first.index),
             new Token(stream, "class", second.index),
@@ -265,7 +272,7 @@ class Import extends TokenEater {
                 return null;
             
             if (token.type === "name") {
-                state.imports.add(token.content)
+                state.AddImport(token.content)
                 found_tokens.push(new Token(stream, "import", token.index));
             }
             else if (token.content === "}") {
@@ -309,7 +316,7 @@ class VariableDeclaration extends TokenEater {
             return null;
 
         stream.Eat(2);
-        state.variables.add(second.content);
+        state.AddVariable(second.content);
         return [
             new Token(stream, "keyword", first.index),
             new Token(stream, "variable", second.index),
@@ -329,10 +336,24 @@ class VariableAssignment extends TokenEater {
             return null;
 
         stream.Eat(2);
-        state.variables.add(first.content);
+        state.AddVariable(first.content);
         return [
             new Token(stream, "variable", first.index),
             new Token(stream, "notype", second.index),
+        ]
+    }
+}
+
+class FunctionUsage extends TokenEater {
+    static GetTokens(stream, state) {
+        let [first, second] = stream.Peek(2);
+        if (!first || !second || first.type !== "name" || second.content !== "(")
+            return null;
+        
+        state.AddFunction(first.content);
+        stream.Eat(2);
+        return [
+            new Token(stream, "function", first.index),
         ]
     }
 }
@@ -343,18 +364,64 @@ class ContextlessName extends TokenEater {
         let token = stream.Peek(1);
         if (!token || token.type !== "name")
             return null;
-        if (state.imports.has(token.content)) {
+        if (state.HasProperty(token.content)) {
             stream.Eat(1);
-            return [new Token(stream,  "import", token.index)];
+            return [new Token(stream, "property", token.index)];
         }
-        if (state.classes.has(token.content)) {
+        if (state.HasImport(token.content)) {
+            stream.Eat(1);
+            return [new Token(stream, "import", token.index)];
+        }
+        if (state.HasClass(token.content)) {
             stream.Eat(1);
             return [new Token(stream, "class", token.index)];
         }
-        if (state.variables.has(token.content)) {
+        if (state.HasFunction(token.content)) {
             stream.Eat(1);
-            return [new Token(stream,  "variable", token.index)];
+            return [new Token(stream, "function", token.index)];
         }
+        if (state.HasVariable(token.content)) {
+            stream.Eat(1);
+            return [new Token(stream, "variable", token.index)];
+        }
+        return null;
+    }
+}
+
+class PropertyDeclaration extends TokenEater {
+    static GetTokens(stream, state) {
+        let [first, second] = stream.Peek(2);
+        if (!first || (first.content !== "get" && first.content !== "set")
+        || !second || second.type !== "name")
+            return null;
+        
+        stream.Eat(2);
+        state.AddProperty(second.content);
+        return [
+            new Token(stream, "keyword", first.index),
+            new Token(stream, "property", second.index)
+        ];
+    }
+}
+
+class StartBlock extends TokenEater {
+    static GetTokens(stream, state) {
+        let t = stream.Peek(1);
+        if (!t || t.content !== "{")
+            return null;
+        stream.Eat(1);
+        state.PushContext();
+        return null;
+    }
+}
+
+class EndBlock extends TokenEater {
+    static GetTokens(stream, state) {
+        let t = stream.Peek(1);
+        if (!t || t.content !== "}")
+            return null;
+        stream.Eat(1);
+        state.PopContext();
         return null;
     }
 }
@@ -363,9 +430,13 @@ class GlobalContext {
     static tokenizers = [
         Import,
         ClassReference,
+        PropertyDeclaration,
         VariableDeclaration,
         VariableAssignment,
         ContextlessName,
+        FunctionUsage,
+        StartBlock,
+        EndBlock,
     ];
     
     static GetTokens(stream, state) {
@@ -390,10 +461,85 @@ class GlobalContext {
     }
 }
 
-class State {
-    imports = new Set();
+class ContextVariables {
+    imported = new Set();
     classes = new Set();
     variables = new Set();
+    properties = new Set();
+    functions = new Set();
+}
+
+class State {
+    // Javascript doesn't actually have a class scope, but I'm implementing one here.
+    contexts = [];
+    
+    constructor() {
+        this.PushContext();
+    }
+    
+    PushContext() {
+        this.contexts.push(new ContextVariables());
+    }
+    
+    PopContext() {
+        this.contexts.pop();
+        console.log("Destroyed context!")
+    }
+    
+    AddImport(name) {
+        this.contexts[this.contexts.length-1].imported.add(name);
+    }
+    HasImport(name) {
+        for (let c of this.contexts) {
+            if (c.imported.has(name))
+                return true;
+        }
+        return false;
+    }
+    
+    AddClass(name) {
+        this.contexts[this.contexts.length-1].classes.add(name);
+    }
+    HasClass(name) {
+        for (let c of this.contexts) {
+            if (c.classes.has(name))
+                return true;
+        }
+        return false;
+    }
+
+    AddVariable(name) {
+        this.contexts[this.contexts.length-1].variables.add(name);
+    }
+    HasVariable(name) {
+        for (let c of this.contexts) {
+            if (c.variables.has(name))
+                return true;
+        }
+        return false;
+    }
+
+    AddProperty(name) {
+        this.contexts[this.contexts.length-1].properties.add(name);
+    }
+    HasProperty(name) {
+        for (let c of this.contexts) {
+            if (c.properties.has(name))
+                return true;
+        }
+        return false;
+    }
+
+    AddFunction(name) {
+        this.contexts[this.contexts.length-1].functions.add(name);
+    }
+    HasFunction(name) {
+        for (let c of this.contexts) {
+            if (c.functions.has(name))
+                return true;
+        }
+        return false;
+    }
 }
 
 function CreateColoredString(primitive_stream, token_list) {
