@@ -128,7 +128,7 @@ class PrimitiveTokenStream {
         return this._Next(count, offset);
     }
     
-    Eat(count=1) {
+    Eat(count= 1) {
         return this._Next(count, 0, true);
     }
     
@@ -143,6 +143,7 @@ class PrimitiveTokenStream {
         let found_count = 0;
         let token = this.tokens[temp_index];
         while (found_count < count && temp_index < this.tokens.length) {
+            token = this.tokens[temp_index];
             if (token.type !== "whitespace" && token.type !== "comment") {
                 found_tokens[found_count] = token;
                 found_count++;

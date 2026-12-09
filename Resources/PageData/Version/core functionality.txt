@@ -1,3 +1,4 @@
+10.20261209 basic functionality on 2nd layer of parser
 9.20261208 more lexer work
 8.20261207 improve lexer primitives
 7.20261207 new angle of attack for the lexer!!

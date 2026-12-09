@@ -1,15 +1,21 @@
 import {RequestText} from "./requests.js";
 import {CreateTokenStream} from "./Lexer/primitives.js";
+import {AddCSS} from "./helpers.js";
 
-// these are kinda gross, but i've structured it like this so i can chain token declarations in a way akin to functional languages
-// stack(
-//   Tokenizer,
-//   chain(
-//     Tokenizer,
-//     Tokenizer
-//   )
-// )
-// i'm sorta hijacking javascript's syntax to be nicer to work with, instead of needing new() declarations
+let css = `
+.Token {
+    &.variable {
+        color: #2795a0;
+    }
+    &.class {
+        color: green;
+    }
+    &.keyword {
+        color: #4453cd;
+    }
+}
+`;
+AddCSS(css);
 
 const TokenTypes = new Set([
     "notype",
@@ -28,26 +34,38 @@ class Token {
         white: "#888",
         purple: "#9a399e"
     }
-
-    content;
-    primitives;
+    
+    get primitives() {
+        return this.stream.tokens.slice(this.start, this.end);
+    }
     get size() {
-        return this.primitives.length;
+        return this.end - this.start;
     }
-    get start() {
-        return this.primitives[0].index
-    }
-    get end() {
-        return this.start + this.size;
+    stream;  // Reference to stream object.
+    start;
+    end;
+    
+    constructor(stream, type, start, end = -1) {
+        this.stream = stream;
+        this.start = start;
+        this.end = end;
+        this.type = type;
+        
+        if (end === -1)
+            this.end = start + 1;
     }
     
-    constructor(primitives, type) {
-        this.primitives = primitives;
-        this.type = type;
+    GetContent() {
+        let p = this.primitives;
+        let str = "";
+        for (let token of p) {
+            str += token.content;
+        }
+        return str;
     }
 
     GetColoredString() {
-        return `<span class="Token ${this.type}">${this.content}</span>`;
+        return `<span class="Token ${this.type}">${this.GetContent()}</span>`;
     }
 }
 
@@ -206,17 +224,17 @@ class ClassReference extends TokenEater {
     static GetTokens(stream, state) {
         let re = /(class|extends|new)$/;
         let [first, second] = stream.Peek(2);
-        if (first.type !== "name" || second.type !== "name")
+        if (!first || !second || first.type !== "name" || second.type !== "name")
             return null;
-        let match = this.re.exec(first.content)
+        let match = re.exec(first.content)
         if (!match)
             return null;
 
         stream.Eat(2);
         state.classes.add(second.content);
         return [
-            new Token([first], "keyword"),
-            new Token([second], "class"),
+            new Token(stream, "keyword", first.index),
+            new Token(stream, "class", second.index),
         ]
     }
 }
@@ -225,7 +243,7 @@ class VariableDeclaration extends TokenEater {
     static GetTokens(stream, state) {
         let re = /(const|var|let)$/;
         let [first, second] = stream.Peek(2);
-        if (first.type !== "name" || second.type !== "name")
+        if (!first || !second || first.type !== "name" || second.type !== "name")
             return null;
         let match = re.exec(first.content);
         if (!match)
@@ -234,8 +252,8 @@ class VariableDeclaration extends TokenEater {
         stream.Eat(2);
         state.variables.add(second.content);
         return [
-            new Token([first], "keyword"),
-            new Token([second], "variable"),
+            new Token(stream, "keyword", first.index),
+            new Token(stream, "variable", second.index),
         ]
     }
 }
@@ -244,7 +262,7 @@ class VariableAssignment extends TokenEater {
     static GetTokens(stream, state) {
         let re = /(=|\+=|-=|\*=|\/=)$/;
         let [first, second] = stream.Peek(2);
-        if (first.type !== "name" || second.type !== "symbol")
+        if (!first || !second || first.type !== "name" || second.type !== "symbol")
             return null;
 
         let match = re.exec(second.content);
@@ -254,8 +272,8 @@ class VariableAssignment extends TokenEater {
         stream.Eat(2);
         state.variables.add(first.content);
         return [
-            new Token([first], "variable"),
-            new Token([second], "notype"),
+            new Token(stream, "variable", first.index),
+            new Token(stream, "notype", second.index),
         ]
     }
 }
@@ -263,16 +281,17 @@ class VariableAssignment extends TokenEater {
 class ContextlessName extends TokenEater {
     static GetTokens(stream, state) {
         let token = stream.Peek(1);
-        if (token.type !== "name")
+        if (!token || token.type !== "name")
             return null;
         if (state.variables.has(token.content)) {
             stream.Eat(1);
-            return [new Token([token], "variable")];
+            return [new Token(stream,  "variable", token.index)];
         }
         if (state.classes.has(token.content)) {
             stream.Eat(1);
-            return [new Token([token], "class")];
+            return [new Token(stream, "class", token.index)];
         }
+        return null;
     }
 }
 
@@ -293,6 +312,7 @@ class GlobalContext {
                 let tokens = tokenizer.GetTokens(stream, state);
                 if (tokens === null)
                     continue;
+                // console.log(tokenizer);
                 found_tokens = found_tokens.concat(tokens);
                 found_any_tokens = true;
                 break;
@@ -301,10 +321,17 @@ class GlobalContext {
             if (!found_any_tokens)
                 stream.Eat(1);
         }
+        return found_tokens;
     }
 }
 
+class State {
+    variables = new Set();
+    classes = new Set();
+}
+
 function CreateColoredString(primitive_stream, token_list) {
+    primitive_stream.seek = 0;
     let tli = 0;
     let string = "";
     while (primitive_stream.seek < primitive_stream.tokens.length) {
@@ -351,7 +378,9 @@ class BJSLexer extends HTMLElement {
     ParseJS(text) {
         this.innerHTML = "";
         let stream = CreateTokenStream(text);
-        let new_text = CreateColoredString(stream, []);
+        let tokens = GlobalContext.GetTokens(stream, new State());
+        console.log(tokens);
+        let new_text = CreateColoredString(stream, tokens);
         let container = document.createElement("pre");
         container.innerHTML = new_text;
         this.appendChild(container);
