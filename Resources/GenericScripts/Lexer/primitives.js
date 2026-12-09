@@ -24,6 +24,12 @@ let cssText = `
         &.symbol {
             color: #888;
         }
+        &.keyword {
+            color: #4453cd;
+        }
+        &.keywordvar {
+            color: #C037AB;
+        }
     }
 `;
 AddCSS(cssText);
@@ -35,10 +41,12 @@ const PrimitiveTokenTypes = new Set([
     "whitespace",
     "string",
     "literal",
+    "keyword",
+    "keywordvar",
     "number",
     "name",
     "regex",
-    "symbol", 
+    "symbol",
 ]);
 
 export function CreateTokenStream(javascript, token_limit = 10000) {
@@ -49,6 +57,8 @@ export function CreateTokenStream(javascript, token_limit = 10000) {
 
         PrimitiveString,
         PrimitiveLiteral,
+        PrimitiveKeywordVariable,
+        PrimitiveKeyword,
         PrimitiveNumber,
         PrimitiveName,
         PrimitiveRegex,
@@ -214,6 +224,18 @@ class PrimitiveLiteral extends PrimitiveTokenizer {
     regex = /`(?:[^`\\]|\\.)*`/y;
 }
 
+class PrimitiveKeyword extends PrimitiveTokenizer {
+    type = "keyword";
+    // yoinked from w3
+    // some of these have been moved into primitivekeywordvariable
+    regex = /(abstract|arguments|async|await|boolean|break|byte|case|catch|char|class|const|continue|debugger|default|delete|do|double|else|enum|eval|export|extends|final|finally|float|for|function|goto|if|implements|import|in|instanceof|int|interface|let|long|native|new|package|private|protected|public|return|short|static|super|switch|synchronized|throw|throws|transient|try|typeof|using|var|void|volatile|while|with|yield|get|set)(?=\W)/y;
+}
+
+class PrimitiveKeywordVariable extends PrimitiveTokenizer {
+    type = "keywordvar";
+    regex = /(true|false|this|null|undefined)(?=\W)/y;
+}
+
 class PrimitiveNumber extends PrimitiveTokenizer {
     type = "number";
     regex = /-?[0-9]+(\.[0-9]+)?/y;  // I think technically negative can be defined with whitepsace, but i don't do that.
@@ -226,7 +248,7 @@ class PrimitiveName extends PrimitiveTokenizer {
 
 class PrimitiveSymbol extends PrimitiveTokenizer {
     type = "symbol";
-    regex = /[\n<>,./?;:'"\\|\[{\]}`~!@#$%^&*()\-_=+]/y;
+    regex = /(===|==|!==|>=|<=|>|<|\+=|-=|\/=|\*\*=|\*=|%=)|[\n<>,./?;:'"\\|\[{\]}`~!@#$%^&*()\-_=+]/y;
 }
 
 class PrimitiveRegex extends PrimitiveTokenizer {

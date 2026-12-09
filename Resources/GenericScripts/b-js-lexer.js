@@ -1,6 +1,6 @@
 import {RequestText} from "./requests.js";
 import {CreateTokenStream} from "./Lexer/primitives.js";
-import {AddCSS} from "./helpers.js";
+import {AddCSS, EscapeHTML} from "./helpers.js";
 
 let css = `
 .Token {
@@ -232,7 +232,7 @@ class ClassReference extends TokenEater {
     static GetTokens(stream, state) {
         let re = /(class|extends|new)$/;
         let [first, second] = stream.Peek(2);
-        if (!first || !second || first.type !== "name" || second.type !== "name")
+        if (!first || !second || first.type !== "keyword" || second.type !== "name")
             return null;
         if (!re.exec(first.content))
             return null;
@@ -302,7 +302,7 @@ class VariableDeclaration extends TokenEater {
     static GetTokens(stream, state) {
         let re = /(const|var|let)$/;
         let [first, second] = stream.Peek(2);
-        if (!first || !second || first.type !== "name" || second.type !== "name")
+        if (!first || !second || first.type !== "keyword" || second.type !== "name")
             return null;
         let match = re.exec(first.content);
         if (!match)
@@ -319,7 +319,7 @@ class VariableDeclaration extends TokenEater {
 
 class VariableAssignment extends TokenEater {
     static GetTokens(stream, state) {
-        let re = /(=|\+=|-=|\*=|\/=)$/;
+        let re = /(\+=|-=|\/=|\*\*=|\*=|%=|=)$/;
         let [first, second] = stream.Peek(2);
         if (!first || !second || first.type !== "name" || second.type !== "symbol")
             return null;
