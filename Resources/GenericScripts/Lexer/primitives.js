@@ -138,14 +138,14 @@ class PrimitiveTokenStream {
             // if you just want to skip a bunch of stuff, eat the tokens you don't care about
             console.trace("don't use eat and offset together!!!!!!");
         }
-        let temp_index = this.seek + offset;
+        let temp_index = this.seek;
         let found_tokens = Array(count).fill(undefined);
-        let found_count = 0;
-        let token = this.tokens[temp_index];
+        let found_count = -offset;
         while (found_count < count && temp_index < this.tokens.length) {
-            token = this.tokens[temp_index];
+            let token = this.tokens[temp_index];
             if (token.type !== "whitespace" && token.type !== "comment") {
-                found_tokens[found_count] = token;
+                if (found_count >= 0)
+                    found_tokens[found_count] = token;
                 found_count++;
             }
             

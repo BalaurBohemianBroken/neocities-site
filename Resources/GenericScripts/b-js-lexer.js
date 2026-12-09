@@ -21,6 +21,7 @@ const TokenTypes = new Set([
     "notype",
     "variable",
     "class",
+    "import",
     "keyword",
 ])
 
@@ -226,8 +227,7 @@ class ClassReference extends TokenEater {
         let [first, second] = stream.Peek(2);
         if (!first || !second || first.type !== "name" || second.type !== "name")
             return null;
-        let match = re.exec(first.content)
-        if (!match)
+        if (!re.exec(first.content))
             return null;
 
         stream.Eat(2);
@@ -236,6 +236,58 @@ class ClassReference extends TokenEater {
             new Token(stream, "keyword", first.index),
             new Token(stream, "class", second.index),
         ]
+    }
+}
+
+class Import extends TokenEater {
+    static GetTokens(stream, state) {
+        let [first, second] = stream.Peek(2);
+        if (!first || !second || first.content !== "import" || second.content !== "{")
+            return null;
+        
+        let found_tokens = [
+            new Token(stream, "keyword", first.index),
+            new Token(stream, "notype", second.index),
+        ];
+        
+        let offset = 2;
+        let token = stream.Peek(1, offset++);
+        let autobreak = 50;
+        for (autobreak > 0; autobreak--;) {
+            if (token === undefined)
+                return null;
+            
+            if (token.type === "name") {
+                state.imports.add(token.content)
+                found_tokens.push(new Token(stream, "import", token.index));
+            }
+            else if (token.content === "}") {
+                found_tokens.push(new Token(stream, "notype", token.index));
+                break;
+            }
+            else if (token.content === ",") {
+                found_tokens.push(new Token(stream, "notype", token.index));
+            }
+            else {
+                // uh oh we didn't expect this!
+                console.error("Unexpected token in Import expression.", token, found_tokens);
+                return null;
+            }
+            token = stream.Peek(1, offset++);
+        }
+        if (autobreak <= 0) {
+            console.trace("Hit autobreak on Import");
+            return null;
+        }
+        
+        let from_keyword = stream.Peek(1, offset++);
+        if (!from_keyword || from_keyword.content !== "from") {
+            console.error("Expected keyword 'from' in import!", token);
+            return null;
+        }
+        found_tokens.push(new Token(stream, "keyword", from_keyword.index));
+        stream.Eat(offset);
+        return found_tokens;
     }
 }
 
@@ -280,9 +332,18 @@ class VariableAssignment extends TokenEater {
 
 class ContextlessName extends TokenEater {
     static GetTokens(stream, state) {
+        // TODO: Maybe add these to a list that gets parsed later, to account for later definitions
         let token = stream.Peek(1);
         if (!token || token.type !== "name")
             return null;
+        if (state.imports.has(token.content)) {
+            stream.Eat(1);
+            return [new Token(stream,  "import", token.index)];
+        }
+        if (state.classes.has(token.content)) {
+            stream.Eat(1);
+            return [new Token(stream, "class", token.index)];
+        }
         if (state.variables.has(token.content)) {
             stream.Eat(1);
             return [new Token(stream,  "variable", token.index)];
@@ -297,6 +358,7 @@ class ContextlessName extends TokenEater {
 
 class GlobalContext {
     static tokenizers = [
+        Import,
         ClassReference,
         VariableDeclaration,
         VariableAssignment,
@@ -326,8 +388,9 @@ class GlobalContext {
 }
 
 class State {
-    variables = new Set();
+    imports = new Set();
     classes = new Set();
+    variables = new Set();
 }
 
 function CreateColoredString(primitive_stream, token_list) {
@@ -379,7 +442,6 @@ class BJSLexer extends HTMLElement {
         this.innerHTML = "";
         let stream = CreateTokenStream(text);
         let tokens = GlobalContext.GetTokens(stream, new State());
-        console.log(tokens);
         let new_text = CreateColoredString(stream, tokens);
         let container = document.createElement("pre");
         container.innerHTML = new_text;
