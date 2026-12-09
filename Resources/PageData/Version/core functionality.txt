@@ -1,3 +1,4 @@
+16.20261209 fix bug causing token injection into lexer
 15.20261209 dramatically improve terminus performance
 14.20261209 makes lexer only run when visible
 13.20261209 better colouring

@@ -1,4 +1,4 @@
-import {AddCSS} from "../helpers.js";
+import {AddCSS, EscapeHTML} from "../helpers.js";
 
 let cssText = `
     .PrimitiveToken {
@@ -111,7 +111,7 @@ class PrimitiveToken {
     }
 
     GetColoredString() {
-        return `<span class="PrimitiveToken ${this.type}">${this.content}</span>`;
+        return `<span class="PrimitiveToken ${this.type}">${EscapeHTML(this.content)}</span>`;
     }
 }
 

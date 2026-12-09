@@ -73,7 +73,7 @@ class Token {
     }
 
     GetColoredString() {
-        return `<span class="Token ${this.type}">${this.GetContent()}</span>`;
+        return `<span class="Token ${this.type}">${EscapeHTML(this.GetContent())}</span>`;
     }
 }
 
