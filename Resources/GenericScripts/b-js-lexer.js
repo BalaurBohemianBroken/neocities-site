@@ -434,11 +434,22 @@ class BJSLexer extends HTMLElement {
 
     constructor() {
         super();
-        RequestText(this.getAttribute("src"), this.ParseJS.bind(this))
+        this.TryRun();
     }
     
     attributeChangedCallback(name, oldValue, newValue) {
-        RequestText(newValue, this.ParseJS.bind(this))
+        this.TryRun();
+    }
+    
+    // sort of a hack, this makes sure it doesn't run on the initial load of the page.
+    connectedCallback() {
+        this.TryRun();
+    }
+    
+    TryRun() {
+        if (!this.checkVisibility())
+            return false;
+        RequestText(this.getAttribute("src"), this.ParseJS.bind(this));
     }
     
     ParseJS(text) {
