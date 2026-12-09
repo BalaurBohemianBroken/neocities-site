@@ -211,7 +211,7 @@ class PrimitiveString extends PrimitiveTokenizer {
 
 class PrimitiveLiteral extends PrimitiveTokenizer {
     type = "literal";
-    regex = /`(?:[^`\\\n]|\\.)*`/y;
+    regex = /`(?:[^`\\]|\\.)*`/y;
 }
 
 class PrimitiveNumber extends PrimitiveTokenizer {
