@@ -431,6 +431,7 @@ function ReadFromArray(array) {
 
 class BJSLexer extends HTMLElement {
     static observedAttributes = ["src"];
+    initialized = false;
 
     constructor() {
         super();
@@ -438,6 +439,7 @@ class BJSLexer extends HTMLElement {
     }
     
     attributeChangedCallback(name, oldValue, newValue) {
+        this.initialized = false;
         this.TryRun();
     }
     
@@ -447,8 +449,9 @@ class BJSLexer extends HTMLElement {
     }
     
     TryRun() {
-        if (!this.checkVisibility())
+        if (this.initialized || !this.checkVisibility())
             return false;
+        this.initialized = true;
         RequestText(this.getAttribute("src"), this.ParseJS.bind(this));
     }
     

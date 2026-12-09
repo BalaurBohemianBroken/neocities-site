@@ -29,9 +29,7 @@ export class BDataPoint extends HTMLElement {
         return null;
     }
     
-    get content() {
-        return this.querySelector(":scope > .BodyContent");
-    }
+    content = null;
     
     get children() {
         return this.querySelectorAll(":scope > b-data");
@@ -50,6 +48,7 @@ export class BDataPoint extends HTMLElement {
     
     constructor() {
         super();
+        this.content = this.querySelector(":scope > .BodyContent");
         this.menuNameElement = this.querySelector(":scope > .MenuName");  // Already has custom element.
         if (this.menuNameElement === null) {
             this.menuNameElement = document.createElement("p");
@@ -98,14 +97,17 @@ export class BDataPoint extends HTMLElement {
             return;
         
         if (BDataPoint.currentlySelected) {
+            // Return the current element to its parent & unselect
+            let current = BDataPoint.mainPanel.querySelector(":scope > .BodyContent");
+            BDataPoint.currentlySelected.appendChild(current);
             BDataPoint.currentlySelected.menuNameElement.classList.remove("Selected");
         }
         BDataPoint.mainPanel.innerHTML = "";
         BDataPoint.currentlySelected = this;
         
         this.menuNameElement.classList.add("Selected");
-        BDataPoint.mainPanel.appendChild(this.content.cloneNode(true));
-        // terminus.data_point_selected = data_point;
+        // Move body content from this element into the main element.
+        BDataPoint.mainPanel.appendChild(this.content);
         BDataPoint.mainPanel.scroll(0, 0);
         // Putting it here makes it only update if there is body content. 
         window.location.hash = "#" + encodeURI(this.fullName);
