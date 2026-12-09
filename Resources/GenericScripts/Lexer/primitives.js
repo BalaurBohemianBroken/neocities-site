@@ -22,7 +22,7 @@ let cssText = `
             color: #c37bd2;
         }
         &.symbol {
-            color: #a213a2;
+            color: #888;
         }
     }
 `;

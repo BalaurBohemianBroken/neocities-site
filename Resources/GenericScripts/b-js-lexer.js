@@ -4,6 +4,10 @@ import {AddCSS} from "./helpers.js";
 
 let css = `
 .Token {
+    color: #F00;
+    &.notype {
+        color: #888;
+    }
     &.variable {
         color: #2795a0;
     }
@@ -12,6 +16,9 @@ let css = `
     }
     &.keyword {
         color: #4453cd;
+    }
+    &.import {
+        color: #8F37C0;
     }
 }
 `;
@@ -347,10 +354,6 @@ class ContextlessName extends TokenEater {
         if (state.variables.has(token.content)) {
             stream.Eat(1);
             return [new Token(stream,  "variable", token.index)];
-        }
-        if (state.classes.has(token.content)) {
-            stream.Eat(1);
-            return [new Token(stream, "class", token.index)];
         }
         return null;
     }
