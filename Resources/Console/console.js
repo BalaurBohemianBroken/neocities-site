@@ -224,14 +224,17 @@ function Console() {
     b_console.input_field_e.addEventListener("keydown", OnConsoleInput);
 
     // Requests
-    RequestText("/Resources/PageData/Version/_.txt", function(data) {
-        b_console.versions["_"] = data;
+    RequestText("/Resources/PageData/Version/console.txt", function(data) {
+        b_console.versions["console"] = data;
     });
     RequestText("/Resources/PageData/Version/MEMORIES OF HIM.txt", function(data) {
         b_console.versions["MEMORIES OF HIM"] = data;
     });
     RequestText("/Resources/PageData/Version/terminus.txt", function(data) {
         b_console.versions["terminus"] = data;
+    });
+    RequestText("/Resources/PageData/Version/core functionality.txt", function(data) {
+        b_console.versions["core functionality"] = data;
     });
 
     // Boot process
