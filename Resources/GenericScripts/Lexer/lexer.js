@@ -363,6 +363,8 @@ class FileState {
     blocksQueue = [];  // Start blocks push to here. End blocks pop and match.
     blocksStart = [];
     
+    lines;
+    
     tokens = [];  // Only Tokens
     allTokens = [];  // Mixture of Tokens and PrimitiveTokens that reconstruct the original string.
     _tokensRemoved = 0;
@@ -370,6 +372,8 @@ class FileState {
     constructor(primitive_stream) {
         this.primitiveStream = primitive_stream;
         this.allTokens = this.primitiveStream.tokens.slice();
+        this.lines = primitive_stream.lines;
+        
         this.PushContext();
     }
     
@@ -382,7 +386,6 @@ class FileState {
             token.index = offset_index;
             this.allTokens.splice(offset_index, token.length, token);
             this._tokensRemoved += token.length - 1;
-            console.log(token);
         }
     }
 
