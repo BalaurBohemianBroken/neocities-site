@@ -146,7 +146,7 @@ class BJSLexer extends HTMLElement {
     static _innerHTML = `
 <div style="display: flex;">
     <b-js-lexer-collapse-region></b-js-lexer-collapse-region>
-    <pre style="margin:0; flex-grow: 1; padding-left: 10px;"></pre>
+    <pre style="font-size: 12px; margin:0; flex-grow: 1; padding-left: 10px;"></pre>
 </div>
 `;
     
