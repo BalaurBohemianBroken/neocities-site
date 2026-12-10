@@ -38,11 +38,11 @@ function ReadFromArray(array) {
 
 class CollapseRegion extends HTMLElement {
     static lineHeight = 14;  // this was nightmarish
-    static offsetVertical = 7;
+    static offsetVertical = 0;
     static symbolCollapsed = "🞂";
     static symbolUncollapsed = "🞃";
     static _innerHTML = StringToElements(`
-    <span style="cursor: pointer;">${CollapseRegion.symbolUncollapsed}</span>
+    <img src="/Resources/Terminus/uncollapsed.svg" width="14" height="14" style="cursor: pointer;">${CollapseRegion.symbolUncollapsed}</img>
     <div></div>
     `);
     symbolE;
@@ -53,8 +53,7 @@ class CollapseRegion extends HTMLElement {
     start;
     end;
     block_id;
-    
-    static test = 0;
+    folded = false;
     
     constructor(parent, block_id, start, end) {
         super();
@@ -63,6 +62,8 @@ class CollapseRegion extends HTMLElement {
         this.symbolE = this.children[0];
         this.containerE = this.children[1];
         
+        this.symbolE.addEventListener("click", this.ToggleFold.bind(this));
+        
         this.parent = parent;
         if (this.parent !== null)
             this.parent.AddChild(this);
@@ -70,15 +71,41 @@ class CollapseRegion extends HTMLElement {
         this.start = start;
         this.end = end;
         
-        this.symbolE.style.fontSize = "2em";
-        this.symbolE.style.color = "#888";
+        this.symbolE.style.filter = "invert(50%)";
         this.symbolE.style.position = "absolute";
+        this.symbolE.style.height = CollapseRegion.lineHeight + "px";
         this.symbolE.style.top = this.start * CollapseRegion.lineHeight - CollapseRegion.offsetVertical + "px";
+        
+        this.ToggleFold();
     }
     
     AddChild(child) {
         this.childRegions.push(child);
         this.containerE.appendChild(child);
+    }
+    
+    ToggleFold() {
+        let block = document.getElementById(this.block_id);
+
+        let ellipses = block.children[0];
+        let content = block.children[1];
+
+        if (!this.folded) {
+            ellipses.style.display = "";
+            content.style.display = "none";
+            
+            this.symbolE.style.transform = "rotate(-90deg)";
+            this.containerE.style.display = "none";
+        }
+        else {
+            ellipses.style.display = "none";
+            content.style.display = "";
+
+            this.symbolE.style.transform = "";
+            this.containerE.style.display = "";
+        }
+        
+        this.folded = !this.folded;
     }
 }
 customElements.define("b-js-lexer-collapsible", CollapseRegion);
@@ -158,20 +185,7 @@ class BJSLexer extends HTMLElement {
                 console.trace("uh oh");
                 break;
             }
-            
-            continue;
-            // TODO: If I have multiple lexers this will break. As will token-block-id and any other static variable.
-            let button_id = "block-fold-" + block.index;
-            let fold_event = `BJSLexer.ToggleFold(${button_id}, ${block.blockID})`;
-            lines[block_line_start] += `<span id="${button_id}" style="position: absolute; top: ${line_height * block_line_start}px"><span onclick="${fold_event}" style="cursor: pointer;">${BJSLexer.symbolUncollapsed}</span><span>`;
-            lines[block_line_end] = `</span>` + lines[block_line_end];
-            
-            let e_block = document.getElementById(block.blockID);
-            let ellipses = e_block.children[0];
-            ellipses.addEventListener("click", function() {BJSLexer.ToggleFold(button_id, block.blockID)});
-            ellipses.style.cursor = "pointer";
         }
-        console.log(regions);
         this.eFolding.append(...regions);
     }
     
