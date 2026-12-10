@@ -1,3 +1,4 @@
+22.20261210 position folding buttons properly
 21.20261210 rough first draft of line collapse
 20.20261210 improve lexer usability
 19.20261210 add basic collapsing of blocks to lexer

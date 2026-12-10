@@ -37,7 +37,8 @@ function ReadFromArray(array) {
 }
 
 class CollapseRegion extends HTMLElement {
-    static line_height = "17.95";  // this was nightmarish
+    static lineHeight = 14;  // this was nightmarish
+    static offsetVertical = 7;
     static symbolCollapsed = "🞂";
     static symbolUncollapsed = "🞃";
     static _innerHTML = StringToElements(`
@@ -53,6 +54,8 @@ class CollapseRegion extends HTMLElement {
     end;
     block_id;
     
+    static test = 0;
+    
     constructor(parent, block_id, start, end) {
         super();
         this.appendChild(CollapseRegion._innerHTML[0].cloneNode(true));
@@ -66,6 +69,11 @@ class CollapseRegion extends HTMLElement {
         this.block_id = block_id;
         this.start = start;
         this.end = end;
+        
+        this.symbolE.style.fontSize = "2em";
+        this.symbolE.style.color = "#888";
+        this.symbolE.style.position = "absolute";
+        this.symbolE.style.top = this.start * CollapseRegion.lineHeight - CollapseRegion.offsetVertical + "px";
     }
     
     AddChild(child) {
@@ -79,7 +87,7 @@ class BJSLexer extends HTMLElement {
     static observedAttributes = ["src"];
     static _innerHTML = `
 <div style="display: flex;">
-    <pre style="width: 20px; display: flex;"></pre>
+    <pre style="min-width: 10px; display: flex; position: relative;"></pre>
     <pre style="flex-grow: 1; padding-left: 10px;"></pre>
 </div>
 `;
@@ -164,8 +172,7 @@ class BJSLexer extends HTMLElement {
             ellipses.style.cursor = "pointer";
         }
         console.log(regions);
-        
-        // this.eFolding.innerHTML = lines.join("");
+        this.eFolding.append(...regions);
     }
     
     static ToggleFold(button_id, block_id) {
