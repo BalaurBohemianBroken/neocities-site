@@ -1,36 +1,39 @@
 import {AddCSS, EscapeHTML} from "../helpers.js";
 
 let cssText = `
-    .PrimitiveToken {
-        /* these match the names in primitiveTokenTypes */
-        &.unrecognized {
-            color: red;
-        }
-        &.comment {
-            color: green;
-        }
-        &.string, &.literal {
-            color: #a9761b;
-        }
-        &.number {
-            color: #4453cd;
-        }
-        &.name {
-            color: #2795a0;
-        }
-        &.regex {
-            color: #c37bd2;
-        }
-        &.symbol {
-            color: #888;
-        }
-        &.keyword {
-            color: #4453cd;
-        }
-        &.keywordvar {
-            color: #C037AB;
-        }
+.PrimitiveToken {
+    /* these match the names in primitiveTokenTypes */
+    &.unrecognized {
+        color: red;
     }
+    &.notype {
+        color: #888;
+    }
+    &.comment {
+        color: green;
+    }
+    &.string, &.literal {
+        color: #a9761b;
+    }
+    &.number {
+        color: #4453cd;
+    }
+    &.name {
+        color: #2795a0;
+    }
+    &.regex {
+        color: #c37bd2;
+    }
+    &.symbol {
+        color: #888;
+    }
+    &.keyword {
+        color: #4453cd;
+    }
+    &.keywordvar {
+        color: #C037AB;
+    }
+}
 `;
 AddCSS(cssText);
 
@@ -51,6 +54,7 @@ const PrimitiveTokenTypes = new Set([
 
 export function CreateTokenStream(javascript, token_limit = 10000) {
     PrimitiveToken.globalIndex = 0;
+    PrimitiveToken.globalLine = 0;
     let tokenizerStack = [
         PrimitiveComment,
         PrimitiveWhitespace,
@@ -105,12 +109,15 @@ class PrimitiveToken {
     //   - When it comes to things like strings with variables, they can be further broken down by more complex token types.
 
     static globalIndex = 0;  // bad form but oh well
+    static globalLine = 0;
     index;  // PrimitiveToken in PrimitiveTokenStream.
     content;  // The token without any whitespace.
     type;  // Which primitive this is.
 
     startPos;
     endPos;
+    startLine;
+    endLine;
 
     constructor(content, type, start, end) {
         this.index = PrimitiveToken.globalIndex++;
@@ -118,6 +125,9 @@ class PrimitiveToken {
         this.type = type;
         this.startPos = start;
         this.endPos = end;
+        this.startLine = PrimitiveToken.globalLine;
+        PrimitiveToken.globalLine += content.split("\n").length - 1;
+        this.endLine = PrimitiveToken.globalLine;
     }
 
     GetColoredString() {

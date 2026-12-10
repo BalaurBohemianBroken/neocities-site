@@ -1,3 +1,4 @@
+92.20261210 add basic collapsing of blocks to lexer
 91.20261209 dramatically improve terminus performance
 90.20261207 improve lexer primitives
 89.20261206 tie up lexer for now
