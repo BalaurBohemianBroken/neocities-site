@@ -138,21 +138,27 @@ class PrimitiveToken {
 class PrimitiveTokenStream {
     tokens;
     seek;
+    lines;
+    
+    get isExhausted() {
+        return this.seek >= this.tokens.length;
+    }
     
     constructor(tokens) {
         this.seek = 0;
         this.tokens = tokens;
+        this.lines = tokens[tokens.length - 1].endLine;
     }
     
-    Peek(count= 1, offset= 0) {
-        return this._Next(count, offset);
+    Peek(count= 1, offset= 0, filter = true) {
+        return this._Next(count, offset, false, filter);
     }
     
-    Eat(count= 1) {
-        return this._Next(count, 0, true);
+    Eat(count= 1, filter = true) {
+        return this._Next(count, 0, true, filter);
     }
     
-    _Next(count= 1, offset = 0, eat = false) {
+    _Next(count= 1, offset = 0, eat = false, filter = true) {
         if (offset !== 0 && eat) {
             // it breaks the rules of how this should be parsed
             // if you just want to skip a bunch of stuff, eat the tokens you don't care about
@@ -163,7 +169,7 @@ class PrimitiveTokenStream {
         let found_count = -offset;
         while (found_count < count && temp_index < this.tokens.length) {
             let token = this.tokens[temp_index];
-            if (token.type !== "whitespace" && token.type !== "comment") {
+            if (!filter || (token.type !== "whitespace" && token.type !== "comment")) {
                 if (found_count >= 0)
                     found_tokens[found_count] = token;
                 found_count++;

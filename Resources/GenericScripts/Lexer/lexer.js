@@ -47,19 +47,21 @@ class Token {
     stream;  // Reference to stream object.
     start;
     end;
-    
-    static globalIndex = 0;
-    index;  // Position in GlobalContext token list.
+    length;
+
+    // Filled by FileState
+    index;
+    fileState;
 
     constructor(stream, type, start, end = -1) {
         this.stream = stream;
         this.start = start;
         this.end = end;
         this.type = type;
-        this.index = Token.globalIndex++;
 
         if (end === -1)
             this.end = start + 1;
+        this.length = this.end - this.start;
     }
 
     GetContent() {
@@ -78,6 +80,7 @@ class Token {
 
 class TokenBlockOpen extends Token {
     partner = null;
+    get blockID() { return `token-block-${this.index}` };
     
     CanFold() {
         if (!this.partner)
@@ -86,11 +89,7 @@ class TokenBlockOpen extends Token {
     }
 
     GetColoredString() {
-        if (this.CanFold()) {
-            let tokenid = `token-block-${this.index}`;
-            return `<span class="Token ${this.type}">${EscapeHTML(this.GetContent())}</span><span>...</span><span id="${tokenid}" style="display:none;">`;
-        }
-        return super.GetColoredString();
+        return super.GetColoredString() + `<span id="${this.blockID}"><span style="display:none;">...</span><span>`;
     }
 }
 
@@ -104,10 +103,7 @@ class TokenBlockClose extends Token {
     }
 
     GetColoredString() {
-        if (this.CanFold()) {
-            return `</span><span class="Token ${this.type}">${EscapeHTML(this.GetContent())}</span>`;
-        }
-        return super.GetColoredString();
+        return `</span></span>` + super.GetColoredString();
     }
 }
 
@@ -325,27 +321,31 @@ class GlobalContext {
         EndBlock,
     ];
 
-    static GetTokens(stream, state) {
+    static FillState(state) {
         Token.globalIndex = 0;
         let iteration_limit = 10000;
-        let found_tokens = [];
-        for (let i = 0; i < iteration_limit; i++) {
+        for (iteration_limit > 0; iteration_limit--;) {
+            if (state.primitiveStream.isExhausted)
+                break;
+            
             let found_any_tokens = false;
             for (let tokenizer of GlobalContext.tokenizers) {
-                let tokens = tokenizer.GetTokens(stream, state);
+                let tokens = tokenizer.GetTokens(state.primitiveStream, state);
                 if (tokens === null)
                     continue;
                 // console.log(tokenizer);
-                found_tokens = found_tokens.concat(tokens);
+                state.AddTokens(tokens);
                 found_any_tokens = true;
                 break;
             }
 
             if (!found_any_tokens)
-                stream.Eat(1);
+                state.primitiveStream.Eat(1, false);
         }
+        if (iteration_limit <= 0)
+            console.trace("Hit iteration limit!!");
         
-        return found_tokens;
+        return state;
     }
 }
 
@@ -357,14 +357,33 @@ class ContextState {
     functions = new Set();
 }
 
-class VariableState {
-    // Javascript doesn't actually have a class scope, but I'm implementing one here.
+class FileState {
+    primitiveStream = null;
     contexts = [];
     blocksQueue = [];  // Start blocks push to here. End blocks pop and match.
     blocksStart = [];
+    
+    tokens = [];  // Only Tokens
+    allTokens = [];  // Mixture of Tokens and PrimitiveTokens that reconstruct the original string.
+    _tokensRemoved = 0;
 
-    constructor() {
+    constructor(primitive_stream) {
+        this.primitiveStream = primitive_stream;
+        this.allTokens = this.primitiveStream.tokens.slice();
         this.PushContext();
+    }
+    
+    AddTokens(tokens) {
+        for (let token of tokens) {
+            this.tokens.push(token);
+            
+            token.fileState = this;
+            let offset_index = token.start - this._tokensRemoved;
+            token.index = offset_index;
+            this.allTokens.splice(offset_index, token.length, token);
+            this._tokensRemoved += token.length - 1;
+            console.log(token);
+        }
     }
 
     PushContext() {
@@ -442,4 +461,4 @@ class VariableState {
     }
 }
 
-export {GlobalContext, VariableState};
+export {GlobalContext, FileState};

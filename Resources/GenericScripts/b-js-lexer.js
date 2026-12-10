@@ -1,6 +1,6 @@
 import {RequestText} from "./requests.js";
 import {CreateTokenStream} from "./Lexer/primitives.js";
-import {GlobalContext, VariableState} from "./Lexer/lexer.js";
+import {GlobalContext, FileState} from "./Lexer/lexer.js";
 
 function GetTokenHTML(primitive_stream, token_list) {
     primitive_stream.seek = 0;
@@ -37,10 +37,27 @@ function ReadFromArray(array) {
 
 class BJSLexer extends HTMLElement {
     static observedAttributes = ["src"];
+    static _innerHTML = `
+<div style="display: flex;">
+    <pre style="width: 20px;"></pre>
+    <pre style="flex-grow: 1; padding-left: 10px;"></pre>
+</div>
+`;
+    static symbolCollapsed = "🞂";
+    static symbolUncollapsed = "🞃";
+    
     initialized = false;
+    eContainer = null;
+    eContent = null;
+    eFolding = null;
 
     constructor() {
         super();
+        this.innerHTML = BJSLexer._innerHTML;
+        this.eContainer = this.children[0];
+        this.eFolding = this.eContainer.children[0];
+        this.eContent = this.eContainer.children[1];
+        
         this.TryRun();
     }
     
@@ -60,29 +77,17 @@ class BJSLexer extends HTMLElement {
     
     ParseJS(text) {
         if (this.initialized || !this.checkVisibility())
-            return false;
+            return;
         this.initialized = true;
-        this.innerHTML = "";
-        let stream = CreateTokenStream(text);
-        let state = new VariableState();
-        let tokens = GlobalContext.GetTokens(stream, state);
-        let primitive_text = GetTokenHTML(stream, []);
-        let parsed_text = GetTokenHTML(stream, tokens);
-        // AddCollapsing(null, parsed_text, state);
-        let container = document.createElement("pre");
-        container.innerHTML = parsed_text.join("");
-        this.appendChild(container);
+        this.eContent.innerHTML = "";
         
-        // let context = new GlobalContext();
-        // let tokens = context.GetTokens(text, 0);
-        //
-        // text = "";
-        // for (let token of tokens) {
-        //     text += token.GetColoredString();
-        // }
-        // let container = document.createElement("pre");
-        // container.innerHTML = text;
-        // this.appendChild(container);
+        let stream = CreateTokenStream(text);
+        let state = new FileState(stream);
+        GlobalContext.FillState(state);
+        // let primitive_text = GetTokenHTML(stream, []);
+        // let parsed_text = GetTokenHTML(stream, tokens);
+        let token_strings = state.allTokens.map((t) => t.GetColoredString());
+        this.eContent.innerHTML = token_strings.join("");
     }
 }
 customElements.define("b-js-lexer", BJSLexer);

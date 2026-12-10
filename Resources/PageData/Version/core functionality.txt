@@ -1,3 +1,4 @@
+20.20261210 improve lexer usability
 19.20261210 add basic collapsing of blocks to lexer
 18.20261209 add contexts to lexer; add property and function identification
 17.20261209 add keyword and keywordvar to lexer primitives
