@@ -37,7 +37,7 @@ function ReadFromArray(array) {
 }
 
 class CollapseRegion extends HTMLElement {
-    static lineHeight = 14;  // this was nightmarish
+    static lineHeight = 19;  // this was nightmarish
     linesHiddenCounter = [];
     lines = [];
     collapsibles = [];
@@ -86,7 +86,7 @@ class Collapsible extends HTMLElement {
     static symbolCollapsed = "🞂";
     static symbolUncollapsed = "🞃";
     static _innerHTML = StringToElements(`
-    <img src="/Resources/Terminus/uncollapsed.svg" width="14" height="14" style="cursor: pointer; display: block">${Collapsible.symbolUncollapsed}</img>
+    <img src="/Resources/Terminus/uncollapsed.svg" width="19" height="19" style="cursor: pointer; display: block">${Collapsible.symbolUncollapsed}</img>
 `);
     symbolE;
     
@@ -146,7 +146,7 @@ class BJSLexer extends HTMLElement {
     static _innerHTML = `
 <div style="display: flex;">
     <b-js-lexer-collapse-region></b-js-lexer-collapse-region>
-    <pre style="font-family: l-monospace-main; font-size: 12px; margin:0; flex-grow: 1; padding-left: 10px;"></pre>
+    <pre style="font-family: l-monospace-main; font-size: 14px; margin:0; flex-grow: 1; padding-left: 10px;"></pre>
 </div>
 `;
     
