@@ -1,3 +1,4 @@
+25.20261210 it work!!!!!!!!
 24.20261210 lexer collapse works!!!!
 23.20261210 dysfunctional but working version of collapsing
 22.20261210 position folding buttons properly
