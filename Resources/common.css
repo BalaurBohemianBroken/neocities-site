@@ -3,10 +3,6 @@ a.hidden-hyperlink {
   text-decoration: inherit;
 }
 
-.memory-date {
-  font-family: l-monospace-sub;
-}
-
 .title {
   font-size: 1.5em;
   font-weight: bold;

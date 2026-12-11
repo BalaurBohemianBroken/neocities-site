@@ -89,7 +89,7 @@ trackers = [
     SubRepo("console.txt", "console.html", r"Resources\/Console\/.+", r"Resources\/GenericScripts\/b-version.js"),
     SubRepo("terminus.txt", "terminus.html", r"Resources\/Terminus\/.+", r"Resources\/GenericScripts\/b-version.js"),
     SubRepo("MEMORIES OF HIM.txt", "MEMORIES OF HIM.html", r"Resources\/MEMORIES OF HIM\/.+", r"Resources\/GenericScripts\/b-version.js"),
-    SubRepo("core functionality.txt", None, r"Resources\/GenericScripts\/.+", r"Resources\/GenericStyles\/.+", r"post-commit\.py"),
+    SubRepo("core functionality.txt", None, r"Resources\/GenericScripts\/.+", r"Resources\/GenericStyles\/.+", r"post-commit\.py", r"Resources\/(all\.js|common\.css|default\.css)"),
 ]
 
 to_check = get_commit_files()
