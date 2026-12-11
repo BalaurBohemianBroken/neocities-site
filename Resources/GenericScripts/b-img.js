@@ -1,22 +1,38 @@
 import { ElementFromString } from '/Resources/all.js';
 
-// TODO: Auto centering option
+let style_sheet = document.createElement("style");
+style_sheet.textContent = `.BIMGCaption {
+    text-align: center;
+    padding: 4px;
+}`;
+document.head.appendChild(style_sheet);
+
 class BImg extends HTMLElement {
     static popupPrefab = ElementFromString(`
 <div style="position: fixed; width: 100vw; height: 100vh; min-width: 900px; background-color: #120120a3; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
-    <img style="margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
+  <div style="display: flex; flex-direction:column; margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
+    <img style="height: 100%; width: 100%; object-fit: contain;">
+  </div>
 </div>`);
     popupContainer = null;
     get img() {
         return this.querySelector(':scope > img');
     }
+    get popupContent() {
+        return this.popupContainer.children[0];
+    }
     get popupImg() {
-        return this.popupContainer.getElementsByTagName('img')[0];
+        return this.popupContent.children[0];
+    }
+    get caption() {
+        return this.querySelector(':scope > p');
     }
     
     connectedCallback() {
         if (this.popupContainer == null)
             this.popupContainer = BImg.popupPrefab.cloneNode(true);
+        if (this.caption !== null)
+            this._SetupCaption(this.caption);
         if (this.img === null)
             this.appendChild(document.createElement("img"));
 
@@ -40,6 +56,11 @@ class BImg extends HTMLElement {
         this.addEventListener("click", this.OpenImg.bind(this));
         this.popupContainer.addEventListener("click", this.CloseImg.bind(this));
         this.popupImg.addEventListener("click", this.CloseImg.bind(this));
+    }
+    
+    _SetupCaption(caption) {
+        caption.classList.add("BIMGCaption");
+        this.popupContent.appendChild(caption);
     }
     
     OpenImg() {

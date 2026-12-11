@@ -1,3 +1,4 @@
+33.20261211 add rough caption ability to b-img
 32.20261211 tweak scrollbar appearance
 31.20261211 move lexer to terminus; change lexer font
 30.20261211 some code tidying, change lexer example file
