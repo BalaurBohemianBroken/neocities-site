@@ -147,7 +147,7 @@ class PrimitiveTokenStream {
     constructor(tokens) {
         this.seek = 0;
         this.tokens = tokens;
-        this.lines = tokens[tokens.length - 1].endLine;
+        this.lines = tokens[tokens.length - 1].endLine + 1;
     }
     
     Peek(count= 1, offset= 0, filter = true) {

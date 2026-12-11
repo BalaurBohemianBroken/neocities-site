@@ -7,11 +7,12 @@ class CollapseRegion extends HTMLElement {
     linesHiddenCounter = [];
     lines = [];
     collapsibles = [];
+    lineHeight;
     
-    Init(linecount, line_height) {
+    Init(linecount, content_height) {
         this.style.display = "flex";
         this.style.flexDirection = "column";
-        this.lineHeight = line_height;
+        this.lineHeight = content_height / linecount;
 
         for (let i = 0; i < linecount; i++) {
             let empty = document.createElement("div");
@@ -56,11 +57,11 @@ class CollapseRegion extends HTMLElement {
 }
 customElements.define("b-js-lexer-collapse-region", CollapseRegion);
 
-class Collapsible extends HTMLElement {
+class CollapsibleButton extends HTMLElement {
     static symbolCollapsed = "🞂";
     static symbolUncollapsed = "🞃";
     static _innerHTML = StringToElements(`
-    <img src="/Resources/Terminus/uncollapsed.svg" width="10" height="10" style="cursor: pointer; display: block">${Collapsible.symbolUncollapsed}</img>
+    <img src="/Resources/Terminus/uncollapsed.svg" width="10" height="10" style="cursor: pointer; display: block">${CollapsibleButton.symbolUncollapsed}</img>
 `);
     symbolE;
     
@@ -74,7 +75,7 @@ class Collapsible extends HTMLElement {
     
     constructor(parent, block_id, start, end, collapse_region) {
         super();
-        this.appendChild(Collapsible._innerHTML[0].cloneNode(true));
+        this.appendChild(CollapsibleButton._innerHTML[0].cloneNode(true));
         this.symbolE = this.children[0];
         this.symbolE.addEventListener("click", this.ToggleFold.bind(this));
         
@@ -113,7 +114,7 @@ class Collapsible extends HTMLElement {
         this.folded = !this.folded;
     }
 }
-customElements.define("b-js-lexer-collapsible", Collapsible);
+customElements.define("b-js-lexer-collapsible-button", CollapsibleButton);
 
 class BJSLexer extends HTMLElement {
     static observedAttributes = ["src"];
@@ -182,7 +183,7 @@ class BJSLexer extends HTMLElement {
                         distance = distance - regions[regions.length - 1].end - 1;
                     }
                     
-                    let r = new Collapsible(current_region, block.blockID, block_line_start, block_line_end, this.eFolding);
+                    let r = new CollapsibleButton(current_region, block.blockID, block_line_start, block_line_end, this.eFolding);
                     if (current_region === null)
                         regions.push(r);
                     current_region = r;
@@ -237,13 +238,11 @@ class BJSLexer extends HTMLElement {
         let stream = CreateTokenStream(text);
         let state = new FileState(stream);
         GlobalContext.FillState(state);
-        // let primitive_text = GetTokenHTML(stream, []);
-        // let parsed_text = GetTokenHTML(stream, tokens);
+        
         let token_strings = state.allTokens.map((t) => t.GetColoredString());
         this.eContent.innerHTML = token_strings.join("");
-        let REAL_line_height = this.eContent.clientHeight / (state.lines + 1);
         
-        this.eFolding.Init(state.lines, REAL_line_height);
+        this.eFolding.Init(state.lines, this.eContent.clientHeight, this.offsetWidth);
         this.AddFolding(state);
         this.eFolding.DisplayLines();
         for (let c of this.eFolding.collapsibles)

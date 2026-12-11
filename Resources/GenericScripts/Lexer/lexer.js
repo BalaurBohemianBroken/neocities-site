@@ -44,12 +44,20 @@ class Token {
     get size() {
         return this.end - this.start;
     }
-    stream;  // Reference to stream object.
+    stream;  // Reference to PrimitiveTokenStream the base tokens come from.
     start;
     end;
     length;
+    get content() {
+        let p = this.primitives;
+        let str = "";
+        for (let token of p) {
+            str += token.content;
+        }
+        return str;
+    }
 
-    // Filled by FileState
+    // Filled when added to a FileState
     index;
     fileState;
 
@@ -64,17 +72,8 @@ class Token {
         this.length = this.end - this.start;
     }
 
-    GetContent() {
-        let p = this.primitives;
-        let str = "";
-        for (let token of p) {
-            str += token.content;
-        }
-        return str;
-    }
-
     GetColoredString() {
-        return `<span class="Token ${this.type}">${EscapeHTML(this.GetContent())}</span>`;
+        return `<span class="Token ${this.type}">${EscapeHTML(this.content)}</span>`;
     }
 }
 
@@ -375,6 +374,21 @@ class FileState {
         this.lines = primitive_stream.lines;
         
         this.PushContext();
+    }
+    
+    GetLines() {
+        let lines = [];
+        let line = [];
+        for (let token of this.allTokens) {
+            line.push(token);
+            if (token.content === "\n") {
+                lines.push(line);
+                line = [];
+            }
+        }
+        if (line.length !== 0)
+            lines.push(line);
+        return lines;
     }
     
     AddTokens(tokens) {
