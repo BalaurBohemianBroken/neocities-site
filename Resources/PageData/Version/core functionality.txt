@@ -1,3 +1,4 @@
+29.20261211 fix stupid line desync, hopefully
 28.20261210 anddd update line height
 27.20261210 force font too
 26.20261210 force lexer font size to try to fix stupid alignment issues

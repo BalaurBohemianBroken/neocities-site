@@ -3,52 +3,24 @@ import {CreateTokenStream} from "./Lexer/primitives.js";
 import {GlobalContext, FileState} from "./Lexer/lexer.js";
 import {StringToElements} from "./helpers.js";
 
-function GetTokenHTML(primitive_stream, token_list) {
-    primitive_stream.seek = 0;
-    let tli = 0;
-    let html = [];
-    while (primitive_stream.seek < primitive_stream.tokens.length) {
-        let next_token = token_list[tli++];
-        
-        // No remaining special tokens.
-        if (next_token === undefined) {
-            let end = primitive_stream.tokens.length;
-            html.push(ReadFromArray(primitive_stream.tokens.slice(primitive_stream.seek, end)));
-            break;
-        }
-        
-        // Move seek up to next overriden token
-        if (primitive_stream.seek < next_token.start)
-            html.push(ReadFromArray(primitive_stream.tokens.slice(primitive_stream.seek, next_token.start)));
-        
-        // Display overriden tokens
-        html.push(next_token.GetColoredString());
-        primitive_stream.seek = next_token.end;
-    }
-    return html;
-}
-
-function ReadFromArray(array) {
-    let str = "";
-    for (let token of array) {
-        str += token.GetColoredString();
-    }
-    return str;
-}
-
 class CollapseRegion extends HTMLElement {
-    static lineHeight = 19;  // this was nightmarish
     linesHiddenCounter = [];
     lines = [];
     collapsibles = [];
     
-    Init(linecount) {
+    Init(linecount, line_height) {
         this.style.display = "flex";
         this.style.flexDirection = "column";
+        this.lineHeight = line_height;
 
         for (let i = 0; i < linecount; i++) {
             let empty = document.createElement("div");
-            empty.style.height = CollapseRegion.lineHeight + "px";
+            // DID YOU KNOW?
+            // Setting the line height like this is meant to be a pixel perfect definition of how tall each line is.
+            // That's what the MDN docs say. But guess what? it isn't! the docs go on to explain,
+            // because each browser and os implements it differently, there are slight differences in the end result.
+            // SO IT IS BLOODY USELESS FOR PRECISION.
+            empty.style.height = this.lineHeight + "px";
             empty.style.display = "block";
             this.lines[i] = empty;
         }
@@ -58,6 +30,8 @@ class CollapseRegion extends HTMLElement {
     AddCollapsible(collapsible) {
         this.lines[collapsible.start] = collapsible;
         this.collapsibles.push(collapsible);
+        collapsible.symbolE.height = this.lineHeight;
+        collapsible.symbolE.style.height = this.lineHeight + "px";
     }
     
     DisplayLines() {
@@ -86,7 +60,7 @@ class Collapsible extends HTMLElement {
     static symbolCollapsed = "🞂";
     static symbolUncollapsed = "🞃";
     static _innerHTML = StringToElements(`
-    <img src="/Resources/Terminus/uncollapsed.svg" width="19" height="19" style="cursor: pointer; display: block">${Collapsible.symbolUncollapsed}</img>
+    <img src="/Resources/Terminus/uncollapsed.svg" width="10" height="10" style="cursor: pointer; display: block">${Collapsible.symbolUncollapsed}</img>
 `);
     symbolE;
     
@@ -267,8 +241,9 @@ class BJSLexer extends HTMLElement {
         // let parsed_text = GetTokenHTML(stream, tokens);
         let token_strings = state.allTokens.map((t) => t.GetColoredString());
         this.eContent.innerHTML = token_strings.join("");
+        let REAL_line_height = this.eContent.clientHeight / (state.lines + 1);
         
-        this.eFolding.Init(state.lines);
+        this.eFolding.Init(state.lines, REAL_line_height);
         this.AddFolding(state);
         this.eFolding.DisplayLines();
         for (let c of this.eFolding.collapsibles)
