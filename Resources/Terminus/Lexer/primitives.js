@@ -1,4 +1,4 @@
-import {AddCSS, EscapeHTML} from "../helpers.js";
+import {AddCSS, EscapeHTML} from "/Resources/GenericScripts/helpers.js";
 
 let cssText = `
 .PrimitiveToken {

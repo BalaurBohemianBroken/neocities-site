@@ -1,3 +1,4 @@
+95.20261211 move lexer to terminus; change lexer font
 94.20261211 some code tidying, change lexer example file
 93.20261210 dysfunctional but working version of collapsing
 92.20261210 add basic collapsing of blocks to lexer

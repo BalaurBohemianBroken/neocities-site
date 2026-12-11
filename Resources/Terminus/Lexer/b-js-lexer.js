@@ -1,7 +1,7 @@
-import {RequestText} from "./requests.js";
-import {CreateTokenStream} from "./Lexer/primitives.js";
-import {GlobalContext, FileState} from "./Lexer/lexer.js";
-import {StringToElements} from "./helpers.js";
+import {RequestText} from "/Resources/GenericScripts/requests.js";
+import {StringToElements} from "/Resources/GenericScripts/helpers.js";
+import {CreateTokenStream} from "./primitives.js";
+import {GlobalContext, FileState} from "./lexer.js";
 
 class CollapseRegion extends HTMLElement {
     linesHiddenCounter = [];
@@ -121,7 +121,7 @@ class BJSLexer extends HTMLElement {
     static _innerHTML = `
 <div style="display: flex;">
     <b-js-lexer-collapse-region></b-js-lexer-collapse-region>
-    <pre style="font-family: l-monospace-main; font-size: 14px; margin:0; flex-grow: 1; padding-left: 10px;"></pre>
+    <pre style="font-family: l-ubuntu; font-size: 14px; margin:0; flex-grow: 1; padding-left: 10px;"></pre>
 </div>
 `;
     

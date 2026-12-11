@@ -1,3 +1,4 @@
+31.20261211 move lexer to terminus; change lexer font
 30.20261211 some code tidying, change lexer example file
 29.20261211 fix stupid line desync, hopefully
 28.20261210 anddd update line height
