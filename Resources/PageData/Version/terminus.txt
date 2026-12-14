@@ -1,3 +1,4 @@
+102.20261214 add some more spacing between pidge entry and preview img
 101.20261214 add pidge's site to terminus entry
 100.20261214 remove min-width from BImg and BVersion, make backgrounds more opaque; more mobile friendly
 99.20261214 tweaks to make terminus more mobile friendly
