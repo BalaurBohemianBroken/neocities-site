@@ -1,3 +1,4 @@
+99.20261214 tweaks to make terminus more mobile friendly
 98.20261214 updat sticker count + poem analysis to work on new terminus codebase
 97.20261214 fix/improve fragment uri navigation. now works with back/forward buttons, simpler to anchor to
 96.20261214 change sitemap to be links instead of content

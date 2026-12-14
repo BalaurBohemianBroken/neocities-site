@@ -4,6 +4,36 @@ html, body {
     font-family: l-monospace-sub;
 }
 
+@media(width >= 600px) {
+    #content {
+        width: max(60vw, 400px);
+        /*min-width: 900px;*/
+    }
+    #panel_containers {
+        width: 100%;
+    }
+    #main_panel {
+        width: 100%;
+    }
+    #side_panel {
+        width: 50%;
+    }
+}
+@media(width < 600px) {
+    #content {
+        width: 150vw;
+    }
+    #panel_containers {
+        width: 150vw;
+    }
+    #main_panel {
+        width: 100vw;
+    }
+    #side_panel {
+        width: 50vw;
+    }
+}
+
 p {
     margin: 0;
     font-size: 1.1em;
