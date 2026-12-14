@@ -9,8 +9,8 @@ document.head.appendChild(style_sheet);
 
 class BImg extends HTMLElement {
     static popupPrefab = ElementFromString(`
-<div style="position: fixed; width: 100vw; height: 100vh; min-width: 900px; background-color: #120120a3; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
-  <div style="display: flex; flex-direction:column; margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
+<div style="position: fixed; width: 100vw; height: 100vh; background-color: #120120dd; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
+  <div style="display: flex; flex-direction: column; margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
     <img style="height: 100%; width: 100%; object-fit: contain;">
   </div>
 </div>`);
