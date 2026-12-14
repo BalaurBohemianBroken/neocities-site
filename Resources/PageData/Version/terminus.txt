@@ -1,3 +1,4 @@
+97.20261214 fix/improve fragment uri navigation. now works with back/forward buttons, simpler to anchor to
 96.20261214 change sitemap to be links instead of content
 95.20261211 move lexer to terminus; change lexer font
 94.20261211 some code tidying, change lexer example file

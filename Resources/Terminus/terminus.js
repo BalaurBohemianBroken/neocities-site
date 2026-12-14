@@ -17,7 +17,7 @@ class Terminus {
         this.menuPanel.appendChild(menu.children[1]);
 
         // Open and select based on fragment.
-        let fragment = decodeURIComponent(window.location.hash.substring(1));
+        let fragment = this.GetFragment();
         if (fragment in BDataPoint.register) {
             this.OpenDataPoint(fragment);
         }
@@ -25,16 +25,30 @@ class Terminus {
             this.OpenDataPoint("whoami");
         }
 
+        addEventListener("hashchange", this.FragmentChanged.bind(this));
+
         // GetStickerCount();
         // InitPoemAnalysis();
     }
+
+    GetFragment() {
+        return decodeURIComponent(window.location.hash.substring(1))
+    }
+    
+    FragmentChanged() {
+        this.OpenDataPoint(this.GetFragment());
+    }
     
     OpenDataPoint(full_name) {
+        // console.log("Opening data point: " + full_name);
         let target_data_point = BDataPoint.register[full_name];
         if (target_data_point == null) {
             console.error("No data point with name: " + full_name);
             return;
         }
+        if (BDataPoint.currentlySelected !== null &&
+            BDataPoint.currentlySelected.fullName === full_name)
+            return;
         
         let counter = 0;  // Guard against reference loops.
         let chain = [target_data_point];
