@@ -1,3 +1,4 @@
+66.20261214 make codes save to localstorage
 65.20261214 remove min-width from BImg and BVersion, make backgrounds more opaque; more mobile friendly
 64.20261211 move all dependencies for MOH into MOH. ensures no issues come from future changes
 63.20261204 some love for version readability

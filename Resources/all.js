@@ -1,67 +1,95 @@
-/// This provides general helper functions,
-// and cross-site functionality, such as which pages have been visited.
+/// This provides cross-site functionality, such as which pages have been visited.
+/// Data is stored in localstorage, not in cookies. doesn't leave your pc :)
 
-export function ElementFromString(html) {
-    // From: https://stackoverflow.com/a/35385518
-    const template = document.createElement('template');
-    template.innerHTML = html.trim();
-    const nNodes = template.content.childNodes.length;
-    if (nNodes !== 1) {
-        throw new Error("string does not represent a single element.");
-    }
-    return template.content.firstChild;
-}
+class All {
+    keyboard_history = [];
+    keyboard_history_max = 20;
 
-function all_main() {
-    globalThis.all = {
-        keyboard_history: [],
-        keyboard_history_max: 20,
+    codes_max = 20;
+    codes = {
+        70068064: this.BlueRose.bind(this)  // do i?
+    };
 
-        codes_max: 20,
-
-        codes: {
-            70068064: blue_rose  // do i?
-        },
-
-        br_style: `
+    br_style = `
     .BlueRose {
         display: none; 
-    }`,
-        br_stylesheet: null,
+    }`;
+    br_stylesheet = null;
+    
+    constructor() {
+        this.MarkPageVisited();
+
+        document.addEventListener("keydown", this.CodeListener.bind(this));
+
+        this.br_stylesheet = document.createElement("style");
+        this.br_stylesheet.textContent = this.br_style;
+        document.head.appendChild(this.br_stylesheet);
+        
+        if ("blue rose" in this.GetCodesFound())
+            this.BlueRose();
     }
-    MarkPageVisited();
 
-    document.addEventListener("keydown", code_listener);
-
-    all.br_stylesheet = document.createElement("style");
-    all.br_stylesheet.textContent = all.br_style;
-    document.head.appendChild(all.br_stylesheet);
-}
-
-function code_listener(keypress) {
-    all.keyboard_history.unshift(keypress.key);
-    let size = Math.min(all.keyboard_history_max, all.keyboard_history.length);
-    all.keyboard_history = all.keyboard_history.slice(0, size);
-    check_for_codes(all.keyboard_history);
-}
-
-function check_for_codes(values) {
-    // This is pretty much just for fun and so i can surprise my friends with hidden content
-    // It's not a secure hiding place! :)
-    let code = "";
-    for (let i = 0; i < all.codes_max; i++) {
-        if (i >= values.length)
-            break;
-        // This reads the array from the front, but reverses the order.
-        code = values[i] + code;
-        let h = hash_code(code);
-        if (h in all.codes)
-            all.codes[h]();
+    CodeListener(keypress) {
+        this.keyboard_history.unshift(keypress.key);
+        let size = Math.min(this.keyboard_history_max, this.keyboard_history.length);
+        this.keyboard_history = this.keyboard_history.slice(0, size);
+        this.CheckForCodes(this.keyboard_history);
     }
-}
 
-function blue_rose() {
-    all.br_stylesheet.textContent = `.BlueRose {background-color: #08608287;}`
+    CheckForCodes(values) {
+        // This is pretty much just for fun and so i can surprise my friends with hidden content
+        // It's not a secure hiding place! :)
+        let code = "";
+        for (let i = 0; i < this.codes_max; i++) {
+            if (i >= values.length)
+                break;
+            // This reads the array from the front, but reverses the order.
+            code = values[i] + code;
+            let h = hash_code(code);
+            if (h in this.codes)
+                this.codes[h]();
+        }
+    }
+    
+    MarkPageVisited() {
+        let visited = this.GetPagesVisited();
+
+        let t = Date.now();
+        let p = window.location.pathname;
+        let count = 1;
+        if (p in visited) {
+            count = visited[p].count + 1;
+        }
+        visited[p] = {"time": t, "count": count};
+
+        localStorage.setItem("visited", JSON.stringify(visited));
+    }
+
+    // Stored as [{page_name: {date: int, count: int}}, ...]
+    GetPagesVisited() {
+        let existing_cookie = localStorage.getItem("visited");
+        if (existing_cookie == null)
+            return {};
+        return JSON.parse(existing_cookie);
+    }
+
+    AddCodeFound(code) {
+        let codes = this.GetCodesFound();
+        codes[code] = true;
+        localStorage.setItem("codes", JSON.stringify(codes));
+    }
+
+    BlueRose() {
+        this.AddCodeFound("blue rose");
+        this.br_stylesheet.textContent = `.BlueRose {background-color: #08608287;}`
+    }
+    
+    GetCodesFound() {
+        let existing_cookie = localStorage.getItem("codes");
+        if (existing_cookie == null)
+            return {};
+        return JSON.parse(existing_cookie);
+    }
 }
 
 function hash_code(str) {
@@ -80,26 +108,4 @@ function hash_code(str) {
     return hash;
 }
 
-function MarkPageVisited() {
-    let visited = GetPagesVisited();
-    
-    let t = Date.now();
-    let p = window.location.pathname;
-    let count = 1;
-    if (p in visited) {
-        count = visited[p].count + 1;
-    }
-    visited[p] = {"time": t, "count": count};
-    
-    localStorage.setItem("visited", JSON.stringify(visited));
-}
-
-// Stored as [{page_name: {date: int, count: int}}, ...]
-function GetPagesVisited() {
-    let existing_cookie = localStorage.getItem("visited");
-    if (existing_cookie == null)
-        return {};
-    return JSON.parse(existing_cookie);
-}
-
-all_main();
+new All();

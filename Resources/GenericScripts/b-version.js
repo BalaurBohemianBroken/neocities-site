@@ -1,8 +1,8 @@
-import { ElementFromString } from '/Resources/all.js';
+import { StringToElement } from '/Resources/GenericScripts/helpers.js';
 import { RequestText } from '/Resources/GenericScripts/requests.js';
 
 class BVersion extends HTMLElement {
-    static popupPrefab = ElementFromString(`
+    static popupPrefab = StringToElement(`
 <div style="position: fixed; width: 100vw; height: 100vh; background-color: #120120dd; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 999999; top: 0;">
     <div style="width: 70%; height: 80%; background-color: #190020; overflow: scroll;">
       <p style="margin: 5px; font-family: l-monospace-sub;">content!</p>

@@ -1,3 +1,4 @@
+54.20261214 make codes save to localstorage
 53.20261214 remove min-width from BImg and BVersion, make backgrounds more opaque; more mobile friendly
 52.20261209 updating console history tracking
 51.20261204 some love for version readability
