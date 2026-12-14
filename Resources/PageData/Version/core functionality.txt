@@ -1,3 +1,4 @@
+37.20261214 oops forgot to push changes to helpers.js
 36.20261214 make codes save to localstorage
 35.20261214 remove min-width from BImg and BVersion, make backgrounds more opaque; more mobile friendly
 34.20261211 move all dependencies for MOH into MOH. ensures no issues come from future changes
