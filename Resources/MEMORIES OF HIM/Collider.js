@@ -22,7 +22,7 @@ class Collider extends BMOH {
     //      d  
     //   C  s  G
     //   a  l  h
-    //   r  o  o  a
+    //   r  o  o  A
     //   d  t  s  l
     //   s  s  t  l
         [0, 1, 0, 1],  // Cards

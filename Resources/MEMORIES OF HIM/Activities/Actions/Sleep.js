@@ -7,10 +7,12 @@ class Dream extends Action {
     
 }
 
+// TODO: Something that changes your cards while you sleep. Perhaps, new, nonsensical cards appear. Useful cards disappear for a while, then return upon next wake.
+
 class DreamInterrogation extends Dream {
     content = `"Repeat your sentence."
-The intercom stirs intense dread, no matter its content. What did you do wrong? is this the test?
-Maybe you saw it wrong. Maybe you interpreted it wrong. No, no no no, what was it, you can't go back, you need the right
+The intercom stirs intense dread, no matter its content. What did you do wrong? Is this part of the test?
+Maybe you saw it wrong. Maybe you interpreted it wrong. No, no no no, what was it... You can't go back, this has to be it. You won't go back!
 "Fuck sake, hurry up and repeat."`;
 }
 
@@ -26,4 +28,11 @@ class DreamAttemptedEscape {
     content = `You remember the song, the one they smuggled in, the one that made them disappear. The steady beat accentuated by the cymbals, you match your pace to it. A march, into a jog, then a run through the halls.
 Alarms are blaring, lights turned red. A deafening crack, a blinding pain in your chest, you don't stop, you do not blink, unwilling to lose sight of your escape, your mind is emptied, singularly focused on performance.
 You were declawed, but not defanged, you stole a pulse to keep yours and the guilt burns into your tongue, your running now a frantic sprint, slamming into walls and redirecting momentum, your heart pounds into the hundreds and feels like it might arrest under the adrenaline, and panic, and terror and fury as you tackle and shred another, they need you alive and you need to be free in any way possible, another shot rings out-`;
+}
+
+class FailedToSleep {
+    // This should delay sleeping by a tick or two, forcing thoughts to progress for a while.
+    content = `How much more could you do if you never slept? All the creatures you could meet. The projects. How many things do you have to do <i>right now?</i>
+Maybe the other side of your body will be more comfortable. Maybe the other side of the bed. Maybe the floor. Maybe with your paws atop the chair.
+You settle down, eventually, with your bed atop you.`;
 }

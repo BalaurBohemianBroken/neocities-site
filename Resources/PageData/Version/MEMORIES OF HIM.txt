@@ -1,3 +1,4 @@
+67.20261217 snippets of work; some work on Activities
 66.20261214 make codes save to localstorage
 65.20261214 remove min-width from BImg and BVersion, make backgrounds more opaque; more mobile friendly
 64.20261211 move all dependencies for MOH into MOH. ensures no issues come from future changes

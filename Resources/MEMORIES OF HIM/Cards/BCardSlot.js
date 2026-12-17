@@ -22,9 +22,7 @@ class BCardSlot extends BMOH {
         this.height = BCardSlot.height;
         this.AlignCenter();
         this.GenericCollider("CardSlot");
-    }
-
-    connectedCallback() {
+        
         this.style.borderRadius = "10px";
         this.style.position = "absolute";
         this.style.border = `${BCardSlot._border_thickness}px solid #261e57`;

@@ -8,7 +8,7 @@ class MOH {
     
     spawnZone_e = null;
     playArea_e = null;
-    actionOptions_e = null;
+    actionActivityController = null;
 
     static mousePosition = null;
     static updateEvents = new Set();
@@ -52,7 +52,7 @@ class MOH {
 
         this.spawnZone_e = document.getElementById("spawnZone");
         this.playArea_e = document.getElementById("playArea");
-        this.actionOptions_e = document.getElementById("actionOptions");
+        this.actionActivityController = document.getElementById("actions");
         
         this.Testing();
     }
@@ -133,7 +133,8 @@ class MOH {
         new CardFitch(this.playArea_e, this.spawnZone_e.GetSpace());
         new CardSoulRender(this.playArea_e, this.spawnZone_e.GetSpace());
         new CardWish(this.playArea_e, this.spawnZone_e.GetSpace());
-        new BActivityOption(this.actionOptions_e);
+        
+        new BActivity(this.actionActivityController, true);
     }
 
     static EClockTriggers = {
@@ -142,15 +143,27 @@ class MOH {
     };
 }
 
+// TODO: I should probably move this to a moh helper script
+// just easy to put it here for now to ensure it gets loaded
+function StringToElement(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html.trim();
+    const nNodes = template.content.childNodes.length;
+    if (nNodes !== 1) {
+        throw new Error("string does not represent a single element.");
+    }
+    return template.content.firstChild;
+}
+
 async function LoadScripts() {
     // request all the other scripts this game needs to run
     scripts_required = [
         // Broken up into sets based on dependencies. Sets are loaded in blocks.
         // Dependencies are primarily because of extends. Occasionally because of static variable access.
         [
-            "/Resources/GenericScripts/Vector2.js",
-            "/Resources/GenericScripts/Bounds.js",
-            "/Resources/GenericScripts/random.js",
+            "/Resources/MEMORIES OF HIM/Vector2.js",
+            "/Resources/MEMORIES OF HIM/Bounds.js",
+            "/Resources/MEMORIES OF HIM/random.js",
 
             "/Resources/MEMORIES OF HIM/BMOH.js",
             "/Resources/MEMORIES OF HIM/moh-img.js",
@@ -158,6 +171,7 @@ async function LoadScripts() {
         [
             "/Resources/MEMORIES OF HIM/Collider.js",
             "/Resources/MEMORIES OF HIM/RenderController.js",
+            "/Resources/MEMORIES OF HIM/Activities/ActivityController.js",
             
             "/Resources/MEMORIES OF HIM/Activities/BActivity.js",
             "/Resources/MEMORIES OF HIM/Cards/BDisposition.js",
