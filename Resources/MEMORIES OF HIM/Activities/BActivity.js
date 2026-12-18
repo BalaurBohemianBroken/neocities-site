@@ -6,9 +6,8 @@
 // It displays a selectable panel in its chosen field, which when selected, displays text, and optionally clickable choices or card slots.
 class BActivity {
     static _listElementHTML = StringToElement(`<div style="display: flex;
-        height: 30px;
-        background: #772a9b;">
-  <p style="margin: auto; padding-right: var(--text-padding); width: 100%;"></p>
+        height: 30px;">
+  <p style="margin: auto; padding: 0 var(--text-padding) 0 var(--text-padding); width: 100%;"></p>
 </div>`);
     
     name = "DREAD.";
@@ -19,9 +18,12 @@ class BActivity {
     activityController = null;
     
     // See SetEnabled
+    alignRight = false;
     enabled = true;
+    selected = false;  // Shows background.
     
     constructor(activity_controller, align_right = false) {
+        this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
         this.displayElement = BActivity.CreateDisplayElement();
         this.activityController = activity_controller;
@@ -54,13 +56,28 @@ class BActivity {
     SpawnDecisions() {
         
     }
+    
+    SetSelected(selected) {
+        this.selected = selected;
+        if (this.selected) {
+            this.listElement.style.background = BActivity.GetGradient(true);
+        }
+        else {
+            this.listElement.style.background = "";
+        }
+    }
+    
+    static GetGradient(align_right = false, opacity = 1) {
+        if (align_right)
+            return `radial-gradient(ellipse at 70%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
+    }
 
     static CreateListElement(align_right = false) {
         let le = BActivity._listElementHTML.cloneNode(true);
         le.children[0].innerText = "DREAD.";
         if (align_right) {
             le.children[0].style.textAlign = "right";
-            le.style.background = "radial-gradient(ellipse at 70%, rgba(119, 42, 155, 1) 0%, rgba(119, 42, 155, 0) 100%)";
+            // le.style.background = BActivity.GetGradient(true, 1);
         }
 
         return le;

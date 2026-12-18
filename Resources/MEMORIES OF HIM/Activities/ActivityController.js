@@ -23,12 +23,13 @@ class ActivityController extends BMOH {
     SelectActivity(activity) {
         if (this.currentlySelected !== null) {
             // Cleanup
-            console.log(this.eDisplayContent.firstChild);
-            this.eDisplayContent.firstChild.remove();
+            this.eDisplayContent.removeChild(this.currentlySelected.displayElement);
+            this.currentlySelected.SetSelected(false);
             this.currentlySelected = null;
         }
         this.currentlySelected = activity;
-        
+        this.currentlySelected.SetSelected(true);
+
         // Display current
         this.eDisplayContent.appendChild(activity.displayElement);
     }

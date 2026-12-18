@@ -1,3 +1,4 @@
+71.20261218 slightly better selection
 70.20261218 basic activity selection
 69.20261218 some ideas
 68.20261218 change popup backgrounds to be black rather than purple. cleaner, better contrast
