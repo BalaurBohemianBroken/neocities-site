@@ -1,3 +1,4 @@
+38.20261218 change popup backgrounds to be black rather than purple. cleaner, better contrast
 37.20261214 oops forgot to push changes to helpers.js
 36.20261214 make codes save to localstorage
 35.20261214 remove min-width from BImg and BVersion, make backgrounds more opaque; more mobile friendly

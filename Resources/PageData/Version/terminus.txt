@@ -1,3 +1,4 @@
+105.20261218 change popup backgrounds to be black rather than purple. cleaner, better contrast
 104.20261218 add old years in review
 103.20261214 make codes save to localstorage
 102.20261214 add some more spacing between pidge entry and preview img

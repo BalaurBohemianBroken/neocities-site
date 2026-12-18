@@ -10,7 +10,7 @@ document.head.appendChild(style_sheet);
 // TODO: for some reason, position: fixed doesn't work on mobile
 class BImg extends HTMLElement {
     static popupPrefab = StringToElement(`
-<div style="position: fixed; width: 100vw; height: 100vh; background-color: #120120dd; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
+<div style="position: fixed; width: 100vw; height: 100vh; background-color: #000000de; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; top: 0;">
   <div style="display: flex; flex-direction: column; margin: auto; max-width: 80vw; max-height: 80vh; z-index: 9999;">
     <img style="height: 100%; width: 100%; object-fit: contain;">
   </div>
