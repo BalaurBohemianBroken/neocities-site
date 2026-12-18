@@ -1,4 +1,5 @@
 // TODO: Make an Action state where multiple actions are taking place at once, e.g. at a party.
+// TODO: A mechanic that tracks how much time has passed, and changes events based on it. Maybe a failure condition for being slow?
 
 // Activities encompass both Actions, such as work or sleep, and also Thoughts, such as MEMORIES OF HIM, or INSANITY.
 // An activity being active means that it is subscribed to, and responds to, the passing of time.
@@ -9,7 +10,7 @@ class BActivity {
         background: #772a9b;">
   <p style="margin: auto; padding-right: var(--text-padding); width: 100%;"></p>
 </div>`);
-    // TODO: A mechanic that tracks how much time has passed, and changes events based on it. Maybe a failure condition for being slow?
+    
     name = "DREAD.";
     content = "If you see this, something has gone horribly wrong.";
     
@@ -22,6 +23,7 @@ class BActivity {
     
     constructor(activity_controller, align_right = false) {
         this.listElement = BActivity.CreateListElement(align_right);
+        this.displayElement = BActivity.CreateDisplayElement();
         this.activityController = activity_controller;
         this.activityController.AddActivity(this);
     }
@@ -29,6 +31,11 @@ class BActivity {
     SetName(name) {
         this.name = name;
         this.listElement.children[0].innerText = name;
+    }
+    
+    SetContent(content) {
+        this.content = content;
+        this.displayElement.getElementsByClassName("ActivityDisplayContent")[0].innerText = content;
     }
     
     // == Events == //
@@ -57,5 +64,15 @@ class BActivity {
         }
 
         return le;
+    }
+    
+    static CreateDisplayElement() {
+        let de = document.createElement("div");
+        de.classList.add("ActivityDisplayElement");
+        let p = document.createElement("p");
+        p.classList.add("ActivityDisplayContent");
+        p.innerText = "If you see this, something has gone horribly wrong.";
+        de.appendChild(p);
+        return de;
     }
 }

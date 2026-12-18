@@ -133,7 +133,10 @@ class MOH {
         new CardFitch(this.playArea_e, this.spawnZone_e.GetSpace());
         new CardSoulRender(this.playArea_e, this.spawnZone_e.GetSpace());
         new CardWish(this.playArea_e, this.spawnZone_e.GetSpace());
-        
+
+        let a = new BActivity(this.actionActivityController, true);
+        a.SetName("owo");
+        a.SetContent(":3c");
         new BActivity(this.actionActivityController, true);
     }
 
