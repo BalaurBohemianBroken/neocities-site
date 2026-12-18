@@ -137,7 +137,7 @@ class MOH {
         let a = new BActivity(this.actionActivityController, true);
         a.SetName("owo");
         a.SetContent(":3c");
-        new BActivity(this.actionActivityController, true);
+        new BActivity(this.actionActivityController, false);
     }
 
     static EClockTriggers = {

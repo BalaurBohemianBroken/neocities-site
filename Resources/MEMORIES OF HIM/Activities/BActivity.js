@@ -60,7 +60,7 @@ class BActivity {
     SetSelected(selected) {
         this.selected = selected;
         if (this.selected) {
-            this.listElement.style.background = BActivity.GetGradient(true);
+            this.listElement.style.background = BActivity.GetGradient(this.alignRight);
         }
         else {
             this.listElement.style.background = "";
@@ -70,6 +70,7 @@ class BActivity {
     static GetGradient(align_right = false, opacity = 1) {
         if (align_right)
             return `radial-gradient(ellipse at 70%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
+        return `radial-gradient(ellipse at 30%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
     }
 
     static CreateListElement(align_right = false) {
