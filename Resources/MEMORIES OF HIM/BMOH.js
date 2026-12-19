@@ -5,6 +5,8 @@ class BMOH extends HTMLElement {
     get parent() { return this._parent; }
     set parent(parent) {
         this._parent = parent;
+        if (this._parent === null || !this.positionedAbsolute)
+            return;
         this.x = this.x;
         this.y = this.y;
     }
@@ -19,25 +21,46 @@ class BMOH extends HTMLElement {
     };
     
     
+    // Non-absolute mode use for elements that rely on the DOM to position, for example a card slot in a flexbox.
+    // Non-absolute objects don't copy their parent's transform, their position is based on their DOM position.
+    positionedAbsolute = true;
     _xLocal = 0;
     _yLocal = 0;
-    get x() { 
-        let pp = 0;
-        if (this.parent) { pp = this.parent.x; }
-        return this._xLocal + pp;
+    get x() {
+        if (this.positionedAbsolute) {
+            let pp = 0;
+            if (this.parent) {
+                pp = this.parent.x;
+            }
+            return this._xLocal + pp;
+        }
+        return PagePosition(this).x;
     }
     set x(value) {
+        if (!this.positionedAbsolute) {
+            console.trace("Trying to set position on a non-absolute object.");
+            return;
+        }
         let pp = 0;
         if (this.parent) { pp = this.parent.x; }
         this._xLocal = value - pp;
         this.style.left = value + 'px';
     }
     get y() {
-        let pp = 0;
-        if (this.parent) { pp = this.parent.y; }
-        return this._yLocal + pp;
+        if (this.positionedAbsolute) {
+            let pp = 0;
+            if (this.parent) {
+                pp = this.parent.y;
+            }
+            return this._yLocal + pp;
+        }
+        return PagePosition(this).y;
     }
     set y(value) {
+        if (!this.positionedAbsolute) {
+            console.trace("Trying to set position on a non-absolute object.");
+            return;
+        }
         let pp = 0;
         if (this.parent) { pp = this.parent.y; }
         this._yLocal = value - pp;

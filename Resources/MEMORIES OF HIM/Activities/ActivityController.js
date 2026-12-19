@@ -20,6 +20,15 @@ class ActivityController extends BMOH {
         this.eDisplayList.appendChild(activity.listElement);
     }
     
+    SelectFirstAvailable() {
+        for (let a of this.activityList) {
+            if (a.enabled) {
+                this.SelectActivity(a);
+                return;
+            }
+        }
+    }
+    
     SelectActivity(activity) {
         if (this.currentlySelected !== null) {
             // Cleanup
@@ -28,6 +37,11 @@ class ActivityController extends BMOH {
             this.currentlySelected = null;
         }
         this.currentlySelected = activity;
+        if (this.currentlySelected === null) {
+            this.SelectFirstAvailable();
+            return;
+        }
+        
         this.currentlySelected.SetSelected(true);
 
         // Display current

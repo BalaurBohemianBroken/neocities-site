@@ -1,5 +1,1 @@
-class Action extends BActivity {
-    constructor() {
-        super();
-    }
-}
+class Action extends BActivity {}

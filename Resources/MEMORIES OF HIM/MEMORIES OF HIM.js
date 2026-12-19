@@ -66,7 +66,7 @@ class MOH {
             Collider.ToggleDebug();
         }
         if (event.key === "a") {
-            console.log(MOH.mousePosition);
+            console.debug(MOH.mousePosition);
         }
     }
     
@@ -100,7 +100,7 @@ class MOH {
 
     Tick() {
         // Thought updates
-        console.log("tick");
+        console.debug("tick");
         MOH.sfxTick.play();
         this.clockNextTrigger = MOH.EClockTriggers.tock;
         
@@ -111,7 +111,7 @@ class MOH {
 
     Tock() {
         // Action updates
-        console.log("tock");
+        console.debug("tock");
         MOH.sfxTock.play();
         this.clockNextTrigger = MOH.EClockTriggers.tick;
 
@@ -121,7 +121,6 @@ class MOH {
     }
     
     Testing() {
-        new BCardSlot(this.playArea_e, this.spawnZone_e.GetSpace());
         let d = new Longing();
         let d2 = new Insight();
         d.exhausted = true;
@@ -134,10 +133,13 @@ class MOH {
         new CardSoulRender(this.playArea_e, this.spawnZone_e.GetSpace());
         new CardWish(this.playArea_e, this.spawnZone_e.GetSpace());
 
+        new Sleep(this.actionActivityController, true);
         let a = new BActivity(this.actionActivityController, true);
         a.SetName("owo");
         a.SetContent(":3c");
         new BActivity(this.actionActivityController, false);
+        
+        this.actionActivityController.SelectFirstAvailable();
     }
 
     static EClockTriggers = {
@@ -156,6 +158,11 @@ function StringToElement(html) {
         throw new Error("string does not represent a single element.");
     }
     return template.content.firstChild;
+}
+
+function PagePosition(element) {
+    let rect = element.getBoundingClientRect();
+    return new Vector2(rect.left + window.scrollX, rect.top + window.scrollY);
 }
 
 async function LoadScripts() {

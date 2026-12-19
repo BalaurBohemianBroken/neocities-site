@@ -10,12 +10,13 @@ class BActivity {
   <p style="margin: auto; padding: 0 var(--text-padding) 0 var(--text-padding); width: 100%;"></p>
 </div>`);
     
-    name = "DREAD.";
-    content = "If you see this, something has gone horribly wrong.";
+    name = "";
+    content = "";
     
+    activityController = null;
     listElement = null;
     displayElement = null;
-    activityController = null;
+    cardContainer = null;  // optional
     
     // See SetEnabled
     alignRight = false;
@@ -49,7 +50,10 @@ class BActivity {
     
     // Add a card slot to the description section of this activity.
     SpawnCardSlot() {
-        
+        let s = new BCardSlot();
+        s.style.left = s.width / 2 + "px";
+        s.style.top = s.height / 2 + "px";
+        this.cardContainer.appendChild(s);
     }
     
     // A collection of options to click on and select one.
@@ -92,5 +96,14 @@ class BActivity {
         p.innerText = "If you see this, something has gone horribly wrong.";
         de.appendChild(p);
         return de;
+    }
+    
+    InitCardContainer() {
+        let d = document.createElement("div");
+        d.classList.add("ActivityCardContainer");
+        d.style.width = "100%";
+        this.cardContainer = d;
+        this.displayElement.appendChild(d);
+        return d;
     }
 }

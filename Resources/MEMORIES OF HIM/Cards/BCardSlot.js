@@ -14,20 +14,23 @@ class BCardSlot extends BMOH {
     grabbedCard = null;
     locked = false;
 
-    constructor(parent, position) {
+    constructor(parent) {
         super();
-        parent.appendChild(this);
-        this.position = position;
+        this.style.display = "inline-block";
+        this.style.position = "relative";
+        // parent.appendChild(this);
+        this.parent = parent;
+        this.positionedAbsolute = false;
+        // this.position = position;
         this.width = BCardSlot.width;
         this.height = BCardSlot.height;
         this.AlignCenter();
         this.GenericCollider("CardSlot");
         
         this.style.borderRadius = "10px";
-        this.style.position = "absolute";
+        // this.style.position = "absolute";
         this.style.border = `${BCardSlot._border_thickness}px solid #261e57`;
         this.style.backgroundColor = "#1d0d36";
-        this.style.position = "absolute";
     }
     
     TryEjectCard() {
