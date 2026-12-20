@@ -29,7 +29,7 @@ class BActivity {
     constructor(activity_controller, align_right = false) {
         this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
-        this.displayElement = BActivity.CreateDisplayElement();
+        this.displayElement = BActivity.CreateDisplayElement(align_right);
         this.textContent = this.displayElement.getElementsByClassName("ActivityText")[0];
         this.controlContent = this.displayElement.getElementsByClassName("ActivityControls")[0];
         this.activityController = activity_controller;
@@ -102,7 +102,7 @@ class BActivity {
         return le;
     }
     
-    static CreateDisplayElement() {
+    static CreateDisplayElement(align_right = false) {
         let de = document.createElement("div");
         de.classList.add("ActivityDisplayElement");
         de.style.display = "flex";
@@ -114,15 +114,25 @@ class BActivity {
         controls.style.padding = "10px";
         controls.style.minWidth = "220px";
         controls.style.maxWidth = "220px";
-        controls.style.borderRight = "2px solid #3d5bb8";
-        de.appendChild(controls);
+        if (align_right)
+            controls.style.borderRight = "2px solid #3d5bb8";
+        else
+            controls.style.borderLeft = "2px solid #3d5bb8";
         
         let p = document.createElement("p");
         p.classList.add("ActivityText");
         p.classList.add("Padded");
         // p.style.width = "100%";
         p.innerText = "If you see this, something has gone horribly wrong.";
-        de.appendChild(p);
+
+        if (align_right) {
+            de.appendChild(controls);
+            de.appendChild(p);   
+        }
+        else {
+            de.appendChild(p);
+            de.appendChild(controls);
+        }
         return de;
     }
     

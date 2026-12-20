@@ -9,6 +9,7 @@ class MOH {
     spawnZone_e = null;
     playArea_e = null;
     actionActivityController = null;
+    thoughtActivityController = null;
 
     static mousePosition = null;
     static update = new Set();
@@ -53,7 +54,8 @@ class MOH {
         this.spawnZone_e = document.getElementById("spawnZone");
         this.playArea_e = document.getElementById("playArea");
         this.actionActivityController = document.getElementById("actions");
-        
+        this.thoughtActivityController = document.getElementById("thoughts");
+
         this.Testing();
     }
     
@@ -143,7 +145,7 @@ class MOH {
         let a = new BActivity(this.actionActivityController, true);
         a.SetName("owo");
         a.SetContent(":3c");
-        new BActivity(this.actionActivityController, false);
+        new Sleep(this.thoughtActivityController, false);
         
         this.actionActivityController.SelectFirstAvailable();
     }
