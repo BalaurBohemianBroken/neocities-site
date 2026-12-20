@@ -11,6 +11,8 @@ class Sleep extends Action {
         this.InitCardContainer();
         this.SpawnCardSlot();
         this.SpawnCardSlot();
+        this.SpawnCardSlot();
+        this.SpawnCardSlot();
     }
 }
 

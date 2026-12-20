@@ -16,7 +16,9 @@ class BActivity {
     activityController = null;
     listElement = null;
     displayElement = null;
-    cardContainer = null;  // optional
+    textContent = null;
+    controlContent = null;
+    cardContainer = null;  // Optional
     cardSlots = [];
     
     // See SetEnabled
@@ -28,6 +30,8 @@ class BActivity {
         this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
         this.displayElement = BActivity.CreateDisplayElement();
+        this.textContent = this.displayElement.getElementsByClassName("ActivityText")[0];
+        this.controlContent = this.displayElement.getElementsByClassName("ActivityControls")[0];
         this.activityController = activity_controller;
         this.activityController.AddActivity(this);
     }
@@ -39,7 +43,7 @@ class BActivity {
     
     SetContent(content) {
         this.content = content;
-        this.displayElement.getElementsByClassName("ActivityDisplayContent")[0].innerText = content;
+        this.textContent.innerText = content;
     }
     
     // == Events == //
@@ -102,31 +106,38 @@ class BActivity {
         let de = document.createElement("div");
         de.classList.add("ActivityDisplayElement");
         de.style.display = "flex";
-        de.style.flexDirection = "column";
         de.style.height = "100%";
+        de.style.gap = "5px";
+
+        let controls = document.createElement("div");
+        controls.classList.add("ActivityControls");
+        controls.style.padding = "10px";
+        controls.style.minWidth = "220px";
+        controls.style.maxWidth = "220px";
+        controls.style.borderRight = "2px solid #3d5bb8";
+        de.appendChild(controls);
         
         let p = document.createElement("p");
-        p.classList.add("ActivityDisplayContent");
+        p.classList.add("ActivityText");
+        p.classList.add("Padded");
+        // p.style.width = "100%";
         p.innerText = "If you see this, something has gone horribly wrong.";
         de.appendChild(p);
-        
-        // I could use justifyContent = "space-between" on flexbox,
-        // but this allows me more control.
-        let spacing = document.createElement("div");
-        spacing.style.flexGrow = 1;
-        de.appendChild(spacing);
         return de;
     }
     
     InitCardContainer() {
+        // For some reason, this overflows on the right side a couple pixels. Probably border shit.
         let d = document.createElement("div");
         d.classList.add("ActivityCardContainer");
-        d.style.width = "100%";
-        d.style.display = "flex";
-        d.style.justifyContent = "center";
-        d.style.gap = "10px";
+        d.style.display = "grid";
+        d.style.gridTemplateColumns = "50% 50%";
+        d.style.gridTemplateRows = "auto auto";
+        d.style.rowGap = "10px";
+        d.style.columnGap = "5px";
+        // d.style.width = BCardSlot.width * 2 + 5 + "px";
         this.cardContainer = d;
-        this.displayElement.appendChild(d);
+        this.controlContent.appendChild(d);
         return d;
     }
 }
