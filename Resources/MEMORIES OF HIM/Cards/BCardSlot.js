@@ -14,12 +14,11 @@ class BCardSlot extends BMOH {
     grabbedCard = null;
     locked = false;
 
-    constructor(parent) {
+    constructor() {
         super();
         this.style.display = "inline-block";
         this.style.position = "relative";
         // parent.appendChild(this);
-        this.parent = parent;
         this.positionedAbsolute = false;
         // this.position = position;
         this.width = BCardSlot.width;

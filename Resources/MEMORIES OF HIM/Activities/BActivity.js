@@ -52,8 +52,6 @@ class BActivity {
     // Add a card slot to the description section of this activity.
     SpawnCardSlot() {
         let s = new BCardSlot();
-        s.style.left = s.width / 2 + "px";
-        s.style.top = s.height / 2 + "px";
         this.cardContainer.appendChild(s);
         this.cardSlots.push(s);
     }
