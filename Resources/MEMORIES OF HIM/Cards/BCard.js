@@ -148,6 +148,7 @@ class BCard extends BMOH {
     
     LeaveSlot() {
         if (this.inCardSlot !== null) {
+            this.ReleaseClaimHidden(this.inCardSlot);  // This gets set in BActivity when this element is removed from DOM.
             this.inCardSlot.grabbedCard = null;
         }
         this.inCardSlot = null;

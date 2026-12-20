@@ -1,3 +1,4 @@
+76.20261220 card slot hides card when unselected
 75.20261220 add "ClaimHidden" function to BMOH
 74.20261220 add "enabled" toggle to BMOH; improve update loop
 73.20261219 dysfunctional card slots in activities

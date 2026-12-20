@@ -87,7 +87,7 @@ class MOH {
                 console.error("Cannot run update loop of non-BMOH object!", obj);
                 continue;
             }
-            if (!obj.enabled)
+            if (!obj._enabled)
                 continue;
             obj.Update();
         }

@@ -17,6 +17,7 @@ class BActivity {
     listElement = null;
     displayElement = null;
     cardContainer = null;  // optional
+    cardSlots = [];
     
     // See SetEnabled
     alignRight = false;
@@ -54,6 +55,7 @@ class BActivity {
         s.style.left = s.width / 2 + "px";
         s.style.top = s.height / 2 + "px";
         this.cardContainer.appendChild(s);
+        this.cardSlots.push(s);
     }
     
     // A collection of options to click on and select one.
@@ -65,9 +67,19 @@ class BActivity {
         this.selected = selected;
         if (this.selected) {
             this.listElement.style.background = BActivity.GetGradient(this.alignRight);
+            for (const slot of this.cardSlots) {
+                if (slot.grabbedCard === null)
+                    continue;
+                slot.grabbedCard.ReleaseClaimHidden(slot);
+            }
         }
         else {
             this.listElement.style.background = "";
+            for (const slot of this.cardSlots) {
+                if (slot.grabbedCard === null)
+                    continue;
+                slot.grabbedCard.ClaimHidden(slot);
+            }
         }
     }
     
