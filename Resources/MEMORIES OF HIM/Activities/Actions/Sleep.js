@@ -2,8 +2,8 @@
 class Sleep extends Action {
     name = "sleep";
     // TODO: multiple descriptions of sleep to randomly choose from to keep it fresher. Change text irregularly to confuse people.
-    content = "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to be alive.";
-
+    content = "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to feel alive.";
+    
     constructor() {
         super(...arguments);
         this.SetName(this.name);

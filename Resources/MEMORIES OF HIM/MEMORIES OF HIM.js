@@ -146,8 +146,9 @@ class MOH {
         a.SetName("owo");
         a.SetContent(":3c");
         new Sleep(this.thoughtActivityController, false);
-        
+
         this.actionActivityController.SelectFirstAvailable();
+        // this.thoughtActivityController.SelectFirstAvailable();
     }
 
     static EClockTriggers = {

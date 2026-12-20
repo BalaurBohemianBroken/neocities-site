@@ -1,3 +1,4 @@
+81.20261220 tweak to sleep passage
 80.20261220 add thoughts
 79.20261220 different layout for activities
 78.20261220 kinda better activity layout
