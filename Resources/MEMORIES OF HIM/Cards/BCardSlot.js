@@ -13,11 +13,17 @@ class BCardSlot extends BMOH {
     collider = null;
     grabbedCard = null;
     locked = false;
+    
+    slotName = null;
+    nameElement = null;
+    
+    filters = [];
 
     constructor() {
         super();
         this.style.display = "inline-block";
         this.style.position = "relative";
+        this.style.alignContent = "center";
         // parent.appendChild(this);
         this.positionedAbsolute = false;
         // this.position = position;
@@ -43,6 +49,21 @@ class BCardSlot extends BMOH {
         ejected.LeaveSlot();
         ejected.moveTarget = SpawnZone.instance.GetSpace();
         return true;
+    }
+    
+    AddName(text) {
+        if (this.nameElement === null) {
+            this.nameElement = document.createElement("p");
+            this.nameElement.classList.add("SlotName");
+            this.nameElement.style.textAlign = "center";
+            this.appendChild(this.nameElement);
+        }
+        this.slotName = text;
+        this.nameElement.innerText = text;
+    }
+    
+    CanEnterSlot(card) {
+        
     }
 }
 customElements.define("b-card-slot", BCardSlot);

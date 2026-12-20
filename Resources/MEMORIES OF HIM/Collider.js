@@ -1,4 +1,5 @@
 // Could split some of this off into a CollisionLayer class.
+// TODO: Disable collider when hidden.
 class Collider extends BMOH {
     static eLayerName = {
         "Card": 0,

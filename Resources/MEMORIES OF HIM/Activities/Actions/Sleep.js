@@ -9,10 +9,11 @@ class Sleep extends Action {
         this.SetName(this.name);
         this.SetContent(this.content);
         this.InitCardContainer();
-        this.SpawnCardSlot();
-        this.SpawnCardSlot();
-        this.SpawnCardSlot();
-        this.SpawnCardSlot();
+        let s1 = this.SpawnCardSlot();
+        s1.AddName("energy");
+        // this.SpawnCardSlot();
+        // this.SpawnCardSlot();
+        // this.SpawnCardSlot();
     }
 }
 

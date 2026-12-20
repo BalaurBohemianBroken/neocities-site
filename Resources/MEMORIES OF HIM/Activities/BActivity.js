@@ -58,6 +58,7 @@ class BActivity {
         let s = new BCardSlot();
         this.cardContainer.appendChild(s);
         this.cardSlots.push(s);
+        return s;
     }
     
     // A collection of options to click on and select one.
