@@ -1,3 +1,4 @@
+78.20261220 kinda better activity layout
 77.20261220 fix dumb positioning issue on bcardslot
 76.20261220 card slot hides card when unselected
 75.20261220 add "ClaimHidden" function to BMOH

@@ -101,10 +101,20 @@ class BActivity {
     static CreateDisplayElement() {
         let de = document.createElement("div");
         de.classList.add("ActivityDisplayElement");
+        de.style.display = "flex";
+        de.style.flexDirection = "column";
+        de.style.height = "100%";
+        
         let p = document.createElement("p");
         p.classList.add("ActivityDisplayContent");
         p.innerText = "If you see this, something has gone horribly wrong.";
         de.appendChild(p);
+        
+        // I could use justifyContent = "space-between" on flexbox,
+        // but this allows me more control.
+        let spacing = document.createElement("div");
+        spacing.style.flexGrow = 1;
+        de.appendChild(spacing);
         return de;
     }
     
@@ -112,6 +122,9 @@ class BActivity {
         let d = document.createElement("div");
         d.classList.add("ActivityCardContainer");
         d.style.width = "100%";
+        d.style.display = "flex";
+        d.style.justifyContent = "center";
+        d.style.gap = "10px";
         this.cardContainer = d;
         this.displayElement.appendChild(d);
         return d;
