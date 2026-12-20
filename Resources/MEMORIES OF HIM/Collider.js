@@ -31,11 +31,10 @@ class Collider extends BMOH {
         [1, 1, 0, 1],  // All
     ]
     
-    static debugCollider = false;
+    static debugEnabled = false;
     static debugColorShiftAmount = 30;
     static debugColorShiftCount = 0;
-    static debugContainer = null;
-    static debugFunction = null;
+    debugOverlay = null;
     debugHue = 0;
     
     layer = "";
@@ -65,24 +64,19 @@ class Collider extends BMOH {
         this.width = right - left;
         this.height = bottom - top;
         
+        MOH.update.add(this);
         this.debugHue = (Collider.debugColorShiftAmount * Collider.debugColorShiftCount++) % 360;  // Keeps hue consistent as collider list changes.
         this.parent.appendChild(this);
     }
     
-    disconnectedCallback() {
-        this.Destroy();
-    }
-    
-    _OnCollide(collided_with) {
-        this.collidingWith.add(collided_with);
-        for (const event of this.onCollide) {
-            event(collided_with);
-        }
+    Update() {
+        this.DebugUpdate();
     }
     
     Destroy() {
         Collider.allColliders.delete(this);
         Collider.collisionLayers[this.layer_i].delete(this);
+        MOH.update.delete(this);
         this.remove();
     }
     
@@ -93,6 +87,13 @@ class Collider extends BMOH {
             bounds = other.bounds;
         }
         return this.bounds.BoundsInBounds(bounds);
+    }
+
+    _OnCollide(collided_with) {
+        this.collidingWith.add(collided_with);
+        for (const event of this.onCollide) {
+            event(collided_with);
+        }
     }
 
     static CheckCollisions() {
@@ -129,47 +130,44 @@ class Collider extends BMOH {
     static CanLayersCollide(matrix1, matrix2) {
         return Collider.collisionMatrix[matrix1][matrix2] !== 0;
     }
-
-    static DebugUpdate() {
-        let dc = Collider.debugContainer;
-        // Could maybe reuse elements rather than recreate from scratch? Not sure if worth for debug.
-        dc.innerHTML = "";
-        
-        for (let collider of Collider.allColliders) {
-            let col = document.createElement("div");
-            col.style.position = "absolute";
-            let b = collider.bounds;
-            col.style.left = b.left + "px";
-            col.style.top = b.top + "px";
-            col.style.width = b.w + "px";
-            col.style.height = b.h + "px";
-            col.style.backgroundColor = `hsl(${collider.debugHue}, 100%, 50%, 0.4)`;
-            dc.appendChild(col);
+    
+    CleanupDebug() {
+        if (this.debugOverlay !== null) {
+            this.debugOverlay.remove();
+            this.debugOverlay = null;
         }
+    }
+
+    DebugUpdate() {
+        if (!Collider.debugEnabled) {
+            this.CleanupDebug();
+            return;
+        }
+        if (this.debugOverlay === null) {
+            this.debugOverlay = Collider.MakeDebugOverlay(this.debugHue);
+            document.getElementById("debugLayer").appendChild(this.debugOverlay);
+        }
+        
+        let b = this.bounds;
+        this.debugOverlay.style.left = b.left + "px";
+        this.debugOverlay.style.top = b.top + "px";
+        this.debugOverlay.style.width = b.w + "px";
+        this.debugOverlay.style.height = b.h + "px";
     }
     
     static ToggleDebug() {
-        Collider.debugCollider = !Collider.debugCollider;
-        if (Collider.debugCollider) {
-            let dc = document.createElement("div");
-            dc.style.position = "absolute";
-            dc.style.left = "0";
-            dc.style.top = "0";
-            dc.style.zIndex = "99999";
-            dc.style.pointerEvents = "none";
-            Collider.debugContainer = dc;
-            document.body.appendChild(dc);
-            
-            Collider.debugFunction = Collider.DebugUpdate;
-            MOH.updateEvents.add(Collider.debugFunction);
-        }
-        else if (!Collider.debugCollider) {
-            Collider.debugContainer.remove();
-            Collider.debugContainer = null;
-            
-            MOH.updateEvents.delete(Collider.debugFunction);
-            Collider.debugFunction = null;
-        }
+        Collider.debugEnabled = !Collider.debugEnabled;
+    }
+    
+    static MakeDebugOverlay(hue) {
+        let dc = document.createElement("div");
+        dc.style.position = "absolute";
+        dc.style.left = "0";
+        dc.style.top = "0";
+        dc.style.zIndex = "99999";
+        dc.style.pointerEvents = "none";
+        dc.style.backgroundColor = `hsl(${hue}, 100%, 50%, 0.4)`;
+        return dc;
     }
 }
 customElements.define("b-collider", Collider);

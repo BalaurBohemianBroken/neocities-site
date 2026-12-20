@@ -11,7 +11,7 @@ class MOH {
     actionActivityController = null;
 
     static mousePosition = null;
-    static updateEvents = new Set();
+    static update = new Set();
     static tickEvents = new Set();
     static tockEvents = new Set();
     
@@ -82,8 +82,14 @@ class MOH {
         
         Collider.CheckCollisions();
         
-        for (const event of MOH.updateEvents) {
-            event();
+        for (const obj of MOH.update) {
+            if (!(obj instanceof BMOH)) {
+                console.error("Cannot run update loop of non-BMOH object!", obj);
+                continue;
+            }
+            if (!obj.enabled)
+                continue;
+            obj.Update();
         }
     }
     

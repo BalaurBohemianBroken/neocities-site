@@ -32,8 +32,6 @@ class BCard extends BMOH {
     
     // static allCards = [];
     
-    updateInstance = null;
-    
     collider = null;
     renderController = null;
     
@@ -46,7 +44,6 @@ class BCard extends BMOH {
     
     beingDragged = false;
     dragOffset = [0, 0];
-    draggingFunction = null;
     disposition = [];
     
     constructor(card_name, parent, position) {
@@ -62,9 +59,8 @@ class BCard extends BMOH {
         this.position = position;
         
         this.renderController = new RenderController(this, "Card")
-
-        this.updateInstance = this.Update.bind(this);
-        MOH.updateEvents.add(this.updateInstance);
+        
+        MOH.update.add(this);
         
         this.width = BCard.width;
         this.height = BCard.height;
@@ -73,10 +69,6 @@ class BCard extends BMOH {
         
         this.AlignCenter();
         this.GenericCollider("Card");
-    }
-    
-    disconnectedCallback() {
-        this.Destroy();
     }
     
     Destroy() {
@@ -92,7 +84,7 @@ class BCard extends BMOH {
             console.warn(e);
         }
         try {
-            MOH.updateEvents.delete(this.updateInstance);
+            MOH.update.delete(this);
         } catch (e) {
             console.warn(e);
         }
@@ -108,7 +100,7 @@ class BCard extends BMOH {
     }
     
     PointerDown(event) {
-        if (this.beingDragged || this.beingGrabbed)
+        if (this.beingDragged)
             return;
         this.StartDrag(event);
     }
@@ -139,7 +131,6 @@ class BCard extends BMOH {
     }
     
     StopDrag() {
-        MOH.updateEvents.delete(this.draggingFunction);
         this.beingDragged = false;
     }
     
@@ -149,7 +140,7 @@ class BCard extends BMOH {
         }
         
         this.inCardSlot = card_slot;
-        this.moveTarget = card_slot.position;
+        this.moveTarget = card_slot.middle;
         card_slot.grabbedCard = this;
         
         // TODO: Grab sfx

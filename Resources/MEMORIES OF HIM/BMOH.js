@@ -1,4 +1,22 @@
 class BMOH extends HTMLElement {
+    
+    // Being disabled turns sets display to none, and stops this object's update loop from running.
+    _enabled = true;
+    _storedDisplay = "";
+    get enabled() {
+        return this._enabled;
+    }
+    set enabled(value) {
+        this._enabled = value;
+        
+        if (this._enabled && this.style.display === "none") {
+            this.style.display = "";
+        }
+        else {
+            this._storedDisplay = this.style.display;
+            this.style.display = "none";
+        }
+    }
     // A parent should only ever be a bmoh object. This is not the DOM parent, but something to copy transforms from.
     // No parent should mean relative to document body.
     _parent = null;

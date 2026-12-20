@@ -1,3 +1,4 @@
+74.20261220 add "enabled" toggle to BMOH; improve update loop
 73.20261219 dysfunctional card slots in activities
 72.20261218 add right alignment option for activity
 71.20261218 slightly better selection
