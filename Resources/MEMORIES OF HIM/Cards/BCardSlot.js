@@ -63,7 +63,11 @@ class BCardSlot extends BMOH {
     }
     
     CanEnterSlot(card) {
-        
+        for (const filter of this.filters) {
+            if (!filter(card))
+                return false;
+        }
+        return true;
     }
 }
 customElements.define("b-card-slot", BCardSlot);

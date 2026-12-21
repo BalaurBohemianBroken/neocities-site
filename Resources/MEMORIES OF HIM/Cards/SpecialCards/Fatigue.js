@@ -1,7 +1,7 @@
 class Fatigue extends BCard {
     static levels = [
-        "exhausted",
-        "spent",
+        "painfully tired",
+        "weary",
         "drowsy",
         "awake",
         "fresh",
@@ -24,6 +24,8 @@ class Fatigue extends BCard {
         MOH.tickEvents.add(this.tickInstance);
 
         this.levelRemainingEnergy = RandomInt(this.energyRange.x, this.energyRange.y);
+        // TODO ART: fatigue card
+        this.AddText("fatigue");
     }
     
     disconnectedCallback() {

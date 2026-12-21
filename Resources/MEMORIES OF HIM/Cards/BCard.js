@@ -111,7 +111,7 @@ class BCard extends BMOH {
         
         for (let col of Array.from(this.collider.collidingWith)) {
             if (col.parent instanceof BCardSlot) {
-                this.EnterSlot(col.parent);
+                this.TryEnterSlot(col.parent);
                 return;
             }
         }
@@ -134,9 +134,9 @@ class BCard extends BMOH {
         this.beingDragged = false;
     }
     
-    EnterSlot(card_slot) {
-        if (!card_slot.TryEjectCard()) {
-            return;
+    TryEnterSlot(card_slot) {
+        if (!card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
+            return false;
         }
         
         this.inCardSlot = card_slot;
@@ -179,6 +179,13 @@ class BCard extends BMOH {
             this.cardArt_e.style.background = background_hex;
         }
         this.cardArt_e.appendChild(img);
+    }
+    
+    AddText(text) {
+        let p = document.createElement("p");
+        p.style.textAlign = "center";
+        p.innerText = text;
+        this.cardArt_e.appendChild(p);
     }
 }
 customElements.define("b-card", BCard);

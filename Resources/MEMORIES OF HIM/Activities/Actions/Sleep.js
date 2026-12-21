@@ -10,7 +10,8 @@ class Sleep extends Action {
         this.SetContent(this.content);
         this.InitCardContainer();
         let s1 = this.SpawnCardSlot();
-        s1.AddName("energy");
+        s1.AddName("fatigue");
+        s1.filters.push((card) => {return card instanceof Fatigue});
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
