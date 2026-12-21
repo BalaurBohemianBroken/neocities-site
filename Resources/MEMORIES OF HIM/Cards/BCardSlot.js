@@ -11,7 +11,7 @@ class BCardSlot extends BMOH {
     }
     
     collider = null;
-    grabbedCard = null;
+    grabbedCard = null;  // Set by the card.
     locked = false;
     
     slotName = null;
@@ -38,6 +38,23 @@ class BCardSlot extends BMOH {
         this.style.backgroundColor = "#1d0d36";
     }
     
+    Destroy() {
+        try {
+            this.collider.Destroy();
+            
+            if (this.grabbedCard) {
+                let gc = this.grabbedCard;
+                this.ReleaseCard();
+                gc.MoveToSpawn();
+            }
+        }
+        catch (e) {
+            console.warn(e);
+        }
+    }
+    
+    // Check if it is allowed; if so, kick the card to spawn.
+    // Returns whether this slot is now empty.
     TryEjectCard() {
         if (this.grabbedCard == null) {
             return true;
@@ -46,9 +63,16 @@ class BCardSlot extends BMOH {
             return false;
         }
         let ejected = this.grabbedCard; 
-        ejected.LeaveSlot();
-        ejected.moveTarget = SpawnZone.instance.GetSpace();
+        this.ReleaseCard();
+        ejected.MoveToSpawn();
         return true;
+    }
+    
+    // Similar to eject, except it always succeeds and does not set a position.
+    ReleaseCard() {
+        if (this.grabbedCard === null)
+            return;
+        this.grabbedCard.LeaveSlot();
     }
     
     AddName(text) {

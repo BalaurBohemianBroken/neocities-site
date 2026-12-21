@@ -1,4 +1,5 @@
 class Fatigue extends BCard {
+    static instance = null;
     static levels = [
         "painfully tired",
         "weary",
@@ -19,6 +20,7 @@ class Fatigue extends BCard {
     
     constructor(parent, position) {
         super(Fatigue.levels[4], parent, position);
+        Fatigue.instance = this;
         this.tickInstance = this.OnTick.bind(this);
         // TODO: Move card events to their own functions, to prevent them from changing while in a slot.
         MOH.tickEvents.add(this.tickInstance);
@@ -46,8 +48,11 @@ class Fatigue extends BCard {
     }
     
     GrowTired() {
-        this.level -= 1;
-        this.level = Math.max(this.level, 0);
+        this.SetLevel(this.level - 1);
+    }
+    
+    SetLevel(level) {
+        this.level = Math.max(level, 0);
         this.levelRemainingEnergy = RandomInt(this.energyRange.x, this.energyRange.y);
         this.name = this.levelName;
     }

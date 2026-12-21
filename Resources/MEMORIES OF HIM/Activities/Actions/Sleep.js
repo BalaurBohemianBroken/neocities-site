@@ -9,6 +9,8 @@ class SleepBase extends Action {
     }
     
     FallAsleep() {
+        Fatigue.instance.drainPaused = true;
+        Fatigue.instance.SetLevel(4);
         for (let activity of MOH.instance.actionActivityController.activityList) {
             activity.SetEnabled(false);
         }
@@ -19,6 +21,7 @@ class SleepBase extends Action {
     }
     
     WakeUp() {
+        Fatigue.instance.drainPaused = false;
         for (let activity of MOH.instance.actionActivityController.activityList) {
             activity.SetEnabled(true);
         }
@@ -39,7 +42,12 @@ class Sleep extends SleepBase {
         this.InitCardContainer();
         let s1 = this.SpawnCardSlot();
         s1.AddName("fatigue");
-        s1.filters.push((card) => {return card instanceof Fatigue});
+        s1.filters.push((card) => {
+            return card instanceof Fatigue && card.level <= 2;
+        });
+        
+        // TODO: Open more slots depending on how tired you are.
+        // TODO: Latch on to fatigue if it's at level 0.
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
@@ -52,7 +60,9 @@ class Sleep extends SleepBase {
         this.FallAsleep();
         
         // TODO: Choose a state to transition to
-        this.activityController.AddActivity(new SleepWithoutDream(this.alignRight));
+        let transfer_to = new SleepWithoutDream(this.alignRight);
+        this.TransferSlotsToStored(transfer_to);
+        this.activityController.AddActivity(transfer_to);
         this.Destroy();
     }
 }

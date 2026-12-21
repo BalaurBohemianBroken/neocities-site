@@ -21,6 +21,7 @@ class BActivity {
     controlContent = null;
     cardContainer = null;  // Optional
     cardSlots = [];
+    storedCards = [];  // Cards that are deposited onto the field when this activity is destroyed.
     
     priority = 0;
     
@@ -31,7 +32,7 @@ class BActivity {
     }
     selected = false;  // Shows background.
     
-    constructor(align_right = false) {
+    constructor(align_right) {
         this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
         this.listTextElement = this.listElement.children[0];
@@ -42,10 +43,18 @@ class BActivity {
     }
     
     Destroy() {
-        if (this.activityController !== null) {
-            this.activityController.RemoveActivity(this);
+        try {
+            if (this.activityController !== null) {
+                this.activityController.RemoveActivity(this);
+            }
+            for (const slot of this.cardSlots) {
+                slot.Destroy();
+            }
+            this.UnstoreAll();
         }
-        // TODO: Release any held cards.
+        catch (e) {
+            console.warn(e);
+        }
     }
     
     SetName(name) {
@@ -106,6 +115,30 @@ class BActivity {
         else {
             this.listTextElement.style.color = "#FFF";
         }
+    }
+    
+    TransferSlotsToStored(store_on) {
+        for (const slot of this.cardSlots) {
+            if (slot.grabbedCard === null)
+                continue;
+            store_on.StoreCard(slot.grabbedCard);
+        }
+    }
+    
+    StoreCard(card) {
+        if (card.inCardSlot) {
+            card.inCardSlot.ReleaseCard();
+        }
+        card.SetEnabled(false);
+        this.storedCards.push(card);
+    }
+    
+    UnstoreAll() {
+        for (const card of this.storedCards) {
+            card.SetEnabled(true);
+            card.MoveToSpawn();
+        }
+        this.storedCards = [];
     }
     
     static GetGradient(align_right = false, opacity = 1) {

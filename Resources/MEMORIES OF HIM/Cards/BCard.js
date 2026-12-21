@@ -169,6 +169,10 @@ class BCard extends BMOH {
         this.position = this.position.Add(move_vector);
     }
     
+    MoveToSpawn() {
+        this.moveTarget = SpawnZone.instance.GetSpace();
+    }
+    
     AddImage(path, background_hex = null) {
         let img = new MOHImg();
         img.src = path;

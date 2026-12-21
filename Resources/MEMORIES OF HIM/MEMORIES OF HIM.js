@@ -70,6 +70,9 @@ class MOH {
         if (event.key === "a") {
             console.debug(MOH.mousePosition);
         }
+        if (event.key === "f") {
+            this.clockTimeRemaining = 0;
+        }
     }
     
     Update() {
