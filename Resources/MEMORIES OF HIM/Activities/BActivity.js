@@ -15,22 +15,27 @@ class BActivity {
     
     activityController = null;
     listElement = null;
+    listTextElement = null;
     displayElement = null;
-    textContent = null;
+    textElement = null;
     controlContent = null;
     cardContainer = null;  // Optional
     cardSlots = [];
     
-    // See SetEnabled
     alignRight = false;
-    enabled = true;
+    _enabled = true;  // A disabled activity does not have its OnProgress called, and is greyed out in its Controller.
+    get enabled() {
+        return this._enabled;
+    }
     selected = false;  // Shows background.
     
     constructor(activity_controller, align_right = false) {
         this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
+        this.listTextElement = this.listElement.children[0];
+        
         this.displayElement = BActivity.CreateDisplayElement(align_right);
-        this.textContent = this.displayElement.getElementsByClassName("ActivityText")[0];
+        this.textElement = this.displayElement.getElementsByClassName("ActivityText")[0];
         this.controlContent = this.displayElement.getElementsByClassName("ActivityControls")[0];
         this.activityController = activity_controller;
         this.activityController.AddActivity(this);
@@ -38,12 +43,12 @@ class BActivity {
     
     SetName(name) {
         this.name = name;
-        this.listElement.children[0].innerText = name;
+        this.listTextElement.innerText = name;
     }
     
     SetContent(content) {
         this.content = content;
-        this.textContent.innerText = content;
+        this.textElement.innerText = content;
     }
     
     // == Events == //
@@ -83,6 +88,16 @@ class BActivity {
                     continue;
                 slot.grabbedCard.ClaimHidden(slot);
             }
+        }
+    }
+    
+    SetEnabled(state) {
+        this._enabled = state;
+        if (!this.enabled) {
+            this.listTextElement.style.color = "#888";
+        }
+        else {
+            this.listTextElement.style.color = "#FFF";
         }
     }
     

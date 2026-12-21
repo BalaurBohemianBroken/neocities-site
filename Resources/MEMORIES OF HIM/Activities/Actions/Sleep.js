@@ -16,6 +16,25 @@ class Sleep extends Action {
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
     }
+    
+    // Code to run when time progresses on this activity.
+    OnProgress() {
+        if (this.cardSlots[0].grabbedCard === null)
+            return;
+        for (let activity of MOH.instance.actionActivityController.activityList) {
+            activity.SetEnabled(false);
+        }
+        for (let activity of MOH.instance.thoughtActivityController.activityList) {
+            activity.SetEnabled(false);
+        }
+        this.SetEnabled(true);
+        
+        // TODO: Transition to another state.
+    }
+}
+
+class SleepWithoutDream extends Sleep {
+    
 }
 
 // TODO: Something that changes your cards while you sleep. Perhaps, new, nonsensical cards appear. Useful cards disappear for a while, then return upon next wake.

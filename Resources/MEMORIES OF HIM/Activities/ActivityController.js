@@ -4,7 +4,7 @@ class ActivityController extends BMOH {
     eDisplayList = null;
     eDisplayContent = null;
     
-    activityList = new Set();
+    activityList = [];
     currentlySelected = null;
     
     constructor() {
@@ -13,8 +13,16 @@ class ActivityController extends BMOH {
         this.eDisplayContent = this.getElementsByClassName('ActivityContent')[0];
     }
     
+    OnProgress() {
+        for (const activity of this.activityList) {
+            if (!activity.enabled)
+                continue;
+            activity.OnProgress();
+        }
+    }
+    
     AddActivity(activity) {
-        this.activityList.add(activity);
+        this.activityList.push(activity);
         activity.listElement.addEventListener("click", () => {this.SelectActivity(activity)})
         activity.listElement.style.cursor = "pointer";
         this.eDisplayList.appendChild(activity.listElement);

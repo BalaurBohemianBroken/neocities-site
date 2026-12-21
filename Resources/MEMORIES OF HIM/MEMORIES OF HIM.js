@@ -111,6 +111,7 @@ class MOH {
         console.debug("tick");
         MOH.sfxTick.play();
         this.clockNextTrigger = MOH.EClockTriggers.tock;
+        this.actionActivityController.OnProgress();
         
         for (let event of MOH.tickEvents) {
             event();
@@ -122,6 +123,7 @@ class MOH {
         console.debug("tock");
         MOH.sfxTock.play();
         this.clockNextTrigger = MOH.EClockTriggers.tick;
+        this.thoughtActivityController.OnProgress();
 
         for (let event of MOH.tockEvents) {
             event();
