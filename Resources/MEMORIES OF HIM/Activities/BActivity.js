@@ -22,6 +22,8 @@ class BActivity {
     cardContainer = null;  // Optional
     cardSlots = [];
     
+    priority = 0;
+    
     alignRight = false;
     _enabled = true;  // A disabled activity does not have its OnProgress called, and is greyed out in its Controller.
     get enabled() {
@@ -29,7 +31,7 @@ class BActivity {
     }
     selected = false;  // Shows background.
     
-    constructor(activity_controller, align_right = false) {
+    constructor(align_right = false) {
         this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
         this.listTextElement = this.listElement.children[0];
@@ -37,8 +39,13 @@ class BActivity {
         this.displayElement = BActivity.CreateDisplayElement(align_right);
         this.textElement = this.displayElement.getElementsByClassName("ActivityText")[0];
         this.controlContent = this.displayElement.getElementsByClassName("ActivityControls")[0];
-        this.activityController = activity_controller;
-        this.activityController.AddActivity(this);
+    }
+    
+    Destroy() {
+        if (this.activityController !== null) {
+            this.activityController.RemoveActivity(this);
+        }
+        // TODO: Release any held cards.
     }
     
     SetName(name) {

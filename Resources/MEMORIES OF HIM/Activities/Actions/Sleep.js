@@ -1,12 +1,40 @@
-// When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
-class Sleep extends Action {
+class SleepBase extends Action {
     name = "sleep";
+    priority = 3;
+    
+    constructor() {
+        super(...arguments);
+        this.SetName(this.name);
+        
+    }
+    
+    FallAsleep() {
+        for (let activity of MOH.instance.actionActivityController.activityList) {
+            activity.SetEnabled(false);
+        }
+        for (let activity of MOH.instance.thoughtActivityController.activityList) {
+            activity.SetEnabled(false);
+        }
+        this.SetEnabled(true);
+    }
+    
+    WakeUp() {
+        for (let activity of MOH.instance.actionActivityController.activityList) {
+            activity.SetEnabled(true);
+        }
+        for (let activity of MOH.instance.thoughtActivityController.activityList) {
+            activity.SetEnabled(true);
+        }
+    }
+}
+
+// When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
+class Sleep extends SleepBase {
     // TODO: multiple descriptions of sleep to randomly choose from to keep it fresher. Change text irregularly to confuse people.
     content = "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to feel alive.";
     
     constructor() {
         super(...arguments);
-        this.SetName(this.name);
         this.SetContent(this.content);
         this.InitCardContainer();
         let s1 = this.SpawnCardSlot();
@@ -21,32 +49,44 @@ class Sleep extends Action {
     OnProgress() {
         if (this.cardSlots[0].grabbedCard === null)
             return;
-        for (let activity of MOH.instance.actionActivityController.activityList) {
-            activity.SetEnabled(false);
-        }
-        for (let activity of MOH.instance.thoughtActivityController.activityList) {
-            activity.SetEnabled(false);
-        }
-        this.SetEnabled(true);
+        this.FallAsleep();
         
-        // TODO: Transition to another state.
+        // TODO: Choose a state to transition to
+        this.activityController.AddActivity(new SleepWithoutDream(this.alignRight));
+        this.Destroy();
     }
 }
 
-class SleepWithoutDream extends Sleep {
+class SleepWithoutDream extends SleepBase {
+    content = "You're comfy, and happy. You won't remember your dreams, but they weren't bad.";
+    duration = 2;
     
+    constructor() {
+        super(...arguments);
+        this.SetContent(this.content);
+    }
+    
+    // Code to run when time progresses on this activity.
+    OnProgress() {
+        this.duration--;
+        if (this.duration <= 0) {
+            this.WakeUp();
+            this.activityController.AddActivity(new Sleep(this.alignRight));
+            this.Destroy();
+        }
+    }
 }
 
 // TODO: Something that changes your cards while you sleep. Perhaps, new, nonsensical cards appear. Useful cards disappear for a while, then return upon next wake.
 
-class DreamInterrogation extends Sleep {
+class DreamInterrogation extends SleepBase {
     content = `"Repeat your sentence."
 The intercom stirs intense dread, no matter its content. What did you do wrong? Is this part of the test?
 Maybe you saw it wrong. Maybe you interpreted it wrong. No, no no no, what was it... You can't go back, this has to be it. You won't go back!
 "Fuck sake, hurry up and repeat."`;
 }
 
-class DreamEscape extends Sleep {
+class DreamEscape extends SleepBase {
     content = `Nameless creatures you've known for decades (what is a decade?) egress past you into the crowds and deep snow. Pain is so widespread that you cannot identify the barrier between mental, emotional, or laceration.
 "YOU'RE FREE, YOU'RE FREE! GO! YOU NEED TO GO!"
 It's finally over. You shift to stand, but fail, fall. A lifetime of torture. It is all you could imagine. You should be happy - you cannot be happy - you can't comprehend this as real.

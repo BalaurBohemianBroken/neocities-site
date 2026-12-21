@@ -143,11 +143,13 @@ class MOH {
         new CardSoulRender(this.playArea_e, this.spawnZone_e.GetSpace());
         new CardWish(this.playArea_e, this.spawnZone_e.GetSpace());
 
-        new Sleep(this.actionActivityController, true);
-        let a = new BActivity(this.actionActivityController, true);
+
+        this.actionActivityController.AddActivity(new Sleep(true));
+        let a = new BActivity(true);
         a.SetName("owo");
         a.SetContent(":3c");
-        new Sleep(this.thoughtActivityController, false);
+        this.actionActivityController.AddActivity(a);
+        this.thoughtActivityController.AddActivity(new Sleep(false));
 
         this.actionActivityController.SelectFirstAvailable();
         // this.thoughtActivityController.SelectFirstAvailable();

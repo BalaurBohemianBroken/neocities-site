@@ -22,28 +22,61 @@ class ActivityController extends BMOH {
     }
     
     AddActivity(activity) {
+        activity.activityController = this;
         this.activityList.push(activity);
         activity.listElement.addEventListener("click", () => {this.SelectActivity(activity)})
         activity.listElement.style.cursor = "pointer";
         this.eDisplayList.appendChild(activity.listElement);
+        
+        this.SortList();
     }
     
-    SelectFirstAvailable() {
-        for (let a of this.activityList) {
-            if (a.enabled) {
-                this.SelectActivity(a);
-                return;
-            }
+    RemoveActivity(activity) {
+        let i = this.activityList.indexOf(activity);
+        if (i === -1) {
+            console.trace("Failed to remove activity from controller:", activity);
+            return;
+        }
+        
+        let removed = this.activityList.splice(i, 1)[0];
+        removed.activityController = null;
+        removed.listElement.onclick = null;
+        this.eDisplayList.removeChild(removed.listElement);
+        if (removed === this.currentlySelected) {
+            this.Deselect();
+            this.SelectFirstAvailable();
+        }
+
+        this.SortList();
+    }
+    
+    SortList() {
+        this.activityList.sort((a, b) => b.priority - a.priority);
+        this.eDisplayList.innerHTML = '';
+        for (let activity of this.activityList) {
+            this.eDisplayList.appendChild(activity.listElement);
         }
     }
     
-    SelectActivity(activity) {
+    SelectFirstAvailable() {
+        this.Deselect();  // Selects null if nothing is available.
+        for (let a of this.activityList) {
+            this.SelectActivity(a);
+            return;
+        }
+    }
+    
+    Deselect() {
         if (this.currentlySelected !== null) {
             // Cleanup
             this.eDisplayContent.removeChild(this.currentlySelected.displayElement);
             this.currentlySelected.SetSelected(false);
             this.currentlySelected = null;
         }
+    }
+    
+    SelectActivity(activity) {
+        this.Deselect();
         this.currentlySelected = activity;
         if (this.currentlySelected === null) {
             this.SelectFirstAvailable();
