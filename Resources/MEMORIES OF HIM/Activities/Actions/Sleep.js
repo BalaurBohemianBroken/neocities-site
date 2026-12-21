@@ -55,8 +55,13 @@ class Sleep extends SleepBase {
     
     // Code to run when time progresses on this activity.
     OnProgress() {
-        if (this.cardSlots[0].grabbedCard === null)
+        if (this.cardSlots[0].grabbedCard === null) {
+            // TODO: Implement magneting.
+            // if (Fatigue.instance.level <= 0) {
+            //     Fatigue.instance.TryEnterSlot(this.cardSlots[0]);
+            // }
             return;
+        }
         this.FallAsleep();
         
         // TODO: Choose a state to transition to

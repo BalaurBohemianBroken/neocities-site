@@ -135,9 +135,14 @@ class BCard extends BMOH {
     }
     
     TryEnterSlot(card_slot) {
-        if (!card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
-            return false;
+        if (card_slot === this.inCardSlot)
+            return;
+        // Can we leave our current slot, and can we enter the destination?
+        if ((this.inCardSlot !== null && this.inCardSlot.locked) || !card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
+            return;
         }
+        if (this.inCardSlot !== null)
+            this.inCardSlot.ReleaseCard();
         
         this.inCardSlot = card_slot;
         this.moveTarget = card_slot.middle;

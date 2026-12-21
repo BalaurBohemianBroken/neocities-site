@@ -88,8 +88,8 @@ class MOH {
         Collider.CheckCollisions();
         
         for (const obj of MOH.update) {
-            if (!(obj instanceof BMOH)) {
-                console.error("Cannot run update loop of non-BMOH object!", obj);
+            if (!(obj.hasOwn("Update"))) {
+                console.error("Cannot run update loop of object, it has none!", obj);
                 continue;
             }
             if (!obj._enabled)

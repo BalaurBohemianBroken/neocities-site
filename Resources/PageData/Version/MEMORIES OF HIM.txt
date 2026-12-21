@@ -1,3 +1,4 @@
+87.20261221 failed test for magneting fatigue card
 86.20261221 implement sleeping
 85.20261221 successfully transition to and from sleep; add activity priority, removal, destruction
 84.20261221 make sleeping deactivate other activities

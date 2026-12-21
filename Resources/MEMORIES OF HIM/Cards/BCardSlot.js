@@ -36,10 +36,19 @@ class BCardSlot extends BMOH {
         // this.style.position = "absolute";
         this.style.border = `${BCardSlot._border_thickness}px solid #261e57`;
         this.style.backgroundColor = "#1d0d36";
+        
+        MOH.update.add(this);
+    }
+    
+    Update() {
+        if (this.locked) {
+            this.TryMagnetCard()
+        }
     }
     
     Destroy() {
         try {
+            MOH.update.delete(this);
             this.collider.Destroy();
             
             if (this.grabbedCard) {
