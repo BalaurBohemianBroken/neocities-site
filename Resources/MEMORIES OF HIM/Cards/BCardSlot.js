@@ -30,7 +30,6 @@ class BCardSlot extends BMOH {
         this.width = BCardSlot.width;
         this.height = BCardSlot.height;
         // this.AlignCenter();
-        this.GenericCollider("CardSlot");
         
         this.style.borderRadius = "10px";
         // this.style.position = "absolute";
@@ -38,6 +37,19 @@ class BCardSlot extends BMOH {
         this.style.backgroundColor = "#1d0d36";
         
         MOH.update.add(this);
+    }
+    
+    SetVisible(state) {
+        if (state) {
+            if (this.collider === null)
+                this.GenericCollider("CardSlot");
+        }
+        else {
+            if (this.collider !== null) {
+                this.collider.Destroy();
+                this.collider = null;
+            }
+        }
     }
     
     Update() {

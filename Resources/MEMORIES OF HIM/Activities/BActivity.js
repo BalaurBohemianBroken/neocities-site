@@ -92,6 +92,7 @@ class BActivity {
         if (this.selected) {
             this.listElement.style.background = BActivity.GetGradient(this.alignRight);
             for (const slot of this.cardSlots) {
+                slot.SetVisible(this.selected);
                 if (slot.grabbedCard === null)
                     continue;
                 slot.grabbedCard.ReleaseClaimHidden(slot);
@@ -100,6 +101,7 @@ class BActivity {
         else {
             this.listElement.style.background = "";
             for (const slot of this.cardSlots) {
+                slot.SetVisible(this.selected);
                 if (slot.grabbedCard === null)
                     continue;
                 slot.grabbedCard.ClaimHidden(slot);

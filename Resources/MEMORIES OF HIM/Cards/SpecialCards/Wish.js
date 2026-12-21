@@ -8,7 +8,7 @@ class CardWish extends BCard {
     
     constructor(parent, position) {
         super("a wish", parent, position);
-        // TODO: art
+        // TODO ART: wish card
     }
 }
 customElements.define("b-card-wish", CardWish);

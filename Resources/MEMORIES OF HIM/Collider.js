@@ -60,6 +60,7 @@ class Collider extends BMOH {
         
         this.style.display = "none";
         this.parent = parent;
+        this.SetEnabled(this.parent.hiddenClaimants === 0);
         this.x = left;
         this.y = top;
         this.width = right - left;
@@ -70,18 +71,19 @@ class Collider extends BMOH {
         this.parent.appendChild(this);
     }
     
-    Update() {
-        this.DebugUpdate();
-    }
-    
     Destroy() {
         Collider.allColliders.delete(this);
         Collider.collisionLayers[this.layer_i].delete(this);
         MOH.update.delete(this);
+        this.CleanupDebug();
         this.remove();
     }
     
     IsColliding(other) {
+        if (!this._enabled)
+            return false;
+        if (other instanceof Collider && !other._enabled)
+            return false;
         // other is either a Collider, or a Bounds.
         let bounds = other;
         if (other instanceof Collider) {
@@ -120,7 +122,7 @@ class Collider extends BMOH {
             for (let other of l2_colliders) {
                 if (!other) continue;
                 if (collider.IsColliding(other)) {
-                    // TODO: I can implement one-way collisions with my current set up, if I want to.
+                    // I can implement one-way collisions with my current set up, if I want to.
                     collider._OnCollide(other);
                     other._OnCollide(collider);
                 }
@@ -140,7 +142,7 @@ class Collider extends BMOH {
     }
 
     DebugUpdate() {
-        if (!Collider.debugEnabled) {
+        if (!Collider.debugEnabled || !this._enabled) {
             this.CleanupDebug();
             return;
         }

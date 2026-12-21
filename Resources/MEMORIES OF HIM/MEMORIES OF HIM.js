@@ -87,15 +87,20 @@ class MOH {
         
         Collider.CheckCollisions();
         
+        // Check for Update events
         for (const obj of MOH.update) {
-            if (!(obj.hasOwn("Update"))) {
-                console.error("Cannot run update loop of object, it has none!", obj);
-                continue;
+            if (obj.Update !== undefined) {
+                if (!obj._enabled)
+                    continue;
+                obj.Update();
+                // console.error("Cannot run update loop of object, it has none!", obj);
             }
-            if (!obj._enabled)
-                continue;
-            obj.Update();
+            if (obj.DebugUpdate !== undefined) {
+                obj.DebugUpdate();
+            }
         }
+        
+        
     }
     
     ClockProgressed() {

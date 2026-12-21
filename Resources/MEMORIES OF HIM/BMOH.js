@@ -2,6 +2,7 @@ class BMOH extends HTMLElement {
     
     hiddenClaimants = new Set();
     _storedDisplay = "unset";
+    collider = null;
     
     // Being disabled turns sets display to none, and stops this object's update loop from running.
     _enabled = true;
@@ -163,7 +164,13 @@ class BMOH extends HTMLElement {
         this.UpdateHidden();
     }
     
+    // Hidden is similar to disabled, except its update loop still runs, and it signifies its state can change more easily.
     UpdateHidden() {
+        // Not the best way to do this but it works for my usecase.
+        if (this.collider !== null) {
+            this.collider.SetEnabled(this.hiddenClaimants.size === 0);
+        }
+        
         if (this.hiddenClaimants.size > 0) {
             if (this._storedDisplay === "unset" || this.style.display !== "none")
                 this._storedDisplay = this.style.display;
@@ -175,4 +182,8 @@ class BMOH extends HTMLElement {
         this.style.display = this._storedDisplay;
         this._storedDisplay = "unset";
     }
+    
+    // Events you can add:
+    // Update: called every frame if this object is enabled.
+    // DebugUpdate: always called every frame
 }
