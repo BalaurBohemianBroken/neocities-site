@@ -33,12 +33,22 @@ class SleepBase extends Action {
 
 // When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
 class Sleep extends SleepBase {
-    // TODO: multiple descriptions of sleep to randomly choose from to keep it fresher. Change text irregularly to confuse people.
-    content = "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to feel alive.";
+    static content = [
+        "You don't feel cut out for this. You want to be back in bed.",
+        "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to feel alive.",
+        "Somewhere to hide away, reset, recover.",
+        "You really should save up and buy a better bed.",  // TODO: If you do get a better bed, remove this.
+        "You're tired. Even when you can't sleep, you're tired. It's annoying, and it's comfortable.",
+        "Others are used to seeing you yawning regularly. No matter the time or when you woke up, you want to lie down.",
+    ];
+    
+    static currentContent = 0;
+    static contentChangeRange = new Vector2(5, 15);
+    static timeToNextContent = 0;  // Content will change after this many OnProgress calls.
     
     constructor() {
         super(...arguments);
-        this.SetContent(this.content);
+        this.SetContent(Sleep.GetContent());
         this.InitCardContainer();
         let s1 = this.SpawnCardSlot();
         s1.AddName("fatigue");
@@ -53,8 +63,17 @@ class Sleep extends SleepBase {
         // this.SpawnCardSlot();
     }
     
+    static GetContent() {
+        if (--Sleep.timeToNextContent <= 0) {
+            Sleep.currentContent = RandomInt(0, Sleep.content.length - 1);
+            Sleep.timeToNextContent = RandomInt(Sleep.contentChangeRange.x, Sleep.contentChangeRange.y);
+        }
+        return Sleep.content[Sleep.currentContent];
+    }
+    
     // Code to run when time progresses on this activity.
     OnProgress() {
+        this.SetContent(Sleep.GetContent());
         if (this.cardSlots[0].grabbedCard === null) {
             // TODO: Implement magneting.
             // if (Fatigue.instance.level <= 0) {
