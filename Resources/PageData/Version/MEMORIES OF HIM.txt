@@ -1,3 +1,4 @@
+89.20261222 add text for an ending
 88.20261221 fix some collider edge cases
 87.20261221 failed test for magneting fatigue card
 86.20261221 implement sleeping
