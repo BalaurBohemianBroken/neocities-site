@@ -110,11 +110,25 @@ class BCard extends BMOH {
         this.StopDrag();
         
         for (let col of Array.from(this.collider.collidingWith)) {
-            if (col.parent instanceof BCardSlot) {
-                this.TryEnterSlot(col.parent);
+            if (col.parent instanceof BCardSlot && this.TryEnterSlot(col.parent)) {
                 return;
             }
         }
+        
+        // Bounds limitation
+        let x = this.position.x;
+        let y = this.position.y;
+        let b = MOH.instance.playArea_e.bounds;
+        let randomized_offset = RandomInt(3, 30);
+        if (this.top < b.top)
+            y = b.top - this.offsetY + randomized_offset;
+        if (this.left < b.left)
+            x = b.left - this.offsetX + randomized_offset;
+        if (this.bottom > b.bottom)
+            y = b.bottom + this.offsetY - randomized_offset;
+        if (this.right > b.right)
+            x = b.right + this.offsetX - randomized_offset;
+        this.moveTarget = new Vector2(x, y);
     }
 
     // TODO: Limit positions the card can go. Prevent it from going off screen, overlapping UI elements.
@@ -135,11 +149,12 @@ class BCard extends BMOH {
     }
     
     TryEnterSlot(card_slot) {
+        // Returns whether entering slot was successful
         if (card_slot === this.inCardSlot)
-            return;
+            return false;
         // Can we leave our current slot, and can we enter the destination?
         if ((this.inCardSlot !== null && this.inCardSlot.locked) || !card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
-            return;
+            return false;
         }
         if (this.inCardSlot !== null)
             this.inCardSlot.ReleaseCard();
@@ -147,6 +162,7 @@ class BCard extends BMOH {
         this.inCardSlot = card_slot;
         this.moveTarget = card_slot.middle;
         card_slot.grabbedCard = this;
+        return true;
         
         // TODO: Grab sfx
     }

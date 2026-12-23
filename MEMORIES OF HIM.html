@@ -12,10 +12,11 @@
     <link href="/Resources/MEMORIES OF HIM/MEMORIES OF HIM.css" rel="stylesheet" type="text/css" media="all">
     <script src="/Resources/MEMORIES OF HIM/MEMORIES OF HIM.js" defer></script>
 </head>
-<body>
-<div id="game" style="width:100vw; min-height: 500px; height: 100vh">
+<body style="overflow: hidden;">
+<!-- TODO: I probably want to put this in an iframe when i finish so that i can scale the whole element with a consistent aspect ratio. -->
+<div id="game" style="width:100vw; min-height: 500px; height: 100vh; max-height: 100vh; display: flex; flex-direction: column;">
     <div id="debugLayer"></div>
-    <div id="actArea" style="display: flex; height: 300px; border-bottom: var(--border);">
+    <b-area id="actArea" style="display: flex; height: 300px; border-bottom: var(--border);">
         <b-activity-controller id="actions" style="display: flex; width: 50%; border-right: var(--border);">
             <div class="ActivityList" style="width: 150px; border-right: var(--border);"></div>
             <div class="ActivityContent" style="width: 100%;"></div>
@@ -24,16 +25,13 @@
             <div class="ActivityContent" style="width: 100%; border-right: var(--border);"></div>
             <div class="ActivityList" style="width: 150px;"></div>
         </b-activity-controller>
-    </div>
-    <div id="playArea">
+    </b-area>
+    <b-area id="playArea" style="flex-grow: 1;">
         <b-spawn-zone id="spawnZone" style="position: absolute; width: 600px; height: 150px; left: 50%; transform: translate(-50%, 0); background-color: #1c0f1e; border-radius: 0 0 10px 10px;">
             
         </b-spawn-zone>
-    </div>
-</div>
-<b-version src="/Resources/PageData/Version/MEMORIES OF HIM.txt">91.20261222</b-version>
-
-<div id="prefabs" style="display: none">
+    </b-area>
+    <b-version src="/Resources/PageData/Version/MEMORIES OF HIM.txt">92.20261223</b-version>
 </div>
 </body>
 </html>

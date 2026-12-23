@@ -1,5 +1,4 @@
 class BMOH extends HTMLElement {
-    
     hiddenClaimants = new Set();
     _storedDisplay = "unset";
     collider = null;
@@ -95,7 +94,10 @@ class BMOH extends HTMLElement {
     // I have manual width and height because hidden elements will report 0 otherwise.
     _width = 0;
     _height = 0;
+    automaticSize = false;  // If true, always get size based on display element. Setting size with this isn't supported.
     get width() {
+        if (this.automaticSize)
+            return this.getBoundingClientRect().width;
         return this._width;
     }
     set width(value) {
@@ -103,6 +105,8 @@ class BMOH extends HTMLElement {
         this.style.width = value + "px";
     }
     get height() {
+        if (this.automaticSize)
+            return this.getBoundingClientRect().height;
         return this._height;
     }
     set height(value) {

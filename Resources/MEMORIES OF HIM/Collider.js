@@ -60,7 +60,7 @@ class Collider extends BMOH {
         
         this.style.display = "none";
         this.parent = parent;
-        this.SetEnabled(this.parent.hiddenClaimants === 0);
+        this.SetEnabled(this.parent.hiddenClaimants.size === 0);
         this.x = left;
         this.y = top;
         this.width = right - left;

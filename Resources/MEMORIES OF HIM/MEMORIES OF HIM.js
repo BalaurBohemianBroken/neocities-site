@@ -200,6 +200,7 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/moh-img.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/Area.js",
             "/Resources/MEMORIES OF HIM/Collider.js",
             "/Resources/MEMORIES OF HIM/RenderController.js",
             "/Resources/MEMORIES OF HIM/Activities/ActivityController.js",
