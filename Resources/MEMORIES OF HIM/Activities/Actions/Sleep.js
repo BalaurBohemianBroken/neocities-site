@@ -73,7 +73,9 @@ class Sleep extends SleepBase {
     
     // Code to run when time progresses on this activity.
     OnProgress() {
-        this.SetContent(Sleep.GetContent());
+        let new_content = Sleep.GetContent();
+        if (!this.selected)
+            this.SetContent(new_content);
         if (this.cardSlots[0].grabbedCard === null) {
             // TODO: Implement magneting.
             // if (Fatigue.instance.level <= 0) {
