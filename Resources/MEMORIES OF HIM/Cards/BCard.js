@@ -30,7 +30,7 @@ class BCard extends BMOH {
         this.cardName_e.innerText = val;
     }
     
-    // static allCards = [];
+    static cardRegistry = new Set();
     
     collider = null;
     renderController = null;
@@ -48,6 +48,7 @@ class BCard extends BMOH {
     
     constructor(card_name, position) {
         super();
+        BCard.cardRegistry.add(this);
         this.style.cssText = `display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute;`;
         this.innerHTML = BCard._innerHTML;
         
@@ -74,6 +75,7 @@ class BCard extends BMOH {
     
     Destroy() {
         this.remove();
+        BCard.cardRegistry.delete(this);
         try {
             this.collider.Destroy();
         } catch (e) {
@@ -101,7 +103,9 @@ class BCard extends BMOH {
     }
     
     PointerDown(event) {
-        if (this.beingDragged)
+        if (this.beingDragged || !this._enabled)
+            return;
+        if (this.inCardSlot !== null && this.inCardSlot.magnet)
             return;
         this.StartDrag(event);
     }
@@ -150,13 +154,16 @@ class BCard extends BMOH {
     }
     
     TryEnterSlot(card_slot) {
+        if (!this._enabled)
+            return false;
         // Returns whether entering slot was successful
         if (card_slot === this.inCardSlot)
             return false;
         // Can we leave our current slot, and can we enter the destination?
-        if ((this.inCardSlot !== null && this.inCardSlot.locked) || !card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
+        if ((this.inCardSlot !== null && this.inCardSlot.magnet) || !card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
             return false;
         }
+        this.StopDrag();
         if (this.inCardSlot !== null)
             this.inCardSlot.ReleaseCard();
         

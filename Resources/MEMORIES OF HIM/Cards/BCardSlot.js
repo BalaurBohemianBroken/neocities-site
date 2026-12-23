@@ -8,15 +8,17 @@ class BCardSlot extends BMOH {
     static get height() {
         return BCard.height + BCardSlot._border_thickness * 2;
     }
-    
-    collider = null;
-    grabbedCard = null;  // Set by the card.
-    locked = false;
-    
+
     slotName = null;
     nameElement = null;
+    collider = null;
     
     filters = [];
+    grabbedCard = null;  // Set by the card.
+    
+    // Magnet slots try to grab the first viable card.
+    // Once grabbed, a card cannot be removed from a magnet slot.
+    magnet = false;
 
     constructor() {
         super();
@@ -24,6 +26,8 @@ class BCardSlot extends BMOH {
         this.style.position = "relative";
         this.style.alignContent = "center";
         // parent.appendChild(this);
+        // TODO: Because I position these based on the DOM, I'm unable to get where cards should move to if this card slot isn't selected.
+        //   I need to switch to storing the absolute position of card slots somewhere.
         this.positionedAbsolute = false;
         // this.position = position;
         this.width = BCardSlot.width;
@@ -52,8 +56,8 @@ class BCardSlot extends BMOH {
     }
     
     Update() {
-        if (this.locked) {
-            this.TryMagnetCard()
+        if (this.magnet && this.grabbedCard === null) {
+            this.TryMagnet()
         }
     }
     
@@ -79,7 +83,7 @@ class BCardSlot extends BMOH {
         if (this.grabbedCard == null) {
             return true;
         }
-        if (this.locked) {
+        if (this.magnet) {
             return false;
         }
         let ejected = this.grabbedCard; 
@@ -112,6 +116,20 @@ class BCardSlot extends BMOH {
                 return false;
         }
         return true;
+    }
+    
+    // TODO PERF: Right now this runs on Update. Might be a performance issue.
+    TryMagnet() {
+        if (!this._enabled)
+            return false;
+        // Magneting pulls the first valid card.
+        // Returns if a card was grabbed.
+        for (const card of BCard.cardRegistry) {
+            // Checks for entering slots is mostly on the card itself, so we let the card handle whether it can.
+            if (card.TryEnterSlot(this))
+                return true;
+        }
+        return false;
     }
 }
 customElements.define("b-card-slot", BCardSlot);

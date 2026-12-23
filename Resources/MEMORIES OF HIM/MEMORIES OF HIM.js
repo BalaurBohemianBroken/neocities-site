@@ -157,7 +157,7 @@ class MOH {
         a.SetName("owo");
         a.SetContent(":3c");
         this.actionActivityController.AddActivity(a);
-        this.thoughtActivityController.AddActivity(new Sleep(false));
+        // this.thoughtActivityController.AddActivity(new Sleep(false));
 
         this.actionActivityController.SelectFirstAvailable();
         // this.thoughtActivityController.SelectFirstAvailable();

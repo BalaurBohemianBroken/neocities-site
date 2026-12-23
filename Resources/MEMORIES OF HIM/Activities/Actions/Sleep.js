@@ -46,6 +46,10 @@ class Sleep extends SleepBase {
     static contentChangeRange = new Vector2(5, 15);
     static timeToNextContent = 0;  // Content will change after this many OnProgress calls.
     
+    get fatigueSlot() {
+        return this.cardSlots[0];
+    }
+    
     constructor() {
         super(...arguments);
         this.SetContent(Sleep.GetContent());
@@ -76,15 +80,18 @@ class Sleep extends SleepBase {
         let new_content = Sleep.GetContent();
         if (!this.selected)
             this.SetContent(new_content);
-        if (this.cardSlots[0].grabbedCard === null) {
-            // TODO: Implement magneting.
-            // if (Fatigue.instance.level <= 0) {
-            //     Fatigue.instance.TryEnterSlot(this.cardSlots[0]);
-            // }
+        
+        if (Fatigue.instance.level <= 0) {
+            this.fatigueSlot.magnet = true;
+        }
+        
+        if (this.fatigueSlot.grabbedCard === null) {
+            if (this.fatigueSlot.magnet)
+                this.fatigueSlot.TryMagnet();
             return;
         }
         
-        // TODO: Choose a state to transition to
+        // TODO: Add more sleep states.
         let transfer_to = null;
         console.log(Fatigue.instance.level);
         if (Fatigue.instance.level <= 0)
@@ -109,6 +116,7 @@ class SleepWithoutDream extends SleepBase {
     
     // Code to run when time progresses on this activity.
     OnProgress() {
+        // TODO: Small positive disposition for sleeping.
         this.duration--;
         if (this.duration <= 0) {
             this.WakeUp();
