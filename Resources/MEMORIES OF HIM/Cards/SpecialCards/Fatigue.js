@@ -18,8 +18,8 @@ class Fatigue extends BCard {
     
     drainPaused = false;
     
-    constructor(parent, position) {
-        super(Fatigue.levels[4], parent, position);
+    constructor(position) {
+        super(Fatigue.levels[4], position);
         Fatigue.instance = this;
         this.tickInstance = this.OnTick.bind(this);
         // TODO: Move card events to their own functions, to prevent them from changing while in a slot.

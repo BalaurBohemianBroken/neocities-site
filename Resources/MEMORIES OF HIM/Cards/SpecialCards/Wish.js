@@ -6,8 +6,8 @@ class CardWish extends BCard {
     // it can resurrect a dead pet;
     // it is automatically used if you are about to die from something.
     
-    constructor(parent, position) {
-        super("a wish", parent, position);
+    constructor(position) {
+        super("a wish", position);
         // TODO ART: wish card
     }
 }

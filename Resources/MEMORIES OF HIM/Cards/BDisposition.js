@@ -34,6 +34,16 @@ class BDisposition extends BMOH {
     }
 }
 
+class Dread extends BDisposition {
+    constructor() {
+        // TODO ART: Dread art.
+        super();
+        this.classList.add("Longing");
+        this.AddImg("Resources/MEMORIES OF HIM/Sprites/passion.png");
+    }
+}
+customElements.define("b-dread", Dread);
+
 class Longing extends BDisposition {
     constructor() {
         super();

@@ -6,8 +6,8 @@ class CardSoulRender extends BCard {
     // The protagonist is the one with the most knowledge of Soul Render. Their knowledge may be used to harm Soul Render.
     description = "How next might she contort a spirit? She delights in cutting-edge shapes.";
     
-    constructor(parent, position) {
-        super("soul render", parent, position);
+    constructor(position) {
+        super("soul render", position);
         this.AddImage("/Resources/MEMORIES OF HIM/Sprites/SoulRender.svg");
         this.cardArt_e.style.background = "linear-gradient(166deg,rgba(0, 0, 0, 1) 0%, rgba(0, 32, 0, 1) 61%, rgba(0, 36, 1, 1) 100%)";
 
@@ -24,8 +24,8 @@ customElements.define("b-card-soul-render", CardSoulRender);
 class CardFitch extends BCard {
     description = "The smell of soot and gunpowder. An underlying intensity. You fear it.";
 
-    constructor(parent, position) {
-        super("client", parent, position);
+    constructor(position) {
+        super("client", position);
         this.AddImage("/Resources/MEMORIES OF HIM/Sprites/fitch.png");
         this.cardArt_e.style.backgroundColor = "rgb(54, 21, 13)";
     }

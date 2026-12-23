@@ -81,10 +81,14 @@ class Sleep extends SleepBase {
             // }
             return;
         }
-        this.FallAsleep();
         
         // TODO: Choose a state to transition to
-        let transfer_to = new SleepWithoutDream(this.alignRight);
+        let transfer_to = null;
+        console.log(Fatigue.instance.level);
+        if (Fatigue.instance.level <= 0)
+            transfer_to = new SleepExhausted(this.alignRight);
+        else
+            transfer_to = new SleepWithoutDream(this.alignRight);
         this.TransferSlotsToStored(transfer_to);
         this.activityController.AddActivity(transfer_to);
         this.Destroy();
@@ -98,8 +102,32 @@ class SleepWithoutDream extends SleepBase {
     constructor() {
         super(...arguments);
         this.SetContent(this.content);
+        this.FallAsleep();
     }
     
+    // Code to run when time progresses on this activity.
+    OnProgress() {
+        this.duration--;
+        if (this.duration <= 0) {
+            this.WakeUp();
+            this.activityController.AddActivity(new Sleep(this.alignRight));
+            this.Destroy();
+        }
+    }
+}
+
+class SleepExhausted extends SleepBase {
+    content = "You crumple into bed. You don't move until you wake up much later. Your neck is stiff, and feel a vague sense of dread from your dreams.";
+    duration = 2;
+
+    constructor() {
+        super(...arguments);
+        this.SetContent(this.content);
+        let c = new CardDisposition("fleeting dream", new Vector2(0, 0), [new Dread()])
+        this.StoreCard(c);
+        this.FallAsleep();
+    }
+
     // Code to run when time progresses on this activity.
     OnProgress() {
         this.duration--;

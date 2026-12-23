@@ -2,8 +2,8 @@
 class CardDisposition extends BCard {
     disposition = [];
 
-    constructor(card_name, parent, position, disposition = []) {
-        super(card_name, parent, position);
+    constructor(card_name, position, disposition = []) {
+        super(card_name, position);
         this.cardArt_e.style.cssText += "display: grid; grid-template: 30px 30px/30px 30px; gap: 5px; padding: 10px;";
         this.AddDispositions(disposition);
     }

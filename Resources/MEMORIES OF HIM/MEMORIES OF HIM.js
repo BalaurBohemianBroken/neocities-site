@@ -144,12 +144,12 @@ class MOH {
         d.exhausted = true;
         d2.exhausted = true;
         
-        new CardDisposition("DESPAIR", this.playArea_e, this.spawnZone_e.GetSpace(), [d, new Insight(), new Longing(), new Insight()]);
-        new CardDisposition("HOPE", this.playArea_e, this.spawnZone_e.GetSpace(), [new Longing(), d2]);
-        new Fatigue(this.playArea_e, this.spawnZone_e.GetSpace());
-        new CardFitch(this.playArea_e, this.spawnZone_e.GetSpace());
-        new CardSoulRender(this.playArea_e, this.spawnZone_e.GetSpace());
-        new CardWish(this.playArea_e, this.spawnZone_e.GetSpace());
+        new CardDisposition("DESPAIR", this.spawnZone_e.GetSpace(), [d, new Insight(), new Longing(), new Insight()]);
+        new CardDisposition("HOPE", this.spawnZone_e.GetSpace(), [new Longing(), d2]);
+        new Fatigue(this.spawnZone_e.GetSpace());
+        new CardFitch(this.spawnZone_e.GetSpace());
+        new CardSoulRender(this.spawnZone_e.GetSpace());
+        new CardWish(this.spawnZone_e.GetSpace());
 
 
         this.actionActivityController.AddActivity(new Sleep(true));

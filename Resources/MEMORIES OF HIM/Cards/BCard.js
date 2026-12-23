@@ -46,12 +46,13 @@ class BCard extends BMOH {
     dragOffset = [0, 0];
     disposition = [];
     
-    constructor(card_name, parent, position) {
+    constructor(card_name, position) {
         super();
         this.style.cssText = `display: flex; flex-direction: column; border-radius: 10px; background-color: #261e57; position: absolute;`;
         this.innerHTML = BCard._innerHTML;
-        // Child elements don't exist unless I append to the parent first. Dunno why.
-        parent.appendChild(this);
+        
+        // This object is always a DOM child of this element.
+        MOH.instance.playArea_e.appendChild(this);
 
         this.addEventListener("pointerdown", this.PointerDown);
         this.addEventListener("pointerup", this.PointerUp);
