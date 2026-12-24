@@ -33,6 +33,7 @@ class BActivity {
     selected = false;  // Shows background.
     
     constructor(align_right) {
+        // TODO: instead of setting align here, I can take it from activityController so it doesn't need to be explicitly passed. 
         this.alignRight = align_right;
         this.listElement = BActivity.CreateListElement(align_right);
         this.listTextElement = this.listElement.children[0];
@@ -63,8 +64,16 @@ class BActivity {
     }
     
     SetContent(content) {
+        // TODO: Fade in animation.
         this.content = content;
-        this.textElement.innerText = content;
+        // I want my linebreaks to be different heights to my line wraps.
+        // afaik the only way to do this is to make each element something with spacing
+        let cs = content.split("\n");
+        let parsed_content = "";
+        for (const c of cs) {
+            parsed_content += `<p style='margin-bottom:10px;'>${c}</p>`;
+        }
+        this.textElement.innerHTML = parsed_content;
     }
     
     // == Events == //
@@ -75,7 +84,9 @@ class BActivity {
     }
     
     // Add a card slot to the description section of this activity.
-    SpawnCardSlot() {
+    AddCardSlot() {
+        if (this.cardContainer === null)
+            this.InitCardContainer();
         let s = new BCardSlot();
         this.cardContainer.appendChild(s);
         this.cardSlots.push(s);
@@ -177,11 +188,12 @@ class BActivity {
         else
             controls.style.borderLeft = "2px solid #3d5bb8";
         
-        let p = document.createElement("p");
+        let p = document.createElement("div");
         p.classList.add("ActivityText");
         p.classList.add("Padded");
         // p.style.width = "100%";
         p.innerText = "If you see this, something has gone horribly wrong.";
+        p.style.whiteSpace = "pre-line";
 
         if (align_right) {
             de.appendChild(controls);

@@ -1,3 +1,4 @@
+96.20261224 better formatting on Activity content; linebreaks and linewraps are now different lengths
 95.20261223 add ability for card slots to magnet cards
 94.20261223 prevent sleep content from changing while being watched
 93.20261223 add dread; add poor sleep event
