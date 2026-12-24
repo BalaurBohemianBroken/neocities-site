@@ -56,6 +56,9 @@ class MOH {
         this.actionActivityController = document.getElementById("actions");
         this.thoughtActivityController = document.getElementById("thoughts");
 
+        this.actionActivityController.alignment = "left";
+        this.thoughtActivityController.alignment = "right";
+
         this.Testing();
     }
     
@@ -157,11 +160,11 @@ class MOH {
         let a = new BActivity(true);
         a.SetName("owo");
         a.SetContent(":3c");
-        this.actionActivityController.AddActivity(a);
+        this.thoughtActivityController.AddActivity(a);
         // this.thoughtActivityController.AddActivity(new Sleep(false));
 
         this.actionActivityController.SelectFirstAvailable();
-        // this.thoughtActivityController.SelectFirstAvailable();
+        this.thoughtActivityController.SelectFirstAvailable();
     }
 
     static EClockTriggers = {

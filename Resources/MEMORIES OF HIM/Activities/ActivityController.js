@@ -6,11 +6,13 @@ class ActivityController extends BMOH {
     
     activityList = [];
     currentlySelected = null;
+    alignment = null;
     
-    constructor() {
+    constructor(alignment) {
         super();
         this.eDisplayList = this.getElementsByClassName('ActivityList')[0];
         this.eDisplayContent = this.getElementsByClassName('ActivityContent')[0];
+        this.alignment = alignment;
     }
     
     OnProgress() {

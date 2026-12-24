@@ -49,7 +49,7 @@ class Work extends WorkBase {
         if (s1.grabbedCard === null)
             return;
         if (s1.grabbedCard instanceof Fatigue) {
-            let w = new WorkManualStart(this.alignRight);
+            let w = new WorkManualStart();
             this.TransferSlotsToStored(w);
             this.activityController.AddActivity(w);
             this.activityController.SelectActivity(w);
@@ -66,7 +66,7 @@ class WorkManualStart extends WorkBase {
     }
     
     OnProgress() {
-        this.activityController.AddActivity(new Work(this.alignRight));
+        this.activityController.AddActivity(new Work());
         this.Destroy();
     }
 }

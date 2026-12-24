@@ -93,9 +93,9 @@ class Sleep extends SleepBase {
         let transfer_to = null;
         console.log(Fatigue.instance.level);
         if (Fatigue.instance.level <= 0)
-            transfer_to = new SleepExhausted(this.alignRight);
+            transfer_to = new SleepExhausted();
         else
-            transfer_to = new SleepWithoutDream(this.alignRight);
+            transfer_to = new SleepWithoutDream();
         this.TransferSlotsToStored(transfer_to);
         this.activityController.AddActivity(transfer_to);
         this.Destroy();
@@ -118,7 +118,7 @@ class SleepWithoutDream extends SleepBase {
         this.duration--;
         if (this.duration <= 0) {
             this.WakeUp();
-            this.activityController.AddActivity(new Sleep(this.alignRight));
+            this.activityController.AddActivity(new Sleep());
             this.Destroy();
         }
     }
@@ -141,7 +141,7 @@ class SleepExhausted extends SleepBase {
         this.duration--;
         if (this.duration <= 0) {
             this.WakeUp();
-            this.activityController.AddActivity(new Sleep(this.alignRight));
+            this.activityController.AddActivity(new Sleep());
             this.Destroy();
         }
     }

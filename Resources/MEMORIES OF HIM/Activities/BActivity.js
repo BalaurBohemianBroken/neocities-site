@@ -13,32 +13,40 @@ class BActivity {
     name = "";
     content = "";
     
-    activityController = null;
+    _activityController = null;
+    get activityController() {
+        return this._activityController;
+    }
+    set activityController(controller) {  // IDE says this isn't referenced, tested and proven wrong.
+        this._activityController = controller;
+        if (controller !== null)
+            this.SetAlign(controller.alignment);
+    }
+    _alignment = null;
+    
     listElement = null;
     listTextElement = null;
     displayElement = null;
     textElement = null;
     controlContent = null;
     cardContainer = null;  // Optional
+    
     cardSlots = [];
     storedCards = [];  // Cards that are deposited onto the field when this activity is destroyed.
     
     priority = 0;
     
-    alignRight = false;
     _enabled = true;  // A disabled activity does not have its OnProgress called, and is greyed out in its Controller.
     get enabled() {
         return this._enabled;
     }
     selected = false;  // Shows background.
     
-    constructor(align_right) {
-        // TODO: instead of setting align here, I can take it from activityController so it doesn't need to be explicitly passed. 
-        this.alignRight = align_right;
-        this.listElement = BActivity.CreateListElement(align_right);
+    constructor() {
+        this.listElement = BActivity.CreateListElement();
         this.listTextElement = this.listElement.children[0];
         
-        this.displayElement = BActivity.CreateDisplayElement(align_right);
+        this.displayElement = BActivity.CreateDisplayElement();
         this.textElement = this.displayElement.getElementsByClassName("ActivityText")[0];
         this.controlContent = this.displayElement.getElementsByClassName("ActivityControls")[0];
     }
@@ -76,6 +84,23 @@ class BActivity {
         this.textElement.innerHTML = parsed_content;
     }
     
+    SetAlign(alignment) {
+        this._alignment = alignment;
+        this.UpdateBackground();
+        if (alignment === "left") {
+            this.listElement.children[0].style.textAlign = "right";
+            this.controlContent.style.borderRight = "2px solid #3d5bb8";
+            this.controlContent.style.borderLeft = "";
+            this.displayElement.style.flexDirection = "row";
+        }
+        else if (alignment === "right") {
+            this.listElement.children[0].style.textAlign = "left";
+            this.controlContent.style.borderRight = "";
+            this.controlContent.style.borderLeft = "2px solid #3d5bb8";
+            this.displayElement.style.flexDirection = "row-reverse";
+        }
+    }
+    
     // == Events == //
     
     // Code to run when time progresses on this activity.
@@ -100,23 +125,16 @@ class BActivity {
     
     SetSelected(selected) {
         this.selected = selected;
-        if (this.selected) {
-            this.listElement.style.background = BActivity.GetGradient(this.alignRight);
-            for (const slot of this.cardSlots) {
-                slot.SetVisible(this.selected);
-                if (slot.grabbedCard === null)
-                    continue;
+        this.UpdateBackground();
+        for (const slot of this.cardSlots) {
+            slot.SetVisible(this.selected);
+            if (slot.grabbedCard === null)
+                continue;
+            
+            if (selected)
                 slot.grabbedCard.ReleaseClaimHidden(slot);
-            }
-        }
-        else {
-            this.listElement.style.background = "";
-            for (const slot of this.cardSlots) {
-                slot.SetVisible(this.selected);
-                if (slot.grabbedCard === null)
-                    continue;
+            else
                 slot.grabbedCard.ClaimHidden(slot);
-            }
         }
     }
     
@@ -154,55 +172,52 @@ class BActivity {
         this.storedCards = [];
     }
     
-    static GetGradient(align_right = false, opacity = 1) {
-        if (align_right)
+    UpdateBackground() {
+        this.listElement.style.background = "";
+        if (this.selected) {
+            this.listElement.style.background = BActivity.GetGradient(this._alignment, 1);
+        }
+    }
+    
+    static GetGradient(alignment, opacity = 1) {
+        if (alignment === "left")
             return `radial-gradient(ellipse at 70%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
-        return `radial-gradient(ellipse at 30%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
+        else if (alignment === "right")
+            return `radial-gradient(ellipse at 30%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
+        throw new Error(`Unknown alignment: ${alignment}`);
     }
 
-    static CreateListElement(align_right = false) {
+    static CreateListElement() {
         let le = BActivity._listElementHTML.cloneNode(true);
         le.children[0].innerText = "DREAD.";
-        if (align_right) {
-            le.children[0].style.textAlign = "right";
-            // le.style.background = BActivity.GetGradient(true, 1);
-        }
 
         return le;
     }
     
-    static CreateDisplayElement(align_right = false) {
+    static CreateDisplayElement() {
         let de = document.createElement("div");
         de.classList.add("ActivityDisplayElement");
         de.style.display = "flex";
         de.style.height = "100%";
         de.style.gap = "5px";
+        de.style.flexDirection = "column";
 
         let controls = document.createElement("div");
         controls.classList.add("ActivityControls");
         controls.style.padding = "10px";
         controls.style.minWidth = "220px";
         controls.style.maxWidth = "220px";
-        if (align_right)
-            controls.style.borderRight = "2px solid #3d5bb8";
-        else
-            controls.style.borderLeft = "2px solid #3d5bb8";
         
         let p = document.createElement("div");
         p.classList.add("ActivityText");
         p.classList.add("Padded");
-        // p.style.width = "100%";
+        p.style.width = "100%";
         p.innerText = "If you see this, something has gone horribly wrong.";
         p.style.whiteSpace = "pre-line";
-
-        if (align_right) {
-            de.appendChild(controls);
-            de.appendChild(p);   
-        }
-        else {
-            de.appendChild(p);
-            de.appendChild(controls);
-        }
+        
+        de.appendChild(controls);
+        de.appendChild(p);
+        
         return de;
     }
     

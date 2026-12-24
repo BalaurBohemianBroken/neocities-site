@@ -1,3 +1,4 @@
+98.20261224 improve how activities are aligned
 97.20261224 a little work on work
 96.20261224 better formatting on Activity content; linebreaks and linewraps are now different lengths
 95.20261223 add ability for card slots to magnet cards
