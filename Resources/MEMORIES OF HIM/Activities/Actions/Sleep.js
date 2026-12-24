@@ -52,7 +52,6 @@ class Sleep extends SleepBase {
     constructor() {
         super(...arguments);
         this.SetContent(Sleep.GetContent());
-        this.InitCardContainer();
         let s1 = this.AddCardSlot();
         s1.AddName("fatigue");
         s1.filters.add((card) => {

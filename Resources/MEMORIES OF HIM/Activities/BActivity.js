@@ -5,10 +5,19 @@
 // An activity being active means that it is subscribed to, and responds to, the passing of time.
 // It displays a selectable panel in its chosen field, which when selected, displays text, and optionally clickable choices or card slots.
 class BActivity {
-    static _listElementHTML = StringToElement(`<div style="display: flex;
-        height: 30px;">
-  <p style="margin: auto; padding: 0 var(--text-padding) 0 var(--text-padding); width: 100%;"></p>
-</div>`);
+    static _listElementHTML = StringToElement(`
+<b-area style="display: flex; height: 30px;">
+  <p style="margin: auto; padding: 0 var(--text-padding) 0 var(--text-padding); width: 100%;">DREAD.</p>
+</b-area>`);
+    
+    static _displayElementHTML = StringToElement(`
+<b-area class="ActivityDisplayElement" style="display: flex; height: 100%; gap: 5px; flex-direction: column;">
+    <b-area class="ActivityControls" style="padding: 10px; min-width: 220px; max-width: 220px;">
+        <!-- Gets display: grid if it is used. -->
+        <b-area class="ActivityCardContainer" style="display: none; grid-template-columns: 50% 50%; grid-template-rows: auto auto; row-gap: 10px; column-gap: 5px;"></b-area>
+    </b-area>
+    <b-area class="ActivityText Padded" style="width: 100%; white-space: pre-line;">If you see this, something has gone horribly wrong.</b-area>
+</b-area>`)
     
     name = "";
     content = "";
@@ -29,7 +38,8 @@ class BActivity {
     displayElement = null;
     textElement = null;
     controlContent = null;
-    cardContainer = null;  // Optional
+    cardContainer = null;
+    cardContainerVisible = false;
     
     cardSlots = [];
     storedCards = [];  // Cards that are deposited onto the field when this activity is destroyed.
@@ -43,12 +53,14 @@ class BActivity {
     selected = false;  // Shows background.
     
     constructor() {
-        this.listElement = BActivity.CreateListElement();
+        this.listElement = BActivity._listElementHTML.cloneNode(true);
         this.listTextElement = this.listElement.children[0];
         
-        this.displayElement = BActivity.CreateDisplayElement();
-        this.textElement = this.displayElement.getElementsByClassName("ActivityText")[0];
+        this.displayElement = BActivity._displayElementHTML.cloneNode(true);
         this.controlContent = this.displayElement.getElementsByClassName("ActivityControls")[0];
+        this.cardContainer = this.controlContent.getElementsByClassName("ActivityCardContainer")[0];
+
+        this.textElement = this.displayElement.getElementsByClassName("ActivityText")[0];
     }
     
     Destroy() {
@@ -110,8 +122,10 @@ class BActivity {
     
     // Add a card slot to the description section of this activity.
     AddCardSlot() {
-        if (this.cardContainer === null)
-            this.InitCardContainer();
+        if (!this.cardContainerVisible) {
+            this.cardContainerVisible = true;
+            this.cardContainer.style.display = "grid";
+        }
         let s = new BCardSlot();
         this.cardContainer.appendChild(s);
         this.cardSlots.push(s);
@@ -119,7 +133,7 @@ class BActivity {
     }
     
     // A collection of options to click on and select one.
-    SpawnDecisions() {
+    AddDecision() {
         
     }
     
@@ -185,54 +199,5 @@ class BActivity {
         else if (alignment === "right")
             return `radial-gradient(ellipse at 30%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
         throw new Error(`Unknown alignment: ${alignment}`);
-    }
-
-    static CreateListElement() {
-        let le = BActivity._listElementHTML.cloneNode(true);
-        le.children[0].innerText = "DREAD.";
-
-        return le;
-    }
-    
-    static CreateDisplayElement() {
-        let de = document.createElement("div");
-        de.classList.add("ActivityDisplayElement");
-        de.style.display = "flex";
-        de.style.height = "100%";
-        de.style.gap = "5px";
-        de.style.flexDirection = "column";
-
-        let controls = document.createElement("div");
-        controls.classList.add("ActivityControls");
-        controls.style.padding = "10px";
-        controls.style.minWidth = "220px";
-        controls.style.maxWidth = "220px";
-        
-        let p = document.createElement("div");
-        p.classList.add("ActivityText");
-        p.classList.add("Padded");
-        p.style.width = "100%";
-        p.innerText = "If you see this, something has gone horribly wrong.";
-        p.style.whiteSpace = "pre-line";
-        
-        de.appendChild(controls);
-        de.appendChild(p);
-        
-        return de;
-    }
-    
-    InitCardContainer() {
-        // For some reason, this overflows on the right side a couple pixels. Probably border shit.
-        let d = document.createElement("div");
-        d.classList.add("ActivityCardContainer");
-        d.style.display = "grid";
-        d.style.gridTemplateColumns = "50% 50%";
-        d.style.gridTemplateRows = "auto auto";
-        d.style.rowGap = "10px";
-        d.style.columnGap = "5px";
-        // d.style.width = BCardSlot.width * 2 + 5 + "px";
-        this.cardContainer = d;
-        this.controlContent.appendChild(d);
-        return d;
     }
 }
