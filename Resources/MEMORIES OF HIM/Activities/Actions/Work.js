@@ -1,10 +1,74 @@
-class Work extends BActivity {
-    activityName = "work";
+class WorkBase extends Action {
+    static manualWorkCount = 0;
+    name = "work";
+    priority = 2;
+    
+    constructor() {
+        super(...arguments);
+        this.SetName(this.name);
+    }
+}
 
+class Work extends WorkBase {
     static _workTriggeredCount = 0;
     static _workDescriptions = [
 
     ];
+    
+    defaultText = "Exchange life and skill for promises.";
+    
+    workManualStart = `Several glasses deep, over the bustle of the bustle of the post-shift Stoat & Magpie, your lutrine company rambled.
+"The pay is insulting, everyone looks at you funny <i>and</i> looks funny, and I'm gonna take the first chance I get to move East."
+"But they're a good lot."`;
+    
+    constructor() {
+        super(...arguments);
+        let s1 = this.AddCardSlot();
+        s1.onGrabbedCard.add(this.OnGrabbedCard.bind(this));
+        s1.filters.add((card) => {return card instanceof Fatigue || card instanceof Client});
+
+        this.SetContent(this.defaultText);
+    }
+
+    OnGrabbedCard(slot, card) {
+        if (card === null) {
+            this.SetContent(this.defaultText);
+            return;
+        }
+        if (card instanceof Fatigue) {
+            this.SetContent(this.workManualStart);
+            return;
+        }
+        if (card instanceof Client) {
+            // TODO: Client stuff.
+        }
+    }
+    
+    OnProgress() {
+        let s1 = this.cardSlots[0];
+        if (s1.grabbedCard === null)
+            return;
+        if (s1.grabbedCard instanceof Fatigue) {
+            let w = new WorkManualStart(this.alignRight);
+            this.TransferSlotsToStored(w);
+            this.activityController.AddActivity(w);
+            this.activityController.SelectActivity(w);
+            this.Destroy();
+        }
+    }
+}
+
+class WorkManualStart extends WorkBase {
+    // TODO: Spawn one money. Work manual text.
+    constructor() {
+        super(...arguments);
+        this.SetName("work");
+    }
+    
+    OnProgress() {
+        this.activityController.AddActivity(new Work(this.alignRight));
+        this.Destroy();
+    }
 }
 
 class WorkTransition1 extends Work {

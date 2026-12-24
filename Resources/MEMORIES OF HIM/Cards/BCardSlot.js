@@ -13,8 +13,18 @@ class BCardSlot extends BMOH {
     nameElement = null;
     collider = null;
     
-    filters = [];
-    grabbedCard = null;  // Set by the card.
+    filters = new Set();  // (card) => bool. true for "allowed"
+    onGrabbedCard = new Set();  // (slot, card) => null
+    _grabbedCard = null;  // Set by the card.
+    get grabbedCard() {
+        return this._grabbedCard;
+    }
+    set grabbedCard(card) {
+        this._grabbedCard = card;
+        for (const event of this.onGrabbedCard) {
+            event(this, card);
+        }
+    }
     
     // Magnet slots try to grab the first viable card.
     // Once grabbed, a card cannot be removed from a magnet slot.
@@ -65,6 +75,8 @@ class BCardSlot extends BMOH {
         try {
             MOH.update.delete(this);
             this.collider.Destroy();
+            this.onGrabbedCard = null;
+            this.filters = null;
             
             if (this.grabbedCard) {
                 let gc = this.grabbedCard;

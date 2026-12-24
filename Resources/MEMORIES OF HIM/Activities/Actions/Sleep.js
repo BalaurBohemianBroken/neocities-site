@@ -5,7 +5,6 @@ class SleepBase extends Action {
     constructor() {
         super(...arguments);
         this.SetName(this.name);
-        
     }
     
     FallAsleep() {
@@ -54,14 +53,13 @@ class Sleep extends SleepBase {
         super(...arguments);
         this.SetContent(Sleep.GetContent());
         this.InitCardContainer();
-        let s1 = this.SpawnCardSlot();
+        let s1 = this.AddCardSlot();
         s1.AddName("fatigue");
-        s1.filters.push((card) => {
+        s1.filters.add((card) => {
             return card instanceof Fatigue && card.level <= 2;
         });
         
         // TODO: Open more slots depending on how tired you are.
-        // TODO: Latch on to fatigue if it's at level 0.
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
         // this.SpawnCardSlot();
