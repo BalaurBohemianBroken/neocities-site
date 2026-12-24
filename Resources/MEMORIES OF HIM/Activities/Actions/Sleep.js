@@ -32,11 +32,12 @@ class SleepBase extends Action {
 
 // When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
 class Sleep extends SleepBase {
+    // TODO: Transition text based on your current fatigue, showing you getting comfortable or being too alert to sleep.
     static content = [
-        "You don't feel cut out for this. You want to be back in bed.",
+        "You want to be back in bed. There's nothing to fear, there.",
         "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to feel alive.",
         "Somewhere to hide away, reset, recover.",
-        "You really should save up and buy a better bed.",  // TODO: If you do get a better bed, remove this.
+        "You really should get a better bed. This discarded pile of fabrics doesn't calm your thoughts like others' beds have.\nBesides, you spend enough time here to justify it.",  // TODO: If you do get a better bed, remove this.
         "You're tired. Even when you can't sleep, you're tired. It's annoying, and it's comfortable.",
         "Others are used to seeing you yawning regularly. No matter the time or when you woke up, you want to lie down.",
     ];
@@ -90,7 +91,6 @@ class Sleep extends SleepBase {
         
         // TODO: Add more sleep states.
         let transfer_to = null;
-        console.log(Fatigue.instance.level);
         if (Fatigue.instance.level <= 0)
             transfer_to = new SleepExhausted();
         else

@@ -1,6 +1,5 @@
 class BMOH extends HTMLElement {
     hiddenClaimants = new Set();
-    _storedDisplay = "unset";
     collider = null;
     
     // Being disabled turns sets display to none, and stops this object's update loop from running.
@@ -175,16 +174,9 @@ class BMOH extends HTMLElement {
             this.collider.SetEnabled(this.hiddenClaimants.size === 0);
         }
         
-        if (this.hiddenClaimants.size > 0) {
-            if (this._storedDisplay === "unset" || this.style.display !== "none")
-                this._storedDisplay = this.style.display;
-            this.style.display = "none";
-            return;
-        }
-        if (this._storedDisplay === "unset")
-            return;
-        this.style.display = this._storedDisplay;
-        this._storedDisplay = "unset";
+        this.style.visibility = "visible";
+        if (this.hiddenClaimants.size > 0)
+            this.style.visibility = "hidden";
     }
     
     // Events you can add:

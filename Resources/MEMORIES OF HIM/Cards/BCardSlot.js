@@ -33,7 +33,7 @@ class BCardSlot extends BMOH {
     constructor() {
         super();
         this.style.display = "inline-block";
-        this.style.position = "relative";
+        this.style.position = "absolute";
         this.style.alignContent = "center";
         // parent.appendChild(this);
         // TODO: Because I position these based on the DOM, I'm unable to get where cards should move to if this card slot isn't selected.
@@ -131,6 +131,7 @@ class BCardSlot extends BMOH {
     }
     
     // TODO PERF: Right now this runs on Update. Might be a performance issue.
+    // TODO: When magneting, prioritize cards that are not in slots first. This allows players to "save" cards.
     TryMagnet() {
         if (!this._enabled)
             return false;

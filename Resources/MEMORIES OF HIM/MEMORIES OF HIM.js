@@ -157,6 +157,7 @@ class MOH {
 
         this.actionActivityController.AddActivity(new Sleep(true));
         this.actionActivityController.AddActivity(new Work(true));
+        this.thoughtActivityController.AddActivity(new Work(true));
         let a = new BActivity(true);
         a.SetName("owo");
         a.SetContent(":3c");

@@ -11,10 +11,9 @@ class BActivity {
 </b-area>`);
     
     static _displayElementHTML = StringToElement(`
-<b-area class="ActivityDisplayElement" style="display: flex; height: 100%; gap: 5px; flex-direction: column;">
+<b-area class="ActivityDisplayElement" style="display: flex; visibility: hidden; position: absolute; height: 100%; width: 100%; gap: 5px; flex-direction: column;">
     <b-area class="ActivityControls" style="padding: 10px; min-width: 220px; max-width: 220px;">
-        <!-- Gets display: grid if it is used. -->
-        <b-area class="ActivityCardContainer" style="display: none; grid-template-columns: 50% 50%; grid-template-rows: auto auto; row-gap: 10px; column-gap: 5px;"></b-area>
+        <b-area class="ActivityCardContainer" style="position: relative; display: none; width: 100%; height: 100%"></b-area>
     </b-area>
     <b-area class="ActivityText Padded" style="width: 100%; white-space: pre-line;">If you see this, something has gone horribly wrong.</b-area>
 </b-area>`)
@@ -124,9 +123,18 @@ class BActivity {
     AddCardSlot() {
         if (!this.cardContainerVisible) {
             this.cardContainerVisible = true;
-            this.cardContainer.style.display = "grid";
+            this.cardContainer.style.display = "block";
         }
         let s = new BCardSlot();
+        if (this.cardSlots.length % 2 === 0)
+            s.style.left = "0";
+        else
+            s.style.right = "0";
+        if (Math.floor(this.cardSlots.length / 2) === 0)
+            s.style.top = "0";
+        else
+            s.style.bottom = "0";
+        
         this.cardContainer.appendChild(s);
         this.cardSlots.push(s);
         return s;
@@ -140,6 +148,10 @@ class BActivity {
     SetSelected(selected) {
         this.selected = selected;
         this.UpdateBackground();
+        if (selected)
+            this.displayElement.style.visibility = "visible";
+        else
+            this.displayElement.style.visibility = "hidden";
         for (const slot of this.cardSlots) {
             slot.SetVisible(this.selected);
             if (slot.grabbedCard === null)

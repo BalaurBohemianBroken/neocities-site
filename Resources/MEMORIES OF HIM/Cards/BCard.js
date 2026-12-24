@@ -115,6 +115,7 @@ class BCard extends BMOH {
         this.StopDrag();
         
         for (let col of Array.from(this.collider.collidingWith)) {
+            // TODO FIX: for some reason cards aren't being kicked out when dropped on an invalid spot. 
             if (col.parent instanceof BCardSlot && this.TryEnterSlot(col.parent)) {
                 return;
             }

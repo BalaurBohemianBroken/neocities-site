@@ -12,6 +12,7 @@ class ActivityController extends BMOH {
         super();
         this.eDisplayList = this.getElementsByClassName('ActivityList')[0];
         this.eDisplayContent = this.getElementsByClassName('ActivityContent')[0];
+        this.eDisplayContent.style.position = "relative";
         this.alignment = alignment;
     }
     
@@ -29,6 +30,7 @@ class ActivityController extends BMOH {
         activity.listElement.addEventListener("click", () => {this.SelectActivity(activity)})
         activity.listElement.style.cursor = "pointer";
         this.eDisplayList.appendChild(activity.listElement);
+        this.eDisplayContent.appendChild(activity.displayElement);
         
         this.SortList();
     }
@@ -71,7 +73,6 @@ class ActivityController extends BMOH {
     Deselect() {
         if (this.currentlySelected !== null) {
             // Cleanup
-            this.eDisplayContent.removeChild(this.currentlySelected.displayElement);
             this.currentlySelected.SetSelected(false);
             this.currentlySelected = null;
         }
@@ -86,9 +87,6 @@ class ActivityController extends BMOH {
         }
         
         this.currentlySelected.SetSelected(true);
-
-        // Display current
-        this.eDisplayContent.appendChild(activity.displayElement);
     }
 }
 customElements.define("b-activity-controller", ActivityController);
