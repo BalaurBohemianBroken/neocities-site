@@ -1,3 +1,4 @@
+101.20261225 writing for an ending
 100.20261224 change how elements are hidden; instead of display: none || removed from DOM, use visibility. maintains size & position when invisible
 99.20261224 tidy bactivity construction a little
 98.20261224 improve how activities are aligned
