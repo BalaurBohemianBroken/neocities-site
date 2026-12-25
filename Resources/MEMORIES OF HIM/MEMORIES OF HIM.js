@@ -142,26 +142,28 @@ class MOH {
     }
     
     Testing() {
-        let d = new Longing();
+        let d = new Passion();
         let d2 = new Insight();
         d.exhausted = true;
         d2.exhausted = true;
         
-        new CardDisposition("DESPAIR", this.spawnZone_e.GetSpace(), [d, new Insight(), new Longing(), new Insight()]);
-        new CardDisposition("HOPE", this.spawnZone_e.GetSpace(), [new Longing(), d2]);
+        new CardDisposition("DESPAIR", this.spawnZone_e.GetSpace(), [d, new Insight(), new Passion(), new Insight()]);
+        new CardDisposition("HOPE", this.spawnZone_e.GetSpace(), [new Passion(), d2]);
         new Fatigue(this.spawnZone_e.GetSpace());
         new CardFitch(this.spawnZone_e.GetSpace());
         new CardSoulRender(this.spawnZone_e.GetSpace());
         new CardWish(this.spawnZone_e.GetSpace());
 
 
-        this.actionActivityController.AddActivity(new Sleep(true));
-        this.actionActivityController.AddActivity(new Work(true));
-        this.thoughtActivityController.AddActivity(new Work(true));
-        let a = new BActivity(true);
+        this.actionActivityController.AddActivity(new Sleep());
+        this.actionActivityController.AddActivity(new Work());
+        this.thoughtActivityController.AddActivity(new Work());
+        let a = new BActivity();
         a.SetName("owo");
         a.SetContent(":3c");
         this.thoughtActivityController.AddActivity(a);
+        this.thoughtActivityController.AddActivity(new MEMORIESOFHIM());
+        this.thoughtActivityController.AddActivity(new HedonicNoise());
         // this.thoughtActivityController.AddActivity(new Sleep(false));
 
         this.actionActivityController.SelectFirstAvailable();
@@ -216,6 +218,17 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Cards/BCardSlot.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/Think.js",
+            
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/MEMORIES.js",
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/Crash.js",
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/Down.js",
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/MANIA.js",
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/HedonicNoise.js",
+
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/Impulse.js",
+            "/Resources/MEMORIES OF HIM/Activities/Thoughts/Longing.js",
+            
             "/Resources/MEMORIES OF HIM/Cards/CardDisposition.js",
             "/Resources/MEMORIES OF HIM/Cards/SpawnZone.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Action.js",

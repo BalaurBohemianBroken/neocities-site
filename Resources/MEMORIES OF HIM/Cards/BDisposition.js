@@ -38,20 +38,20 @@ class Dread extends BDisposition {
     constructor() {
         // TODO ART: Dread art.
         super();
-        this.classList.add("Longing");
+        this.classList.add("Dread");
         this.AddImg("Resources/MEMORIES OF HIM/Sprites/passion.png");
     }
 }
 customElements.define("b-dread", Dread);
 
-class Longing extends BDisposition {
+class Passion extends BDisposition {
     constructor() {
         super();
-        this.classList.add("Longing");
+        this.classList.add("Passion");
         this.AddImg("Resources/MEMORIES OF HIM/Sprites/passion.png");
     }
 }
-customElements.define("b-longing", Longing);
+customElements.define("b-passion", Passion);
 
 class Insight extends BDisposition {
     constructor() {
