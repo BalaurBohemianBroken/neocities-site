@@ -179,7 +179,11 @@ class BMOH extends HTMLElement {
             this.style.visibility = "hidden";
     }
     
-    // Events you can add:
+    // Events you can add
+    Update() {}
+    DebugUpdate() {}
+    OnProgress() {}
+    OnMagnet() {}
     // Update: called every frame if this object is enabled.
     // DebugUpdate: always called every frame
 }

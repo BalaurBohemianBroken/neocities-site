@@ -71,22 +71,6 @@ class BActivity {
         MOH.update.add(this);
     }
     
-    Destroy() {
-        try {
-            MOH.update.delete(this);
-            if (this.activityController !== null) {
-                this.activityController.RemoveActivity(this);
-            }
-            for (const slot of this.cardSlots) {
-                slot.Destroy();
-            }
-            this.UnstoreAll();
-        }
-        catch (e) {
-            console.warn(e);
-        }
-    }
-    
     SetName(name) {
         this.name = name;
         this.listTextElement.innerText = name;
@@ -123,15 +107,38 @@ class BActivity {
         }
     }
     
-    // == Events == //
+    // == Engine events == //
     Update() {
         this.contentFadeTime -= MOH.deltaS;
     }
     
+    OnMagnet() {
+        for (const cs of this.cardSlots) {
+            cs.OnProgress();
+        }
+    }
+    
     // Code to run when time progresses on this activity.
     OnProgress() {
-        return null;
     }
+
+    Destroy() {
+        try {
+            MOH.update.delete(this);
+            if (this.activityController !== null) {
+                this.activityController.RemoveActivity(this);
+            }
+            for (const slot of this.cardSlots) {
+                slot.Destroy();
+            }
+            this.UnstoreAll();
+        }
+        catch (e) {
+            console.warn(e);
+        }
+    }
+
+    DebugUpdate() {}
     
     // Add a card slot to the description section of this activity.
     AddCardSlot() {

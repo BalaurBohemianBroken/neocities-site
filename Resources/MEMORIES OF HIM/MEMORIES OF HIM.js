@@ -122,11 +122,14 @@ class MOH {
         console.debug("tick");
         MOH.sfxTick.play();
         this.clockNextTrigger = MOH.EClockTriggers.tock;
-        this.actionActivityController.OnProgress();
         
+        // Perform dedicated events first
         for (let event of MOH.tickEvents) {
             event();
         }
+        // Perform Activities.
+        this.actionActivityController.OnProgress();
+        this.actionActivityController.OnMagnet();
     }
 
     Tock() {
@@ -134,11 +137,12 @@ class MOH {
         console.debug("tock");
         MOH.sfxTock.play();
         this.clockNextTrigger = MOH.EClockTriggers.tick;
-        this.thoughtActivityController.OnProgress();
 
         for (let event of MOH.tockEvents) {
             event();
         }
+        this.thoughtActivityController.OnProgress();
+        this.thoughtActivityController.OnMagnet();
     }
     
     Testing() {

@@ -17,10 +17,20 @@ class ActivityController extends BMOH {
     }
     
     OnProgress() {
+        super.OnProgress();
         for (const activity of this.activityList) {
             if (!activity.enabled)
                 continue;
             activity.OnProgress();
+        }
+    }
+
+    OnMagnet() {
+        super.OnMagnet();
+        for (const activity of this.activityList) {
+            if (!activity.enabled)
+                continue;
+            activity.OnMagnet();
         }
     }
     

@@ -105,7 +105,7 @@ class BCard extends BMOH {
     PointerDown(event) {
         if (this.beingDragged || !this._enabled)
             return;
-        if (this.inCardSlot !== null && this.inCardSlot.magnet)
+        if (this.inCardSlot !== null && this.inCardSlot.lock)
             return;
         this.StartDrag(event);
     }
@@ -161,7 +161,7 @@ class BCard extends BMOH {
         if (card_slot === this.inCardSlot)
             return false;
         // Can we leave our current slot, and can we enter the destination?
-        if ((this.inCardSlot !== null && this.inCardSlot.magnet) || !card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
+        if ((this.inCardSlot !== null && this.inCardSlot.lock) || !card_slot.CanEnterSlot(this) || !card_slot.TryEjectCard()) {
             return false;
         }
         this.StopDrag();

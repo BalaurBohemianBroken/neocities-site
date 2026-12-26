@@ -45,6 +45,7 @@ class Work extends WorkBase {
     }
     
     OnProgress() {
+        super.OnProgress();
         let s1 = this.cardSlots[0];
         if (s1.grabbedCard === null)
             return;
@@ -66,6 +67,7 @@ class WorkManualStart extends WorkBase {
     }
     
     OnProgress() {
+        super.OnProgress();
         this.activityController.AddActivity(new Work());
         this.Destroy();
     }

@@ -1,6 +1,9 @@
 // TODO: The rounded corners don't match the cards.
 class BCardSlot extends BMOH {
     static _border_thickness = 2;
+    static _borderNormal = "rgb(38, 30, 87)";
+    static _borderMagnet = "rgb(87, 65, 30)";
+    static _borderLock = "rgb(95, 0, 0)";
 
     static get width() {
         return BCard.width + BCardSlot._border_thickness * 2;
@@ -26,27 +29,26 @@ class BCardSlot extends BMOH {
         }
     }
     
-    // Magnet slots try to grab the first viable card.
-    // Once grabbed, a card cannot be removed from a magnet slot.
-    magnet = false;
+    // Magnet slots try to grab the first viable card when OnProgress ticks over.
+    // Lock tries to grab on every frame, and cards cannot be removed from a lock. Lock implies magnet.
+    _magnet = false;
+    get magnet() { return this._magnet; }
+    set magnet(state) { this._magnet = state; this._UpdateBorder(); }
+    _lock = false;
+    get lock() { return this._lock;}
+    set lock(state) { this._lock = state; this._UpdateBorder(); }
 
     constructor() {
         super();
         this.style.display = "inline-block";
         this.style.position = "absolute";
         this.style.alignContent = "center";
-        // parent.appendChild(this);
-        // TODO: Because I position these based on the DOM, I'm unable to get where cards should move to if this card slot isn't selected.
-        //   I need to switch to storing the absolute position of card slots somewhere.
         this.positionedAbsolute = false;
-        // this.position = position;
         this.width = BCardSlot.width;
         this.height = BCardSlot.height;
-        // this.AlignCenter();
         
         this.style.borderRadius = "10px";
-        // this.style.position = "absolute";
-        this.style.border = `${BCardSlot._border_thickness}px solid #261e57`;
+        this.style.border = `${BCardSlot._border_thickness}px solid ${BCardSlot._borderNormal}`;
         this.style.backgroundColor = "#1d0d36";
         
         MOH.update.add(this);
@@ -65,10 +67,14 @@ class BCardSlot extends BMOH {
         }
     }
     
+    OnProgress() {
+        if (this.magnet)
+            this.TryMagnet();
+    }
+    
     Update() {
-        if (this.magnet && this.grabbedCard === null) {
-            this.TryMagnet()
-        }
+        if (this.lock)
+            this.TryMagnet();
     }
     
     Destroy() {
@@ -95,7 +101,7 @@ class BCardSlot extends BMOH {
         if (this.grabbedCard == null) {
             return true;
         }
-        if (this.magnet) {
+        if (this.lock) {
             return false;
         }
         let ejected = this.grabbedCard; 
@@ -130,19 +136,44 @@ class BCardSlot extends BMOH {
         return true;
     }
     
-    // TODO PERF: Right now this runs on Update. Might be a performance issue.
-    // TODO: When magneting, prioritize cards that are not in slots first. This allows players to "save" cards.
     TryMagnet() {
-        if (!this._enabled)
+        if (!this._enabled || this.grabbedCard !== null)
             return false;
+        let slotted_cards = []  // Cards that are currently in a slot. These are a last resort. Lets players store cards.
         // Magneting pulls the first valid card.
         // Returns if a card was grabbed.
+        // TODO: Test magnet priority works!!
         for (const card of BCard.cardRegistry) {
+            // Cards in slots are a last resort.
+            if (card.inCardSlot !== null) {
+                let slot = card.inCardSlot;
+                if (slot.lock)  // Don't rip from lock slots.
+                    continue;
+                if (!this.lock && slot.magnet)  // Only pull from a magnet slot if we are a lock slot.
+                    continue;
+                slotted_cards.push(card);
+                continue;
+            }
             // Checks for entering slots is mostly on the card itself, so we let the card handle whether it can.
             if (card.TryEnterSlot(this))
                 return true;
         }
+        for (const card of slotted_cards) {
+            if (card.TryEnterSlot(this))
+                return true;
+        }
         return false;
+    }
+
+    _UpdateBorder() {
+        let col;
+        if (this.lock)
+            col = BCardSlot._borderLock;
+        else if (this.magnet)
+            col = BCardSlot._borderMagnet;
+        else
+            col = BCardSlot._borderNormal;
+        this.style.border = `${BCardSlot._border_thickness}px solid ${col}`;
     }
 }
 customElements.define("b-card-slot", BCardSlot);

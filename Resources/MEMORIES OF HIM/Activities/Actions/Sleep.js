@@ -75,17 +75,20 @@ class Sleep extends SleepBase {
     
     // Code to run when time progresses on this activity.
     OnProgress() {
+        super.OnProgress();
         let new_content = Sleep.GetContent();
+        // Only update content when not looking. Keeps some mystery!
         if (!this.selected)
             this.SetContent(new_content);
-        
+
         if (Fatigue.instance.level <= 0) {
+            this.fatigueSlot.lock = true;
+        }
+        else if (Fatigue.instance.level <= 1) {
             this.fatigueSlot.magnet = true;
         }
         
         if (this.fatigueSlot.grabbedCard === null) {
-            if (this.fatigueSlot.magnet)
-                this.fatigueSlot.TryMagnet();
             return;
         }
         
@@ -113,6 +116,7 @@ class SleepWithoutDream extends SleepBase {
     
     // Code to run when time progresses on this activity.
     OnProgress() {
+        super.OnProgress();
         // TODO: Small positive disposition for sleeping.
         this.duration--;
         if (this.duration <= 0) {
@@ -137,6 +141,7 @@ class SleepExhausted extends SleepBase {
 
     // Code to run when time progresses on this activity.
     OnProgress() {
+        super.OnProgress();
         this.duration--;
         if (this.duration <= 0) {
             this.WakeUp();
