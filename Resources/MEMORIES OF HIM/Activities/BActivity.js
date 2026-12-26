@@ -1,5 +1,5 @@
 // TODO: Make an Action state where multiple actions are taking place at once, e.g. at a party.
-// TODO: A mechanic that tracks how much time has passed, and changes events based on it. Maybe a failure condition for being slow?
+// TODO: A mechanic that tracks how much time has passed, and changes events based on it. New opportunities open in town.
 
 // Activities encompass both Actions, such as work or sleep, and also Thoughts, such as MEMORIES OF HIM, or INSANITY.
 // An activity being active means that it is subscribed to, and responds to, the passing of time.
@@ -19,7 +19,14 @@ class BActivity {
 </b-area>`)
     
     name = "";
-    content = "";
+    content = ""
+    _contentFadeTime = 0;
+    get contentFadeTime() { return this._contentFadeTime; }
+    set contentFadeTime(value) {
+        this._contentFadeTime = Math.max(value, 0);
+        this.textElement.style.opacity = 1 - (this.contentFadeTime / this.contentFadeSet); 
+    }
+    contentFadeSet = 0.5;
     
     _activityController = null;
     get activityController() {
@@ -60,10 +67,13 @@ class BActivity {
         this.cardContainer = this.controlContent.getElementsByClassName("ActivityCardContainer")[0];
 
         this.textElement = this.displayElement.getElementsByClassName("ActivityText")[0];
+        
+        MOH.update.add(this);
     }
     
     Destroy() {
         try {
+            MOH.update.delete(this);
             if (this.activityController !== null) {
                 this.activityController.RemoveActivity(this);
             }
@@ -83,7 +93,6 @@ class BActivity {
     }
     
     SetContent(content) {
-        // TODO: Fade in animation.
         this.content = content;
         // I want my linebreaks to be different heights to my line wraps.
         // afaik the only way to do this is to make each element something with spacing
@@ -93,6 +102,8 @@ class BActivity {
             parsed_content += `<p style='margin-bottom:10px;'>${c}</p>`;
         }
         this.textElement.innerHTML = parsed_content;
+        
+        this.contentFadeTime = this.contentFadeSet;
     }
     
     SetAlign(alignment) {
@@ -113,6 +124,9 @@ class BActivity {
     }
     
     // == Events == //
+    Update() {
+        this.contentFadeTime -= MOH.deltaS;
+    }
     
     // Code to run when time progresses on this activity.
     OnProgress() {
@@ -148,10 +162,13 @@ class BActivity {
     SetSelected(selected) {
         this.selected = selected;
         this.UpdateBackground();
-        if (selected)
+        if (selected) {
             this.displayElement.style.visibility = "visible";
+            this.contentFadeTime = this.contentFadeSet;
+        }
         else
             this.displayElement.style.visibility = "hidden";
+        
         for (const slot of this.cardSlots) {
             slot.SetVisible(this.selected);
             if (slot.grabbedCard === null)
