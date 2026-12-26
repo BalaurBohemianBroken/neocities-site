@@ -204,6 +204,9 @@ class MOH {
         }
         else {
             document.getElementById("timescale_container").style.display = "none";
+            let ts = document.getElementById("timescale")
+            ts.value = 15;
+            MOH.UpdateCustomSpeed(ts);
             MOH.instance.clockSpeedMultiplier = 1;
         }
     }
