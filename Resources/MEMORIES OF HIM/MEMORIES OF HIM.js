@@ -198,6 +198,29 @@ class MOH {
         document.getElementById("pause_layer").style.display = "none";
     }
 
+    static SetCustomSpeedEnabled(state) {
+        if (state) {
+            document.getElementById("timescale_container").style.display = "";
+        }
+        else {
+            document.getElementById("timescale_container").style.display = "none";
+            MOH.instance.clockSpeedMultiplier = 1;
+        }
+    }
+    
+    static UpdateCustomSpeed(slider) {
+        let label = document.getElementById("timescale_label");
+        if (slider.value === "46") {
+            label.innerText = "manual";
+            MOH.instance.clockSpeedMultiplier = 0;
+            return;
+        }
+        
+        let destination_time = slider.value * 0.5 * 1000;
+        MOH.instance.clockSpeedMultiplier = MOH.instance.clockTime / destination_time;
+        label.innerText = destination_time / 1000 + " seconds";
+    }
+
     static EClockTriggers = {
         tick: 1,
         tock: 2,
@@ -221,6 +244,12 @@ function PagePosition(element) {
     return new Vector2(rect.left + window.scrollX, rect.top + window.scrollY);
 }
 
+function AddCSS(text) {
+    let style_sheet = document.createElement("style");
+    style_sheet.textContent = text;
+    document.head.appendChild(style_sheet);
+}
+
 Array.prototype.random = function () {
     return this[Math.floor((Math.random()*this.length))];
 }
@@ -234,6 +263,7 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Vector2.js",
             "/Resources/MEMORIES OF HIM/Bounds.js",
             "/Resources/MEMORIES OF HIM/random.js",
+            "/Resources/MEMORIES OF HIM/hover_tooltip.js",
 
             "/Resources/MEMORIES OF HIM/BMOH.js",
             "/Resources/MEMORIES OF HIM/moh-img.js",

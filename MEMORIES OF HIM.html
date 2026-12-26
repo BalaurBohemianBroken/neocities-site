@@ -50,8 +50,25 @@
                 balaurbohemianbroken (me) - writing, art, code etc.
             </p>
         </div>
+        <div style="position: absolute; top: 50px; left: 10px; width: 500px;">
+            <div>
+                <input type="checkbox" id="custom_speed_cb" name="custom_speed_cb" onchange="MOH.SetCustomSpeedEnabled(this.checked);" />
+                <label for="custom_speed_cb">Custom speed</label>
+                <p class="Tooltip">
+                    Allow changing how quickly the game progresses.<br>
+                    <br>
+                    Note: The game is meant to be overwhelming. You're not meant to be able to read everything easily or have time to plan. This is a knowledge game, where previously read text makes you faster!<br>
+                    <br>
+                    This option is provided for accessibility, or creatures who want it harder, for some reason.
+                </p>
+            </div>
+            <div id="timescale_container" style="display: none;">
+                <input type="range" id="timescale" name="timescale" min="1" max="46" value="15" oninput="MOH.UpdateCustomSpeed(this)" />
+                <label for="timescale" id="timescale_label">7.5 seconds</label>
+            </div>
+        </div>
     </div>
-    <b-version src="/Resources/PageData/Version/MEMORIES OF HIM.txt">108.20261226</b-version>
+    <b-version src="/Resources/PageData/Version/MEMORIES OF HIM.txt">109.20261226</b-version>
 </div>
 </body>
 </html>
