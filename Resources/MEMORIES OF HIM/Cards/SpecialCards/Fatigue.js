@@ -10,16 +10,26 @@ class Fatigue extends BCard {
     ];
     get levelName() { return Fatigue.levels[this.level]};
 
+    static onFatigueChange = new Set();
     tickInstance = null;
     
-    level = 4;
+    _level = 5;
+    get level() { return this._level; }
+    set level(level) {
+        for (const event of Fatigue.onFatigueChange)
+            event();
+        this._level = Math.max(level, 0);
+        this.levelRemainingEnergy = RandomInt(this.energyRange.x, this.energyRange.y);
+        this.name = this.levelName;
+    }
     levelRemainingEnergy = -1;
     energyRange = new Vector2(2, 4);
     
     drainPaused = false;
     
     constructor(position) {
-        super(Fatigue.levels[4], position);
+        // Fatigue starts on ALERT because the game begins with a horror event.
+        super(Fatigue.levels[5], position);
         Fatigue.instance = this;
         this.tickInstance = this.OnTick.bind(this);
         // TODO: Move card events to their own functions, to prevent them from changing while in a slot.
@@ -48,13 +58,7 @@ class Fatigue extends BCard {
     }
     
     GrowTired() {
-        this.SetLevel(this.level - 1);
-    }
-    
-    SetLevel(level) {
-        this.level = Math.max(level, 0);
-        this.levelRemainingEnergy = RandomInt(this.energyRange.x, this.energyRange.y);
-        this.name = this.levelName;
+        this.level = this.level - 1;
     }
 }
 customElements.define("b-fatigue", Fatigue);

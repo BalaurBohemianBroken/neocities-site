@@ -2,6 +2,7 @@
 // TODO: Track passages the player's read, grey them out. Maybe this conflicts with the design of overwhelming the player?
 // TODO: Pause button, between Activity panels.
 // TODO: Metronome/pendulum, upgrade/debug
+// TODO: Skip to next ticktock button
 class MOH {
     static instance = null;
     static tickSpeed = 17;
@@ -197,6 +198,10 @@ function StringToElement(html) {
 function PagePosition(element) {
     let rect = element.getBoundingClientRect();
     return new Vector2(rect.left + window.scrollX, rect.top + window.scrollY);
+}
+
+Array.prototype.random = function () {
+    return this[Math.floor((Math.random()*this.length))];
 }
 
 async function LoadScripts() {

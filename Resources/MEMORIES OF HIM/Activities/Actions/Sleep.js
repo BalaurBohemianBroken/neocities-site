@@ -9,7 +9,7 @@ class SleepBase extends Action {
     
     FallAsleep() {
         Fatigue.instance.drainPaused = true;
-        Fatigue.instance.SetLevel(4);
+        Fatigue.instance.level = 4;
         for (let activity of MOH.instance.actionActivityController.activityList) {
             activity.SetEnabled(false);
         }
@@ -30,9 +30,9 @@ class SleepBase extends Action {
     }
 }
 
+// TODO: Maybe multiple bed upgrades? One increase disposition burning, the other increases how long you can be awake.
 // When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
 class Sleep extends SleepBase {
-    // TODO: Transition text based on your current fatigue, showing you getting comfortable or being too alert to sleep.
     static content = [
         "You want to be back in bed. There's nothing to fear, there.",
         "The veil between dead and alive, past, present, future, dream and reality. As a kit, you felt like an adventurer, exploring the edges of what it meant to feel alive.",
@@ -42,22 +42,65 @@ class Sleep extends SleepBase {
         "Others are used to seeing you yawning regularly. No matter the time or when you woke up, you want to lie down.",
     ];
     
+    static transitionContent = [
+        [
+            "Every blink is a struggle not to pass out on the spot.",
+            "Fatigue has disconnected your mind from your body. You move automatically towards rest.",
+            "The burden of narcolepsy claims you once more.",
+            "You pushed yourself too far again. You need to be more careful.",
+        ],
+        [
+            "You want to curl up and stop thinking for a while.",
+            "Sometimes you wish you had the energy other creatures do. But this is who you are.",
+            "Sleep sounds good about now.",
+            "You miss your bed.",
+        ],
+        [
+            "You still have some energy left, but there's no telling how much longer for. Better to be safe.",
+            "Your guardian wouldn't be happy with you resting so soon. You're glad you're an adult now.",
+            "The wave hasn't come on yet, but maybe you don't need to keep pushing yourself.",
+            "You're twirling your foot on the floor, weighing up if you can justify resting yet.",
+        ],
+        [
+            "Actually, you don't feel like you need to, right now.",
+            "For now, you feel pretty awake. You wanna do something with this.",
+            "You know if you lie down now, you'll just get anxious.",
+            "As cozy as it would be, you should do more with your day.",
+        ],
+        [
+            "Nope nope nope, you gotta go out and do things.",
+            "You've not felt this awake for, ever, maybe!",
+            "The only thing you can think of doing with your bed right now is jumping on it. You gotta get this energy out.",
+            "You're so awake, is this how everyone else feels? Sleep seems unthinkable right now."
+        ]
+    ];
+    
     static currentContent = 0;
     static contentChangeRange = new Vector2(5, 15);
     static timeToNextContent = 0;  // Content will change after this many OnProgress calls.
+    sleepThreshold = 2;
     
     get fatigueSlot() {
         return this.cardSlots[0];
     }
+    static get defaultContent() {
+        return Sleep.content[Sleep.currentContent];
+    }
+
+    fatigueChangeEvent = null;  // Need a reference so it can be removed in Destroy
     
     constructor() {
         super(...arguments);
-        this.SetContent(Sleep.GetContent());
+        this.SetContent(Sleep.ProgressSleepText());
         let s1 = this.AddCardSlot();
         s1.AddName("fatigue");
         s1.filters.add((card) => {
-            return card instanceof Fatigue && card.level <= 2;
+            return card instanceof Fatigue;
         });
+        
+        s1.onGrabbedCard.add(this.OnFatigueGrabbed.bind(this));
+        this.fatigueChangedEvent = this.UpdateTransitionContent.bind(this);
+        Fatigue.onFatigueChange.add(this.fatigueChangedEvent);
         
         // TODO: Open more slots depending on how tired you are.
         // this.SpawnCardSlot();
@@ -65,18 +108,47 @@ class Sleep extends SleepBase {
         // this.SpawnCardSlot();
     }
     
-    static GetContent() {
+    Destroy() {
+        try {
+            super.Destroy();
+            Fatigue.onFatigueChange.delete(this.fatigueChangedEvent);
+        }
+        catch (e) {
+            console.warn(e);
+        }
+    }
+    
+    OnFatigueGrabbed(slot, card) {
+        if (card === null) {
+            this.SetContent(Sleep.defaultContent);
+            return;
+        }
+        this.UpdateTransitionContent();
+    }
+    
+    UpdateTransitionContent() {
+        if (this.fatigueSlot.grabbedCard === null)
+            return;
+        
+        let card = Fatigue.instance;
+        let l = card.level;
+        if (l > 3)  // L4 shares text with L3. L5+ use last entry.
+            l = Math.min(l - 1, Sleep.transitionContent.length);
+        this.SetContent(Sleep.transitionContent[l].random());
+    }
+    
+    static ProgressSleepText() {
         if (--Sleep.timeToNextContent <= 0) {
             Sleep.currentContent = RandomInt(0, Sleep.content.length - 1);
             Sleep.timeToNextContent = RandomInt(Sleep.contentChangeRange.x, Sleep.contentChangeRange.y);
         }
-        return Sleep.content[Sleep.currentContent];
+        return Sleep.defaultContent;
     }
     
     // Code to run when time progresses on this activity.
     OnProgress() {
         super.OnProgress();
-        let new_content = Sleep.GetContent();
+        let new_content = Sleep.ProgressSleepText();
         // Only update content when not looking. Keeps some mystery!
         if (!this.selected)
             this.SetContent(new_content);
@@ -88,10 +160,11 @@ class Sleep extends SleepBase {
             this.fatigueSlot.magnet = true;
         }
         
-        if (this.fatigueSlot.grabbedCard === null) {
+        if (this.fatigueSlot.grabbedCard === null || Fatigue.instance.level > this.sleepThreshold) {
             return;
         }
-        
+
+        Sleep.timeToNextContent = 0;  // When we progress, choose new text.
         // TODO: Add more sleep states.
         let transfer_to = null;
         if (Fatigue.instance.level <= 0)
