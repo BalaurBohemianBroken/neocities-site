@@ -31,6 +31,7 @@ class SleepBase extends Action {
 }
 
 // TODO: Maybe multiple bed upgrades? One increase disposition burning, the other increases how long you can be awake.
+// TODO: Upgrade that prevents weary from magneting fatigue. Pestis medication, JALT reference?
 // When a dream is active, the barrier between action and thought should disappear, and become a unified element for the dream.
 class Sleep extends SleepBase {
     static content = [
@@ -47,7 +48,7 @@ class Sleep extends SleepBase {
             "Every blink is a struggle not to pass out on the spot.",
             "Fatigue has disconnected your mind from your body. You move automatically towards rest.",
             "The burden of narcolepsy claims you once more.",
-            "You pushed yourself too far again. You need to be more careful.",
+            "You pushed yourself too far again. You need to be more careful. Rest for now.",
         ],
         [
             "You want to curl up and stop thinking for a while.",
@@ -74,6 +75,14 @@ class Sleep extends SleepBase {
             "You're so awake, is this how everyone else feels? Sleep seems unthinkable right now."
         ]
     ];
+    get currentTransitionBlock() {
+        let card = Fatigue.instance;
+        let l = card.level;
+        if (l > 3)  // L4 shares text with L3. L5+ use last entry.
+            l = Math.min(l - 1, Sleep.transitionContent.length);
+        return Sleep.transitionContent[l];
+    }
+    transitionIndex = 0;
     
     static currentContent = 0;
     static contentChangeRange = new Vector2(5, 15);
@@ -99,7 +108,7 @@ class Sleep extends SleepBase {
         });
         
         s1.onGrabbedCard.add(this.OnFatigueGrabbed.bind(this));
-        this.fatigueChangedEvent = this.UpdateTransitionContent.bind(this);
+        this.fatigueChangedEvent = this.OnFatigueChange.bind(this);
         Fatigue.onFatigueChange.add(this.fatigueChangedEvent);
         
         // TODO: Open more slots depending on how tired you are.
@@ -123,18 +132,16 @@ class Sleep extends SleepBase {
             this.SetContent(Sleep.defaultContent);
             return;
         }
-        this.UpdateTransitionContent();
+        this.SetContent(this.currentTransitionBlock[this.transitionIndex]);
     }
     
-    UpdateTransitionContent() {
+    OnFatigueChange() {
+        // Choose a what our transition text is for this level.
+        this.transitionIndex = Math.floor(Math.random() * this.currentTransitionBlock.length);
         if (this.fatigueSlot.grabbedCard === null)
             return;
         
-        let card = Fatigue.instance;
-        let l = card.level;
-        if (l > 3)  // L4 shares text with L3. L5+ use last entry.
-            l = Math.min(l - 1, Sleep.transitionContent.length);
-        this.SetContent(Sleep.transitionContent[l].random());
+        this.SetContent(this.currentTransitionBlock[this.transitionIndex]);
     }
     
     static ProgressSleepText() {

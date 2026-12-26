@@ -3,6 +3,7 @@
 // TODO: Pause button, between Activity panels.
 // TODO: Metronome/pendulum, upgrade/debug
 // TODO: Skip to next ticktock button
+// TODO: Accessibility option to give more time to read.
 class MOH {
     static instance = null;
     static tickSpeed = 17;
@@ -18,6 +19,8 @@ class MOH {
     static update = new Set();
     static tickEvents = new Set();
     static tockEvents = new Set();
+
+    static paused = false;
     
     lastFrameTime = -1;
     frameTime = -1;
@@ -36,6 +39,7 @@ class MOH {
     
     clockTimeRemaining = this.clockTime;
     clockNextTrigger = MOH.EClockTriggers.tick;
+    
     
     constructor() {
         MOH.instance = this;
@@ -70,6 +74,9 @@ class MOH {
     }
     
     KeyboardInput(event) {
+        if (MOH.paused)
+            return;
+        
         if (event.key === "C") {
             Collider.ToggleDebug();
         }
@@ -84,6 +91,8 @@ class MOH {
     Update() {
         this.lastFrameTime = this.frameTime;
         this.frameTime = MOH.realTime;
+        if (MOH.paused)
+            return;
         
         this.clockTimeRemaining -= MOH.deltaMs * this.clockSpeedMultiplier;
         if (this.clockTimeRemaining <= 0) {
@@ -105,8 +114,6 @@ class MOH {
                 obj.DebugUpdate();
             }
         }
-        
-        
     }
     
     ClockProgressed() {
@@ -175,6 +182,20 @@ class MOH {
 
         this.actionActivityController.SelectFirstAvailable();
         this.thoughtActivityController.SelectFirstAvailable();
+    }
+
+    static Pause() {
+        console.log("Pause!");
+        MOH.paused = true;
+        document.getElementById("play_layer").style.display = "none";
+        document.getElementById("pause_layer").style.display = "";
+    }
+
+    static Unpause() {
+        console.log("Pause!");
+        MOH.paused = false;
+        document.getElementById("play_layer").style.display = "";
+        document.getElementById("pause_layer").style.display = "none";
     }
 
     static EClockTriggers = {

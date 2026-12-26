@@ -47,3 +47,13 @@ p {
 .Deactivated {
     display: none;
 }
+
+#pause_button, #unpause_button {
+    background-color: rgb(29, 13, 54);
+    border-radius: 5px;
+    
+    :hover {
+        background-color: rgb(31, 24, 69);
+        border-radius: 5px;
+    }
+}

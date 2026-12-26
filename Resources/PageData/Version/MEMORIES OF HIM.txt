@@ -1,3 +1,4 @@
+108.20261226 add pause button + credits
 107.20261226 add sleep transition text
 106.20261226 create Client abc
 105.20261226 improve card magneting; add OnMagnet event; magnet & lock slots have border; shield cards in slots from magneting; sleep now magnets first, then locks

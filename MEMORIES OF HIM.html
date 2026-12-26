@@ -15,23 +15,43 @@
 <body style="overflow: hidden;">
 <!-- TODO: I probably want to put this in an iframe when i finish so that i can scale the whole element with a consistent aspect ratio. -->
 <div id="game" style="width:100vw; min-height: 500px; height: 100vh; max-height: 100vh; display: flex; flex-direction: column;">
-    <div id="debugLayer"></div>
-    <b-area id="actArea" style="display: flex; height: 300px; border-bottom: var(--border);">
-        <b-activity-controller id="actions" style="display: flex; width: 50%; border-right: var(--border);">
-            <div class="ActivityList" style="width: 150px; border-right: var(--border);"></div>
-            <div class="ActivityContent" style="width: 100%;"></div>
-        </b-activity-controller>
-        <b-activity-controller id="thoughts" style="display: flex; width: 50%;">
-            <div class="ActivityContent" style="width: 100%; border-right: var(--border);"></div>
-            <div class="ActivityList" style="width: 150px;"></div>
-        </b-activity-controller>
-    </b-area>
-    <b-area id="playArea" style="flex-grow: 1;">
-        <b-spawn-zone id="spawnZone" style="position: absolute; width: 600px; height: 150px; left: 50%; transform: translate(-50%, 0); background-color: #1c0f1e; border-radius: 0 0 10px 10px;">
-            
-        </b-spawn-zone>
-    </b-area>
-    <b-version src="/Resources/PageData/Version/MEMORIES OF HIM.txt">107.20261226</b-version>
+    <div id="play_layer" style="width: 100%; height: 100%;">
+        <div id="debugLayer"></div>
+        <b-area id="actArea" style="display: flex; height: 300px; border-bottom: var(--border);">
+            <b-activity-controller id="actions" style="display: flex; width: 50%;">
+                <div class="ActivityList" style="width: 150px; border-right: var(--border);"></div>
+                <div class="ActivityContent" style="width: 100%;"></div>
+            </b-activity-controller>
+            <b-area style="width: 100px; padding: 10px; border-left: var(--border); border-right: var(--border);">
+                <div id="pause_button" style="width: 70px; height: 70px;" onmousedown="MOH.Pause();">
+                    <img src="/Resources/MEMORIES OF HIM/Sprites/unpausedEye.svg" style="width: 100%;">
+                </div>
+            </b-area>
+            <b-activity-controller id="thoughts" style="display: flex; width: 50%;">
+                <div class="ActivityContent" style="width: 100%; border-right: var(--border);"></div>
+                <div class="ActivityList" style="width: 150px;"></div>
+            </b-activity-controller>
+        </b-area>
+        <b-area id="playArea" style="flex-grow: 1;">
+            <b-spawn-zone id="spawnZone" style="position: absolute; width: 600px; height: 150px; left: 50%; transform: translate(-50%, 0); background-color: #1c0f1e; border-radius: 0 0 10px 10px;">
+
+            </b-spawn-zone>
+        </b-area>
+    </div>
+    <div id="pause_layer" style="width:100%; height:100%; display: none;">
+        <div id="unpause_button" style="position:absolute; top: 10px; left: 50%; width: 70px; height: 70px; transform: translate(-50%, 0);" onmousedown="MOH.Unpause();">
+            <img src="/Resources/MEMORIES OF HIM/Sprites/pausedEye.svg" style="width: 100%">
+        </div>
+        <div style="position: absolute; right: 20px; top: 30px; width: 300px;">
+            <h1 style="text-align: right;">
+                credit
+            </h1>
+            <p>
+                balaurbohemianbroken (me) - writing, art, code etc.
+            </p>
+        </div>
+    </div>
+    <b-version src="/Resources/PageData/Version/MEMORIES OF HIM.txt">108.20261226</b-version>
 </div>
 </body>
 </html>
