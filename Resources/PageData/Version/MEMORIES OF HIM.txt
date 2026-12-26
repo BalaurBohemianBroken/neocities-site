@@ -1,3 +1,4 @@
+106.20261226 create Client abc
 105.20261226 improve card magneting; add OnMagnet event; magnet & lock slots have border; shield cards in slots from magneting; sleep now magnets first, then locks
 104.20261226 add activity text fade in
 103.20261225 add sex dlc

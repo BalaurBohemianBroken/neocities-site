@@ -1,5 +1,7 @@
 // TODO: Volume check/adjustment
 // TODO: Track passages the player's read, grey them out. Maybe this conflicts with the design of overwhelming the player?
+// TODO: Pause button, between Activity panels.
+// TODO: Metronome/pendulum, upgrade/debug
 class MOH {
     static instance = null;
     static tickSpeed = 17;
