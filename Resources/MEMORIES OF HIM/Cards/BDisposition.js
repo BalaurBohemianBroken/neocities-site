@@ -44,6 +44,16 @@ class Dread extends BDisposition {
 }
 customElements.define("b-dread", Dread);
 
+class Despair extends BDisposition {
+    constructor() {
+        // TODO ART: Despair art.
+        super();
+        this.classList.add("Despair");
+        this.AddImg("Resources/MEMORIES OF HIM/Sprites/passion.png");
+    }
+}
+customElements.define("b-despair", Despair);
+
 class Passion extends BDisposition {
     constructor() {
         super();
@@ -52,6 +62,15 @@ class Passion extends BDisposition {
     }
 }
 customElements.define("b-passion", Passion);
+
+class Hope extends BDisposition {
+    constructor() {
+        super();
+        this.classList.add("Hope");
+        this.AddImg("Resources/MEMORIES OF HIM/Sprites/eye.png");
+    }
+}
+customElements.define("b-hope", Hope);
 
 class Insight extends BDisposition {
     constructor() {

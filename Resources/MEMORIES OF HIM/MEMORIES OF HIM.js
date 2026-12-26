@@ -161,13 +161,12 @@ class MOH {
         d.exhausted = true;
         d2.exhausted = true;
         
-        new CardDisposition("DESPAIR", this.spawnZone_e.GetSpace(), [d, new Insight(), new Passion(), new Insight()]);
-        new CardDisposition("HOPE", this.spawnZone_e.GetSpace(), [new Passion(), d2]);
-        new Fatigue(this.spawnZone_e.GetSpace());
-        new CardFitch(this.spawnZone_e.GetSpace());
-        new CardSoulRender(this.spawnZone_e.GetSpace());
-        new CardWish(this.spawnZone_e.GetSpace());
-
+        new CardDisposition("DESPAIR", MOH.GetSpawnPosition(), [d, new Insight(), new Passion(), new Insight()]);
+        new CardDisposition("HOPE", MOH.GetSpawnPosition(), [new Passion(), d2]);
+        new Fatigue(MOH.GetSpawnPosition());
+        new CardFitch(MOH.GetSpawnPosition());
+        new CardSoulRender(MOH.GetSpawnPosition());
+        new CardWish(MOH.GetSpawnPosition());
 
         this.actionActivityController.AddActivity(new Sleep());
         this.actionActivityController.AddActivity(new Work());
@@ -182,6 +181,10 @@ class MOH {
 
         this.actionActivityController.SelectFirstAvailable();
         this.thoughtActivityController.SelectFirstAvailable();
+    }
+    
+    static GetSpawnPosition() {
+        return this.instance.spawnZone_e.GetSpace();
     }
 
     static Pause() {
