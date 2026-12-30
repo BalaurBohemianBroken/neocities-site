@@ -9,7 +9,7 @@
    id="svg1"
    inkscape:version="1.4.4 (unknown)"
    sodipodi:docname="unpausedEye.svg"
-   inkscape:export-filename="unpausedEye.svg"
+   inkscape:export-filename="unpausedEye2.svg"
    inkscape:export-xdpi="160"
    inkscape:export-ydpi="160"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -26,24 +26,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#505050"
      inkscape:document-units="px"
-     inkscape:zoom="16"
-     inkscape:cx="19.25"
-     inkscape:cy="27.0625"
+     inkscape:zoom="8"
+     inkscape:cx="7.25"
+     inkscape:cy="24.0625"
      inkscape:window-width="1920"
-     inkscape:window-height="1139"
+     inkscape:window-height="1006"
      inkscape:window-x="1080"
      inkscape:window-y="473"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="svg1">
-    <inkscape:page
-       x="0"
-       y="0"
-       width="48"
-       height="48"
-       id="page2"
-       margin="0"
-       bleed="0" />
-  </sodipodi:namedview>
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
   <defs
      id="defs1">
     <clipPath
@@ -56,6 +47,16 @@
          sodipodi:nodetypes="ccc" />
     </clipPath>
   </defs>
+  <path
+     style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     d="M 44.475636,20.114276 C 43.009646,23.731918 39.1875,28.023733 39.1875,28.023733"
+     id="path11"
+     sodipodi:nodetypes="cc" />
+  <path
+     style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     d="m 45.050161,19.672335 c -0.235598,3.817277 -5.264692,11.769356 -5.264692,11.769356"
+     id="path12"
+     sodipodi:nodetypes="cc" />
   <g
      id="g6"
      style="display:inline"
@@ -78,7 +79,7 @@
      style="display:none"
      transform="translate(0,-3.5355339)">
     <path
-       style="display:inline;fill:#2e1d39;fill-opacity:1;stroke:none;stroke-width:2.115;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       style="display:inline;fill:#432a52;fill-opacity:1;stroke:none;stroke-width:2.115;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
        d="M 45.320007,22.404749 C 34.278475,32.708378 4.3393618,26.740233 4.3393618,26.740233 28.84662,39.516039 45.320007,22.404749 45.320007,22.404749"
        id="path7"
        sodipodi:nodetypes="ccc" />
