@@ -244,22 +244,6 @@ function StringToElement(html) {
     return template.content.firstChild;
 }
 
-function GetSVGData(svgUrl, callback) {
-    // this shit is stupid, shouldn't be this hard
-    const my_request = new Request(svgUrl);
-    fetch(my_request)
-        .then((response) => response.text())
-        .then((data) => {
-            let parser = new DOMParser();
-            let svg_doc = parser.parseFromString(data, "image/svg+xml");
-            let path_element = svg_doc.querySelector("path");
-            let path_data = path_element.getAttribute("d");
-            callback(path_data);
-
-        })
-        .catch(console.error);
-}
-
 function PagePosition(element) {
     let rect = element.getBoundingClientRect();
     return new Vector2(rect.left + window.scrollX, rect.top + window.scrollY);
@@ -290,6 +274,7 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/moh-img.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/bg-stars.js",
             "/Resources/MEMORIES OF HIM/Area.js",
             "/Resources/MEMORIES OF HIM/Collider.js",
             "/Resources/MEMORIES OF HIM/RenderController.js",
@@ -321,8 +306,6 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Money.js",
         ],
         [
-            "/Resources/MEMORIES OF HIM/bg-stars.js",
-            
             "/Resources/MEMORIES OF HIM/Activities/Actions/Sleep.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Work.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Explore.js",

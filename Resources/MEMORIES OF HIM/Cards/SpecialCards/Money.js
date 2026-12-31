@@ -1,10 +1,10 @@
+// TODO: Add more variants of shape, colour and rotation of money gem.
 class Money extends BCard {
     static instances = new Set();
-    static moneyUrl = "/Resources/MEMORIES OF HIM/Sprites/money.svg";
     
     constructor(position) {
-        super("money", position);
-        this.AddImage(Money.moneyUrl);
+        super("fragment", position);
+        this.AddImage("/Resources/MEMORIES OF HIM/Sprites/money.svg");
         Money.instances.add(this);
     }
     

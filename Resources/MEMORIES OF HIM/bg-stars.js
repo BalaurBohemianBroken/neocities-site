@@ -1,5 +1,3 @@
-// TODO: this star code is god awful for a game, will try to condense it in the future
-
 class StarLayer {
     static parallaxMultiplier = 0.01;  // How much layers move
     static lerpSpeed = 0.05;  // How fast layers move
@@ -100,6 +98,7 @@ class StarController {
             
             // Extract relevant area from master canvas.
             let m_ctx = c.getContext("2d");
+            m_ctx.globalAlpha = 0.8;
             m_ctx.drawImage(this.masterCanvas,
                 x, y, w, h,
                 0, 0, w, h);
@@ -157,6 +156,7 @@ class StarController {
         
         this.masterCanvas = document.createElement("canvas");
         // TODO: Change how bg-stars scales and positions on different resolutions.
+        // TODO: Change origin to bottom right of screen to prevent deadzone in to left.
         this.masterCanvas.width = 1920;
         this.masterCanvas.height = 1080;
         

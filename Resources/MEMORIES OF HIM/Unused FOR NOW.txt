@@ -2,6 +2,8 @@ You might actually be able to pull this off. One last breath, one more sprint to
 
 (A short thought that offers a variety of small benefits; refreshing energy, providing dispositions.)
 
+A scene that takes you out of the usual gameplay loop, and instead puts you in a detective-like scene, with clues represented by cards.
+
 To tie in to the concept of losing yourself in the visions, perhaps if your Insight stays high, you start to shift into an alternative person's life more and more.
 This life is its own small game, in which you are making decisions similar to how you do in the main game.
 
@@ -73,6 +75,110 @@ And we're gonna be okay. (unfamiliar font, shrinking)
 You're going to be okay.
 I'll be okay.
 it's going to be okay
+
+
+Did your God know what went on in my home?
+
+
+DEBT
+(rabbit portrait, holding ear?)
+(Event progressively spawns more and more card slots, eventually forcing scrolling. creates dread as it progresses.)
+Oh, no. You've just realized how much you owe. You don't think you can show your face till you pay your dues. 
+What if they come to collect? What if you need more?
+What if he desperately needs it?
+He said you don't need to do anything. He doesn't understand. You do need to.
+(insight 2)
+You met in the market. You weren't *really* interested in the finer details of Machina maintenance, you just found him cute.
+He introduced you to so much.
+But, be reasonable. It's been too long. You're different, now. You don't know why he cared to begin with, and it's safer to move on.
+With every change of the wind's currents, you know he plays a role. Somewhere, North. (longing)
+(wish)
+You wish he could understand what he meant to you. That he knew how often you remember. All the ways he helped.
+...
+You feel like somewhere, somehow, he's remembering you too. Sitting around during a break, smiling.
+... You should talk, sometime. (hope, longing.)
+
+Murder attempt
+
+Along a quiet street, a slender figure steps from the shadows.
+"You... Your kind. You are the end."
+The perfect shink of a tiny blade produced from holster.
+
+(3 anger)
+Overpower them
+Are you fucking serious? After everything you've been through, tried to do? This wannabe hero want to kill you.
+It takes everything you have, every belief in your soul that you deserve life.
+You... you don't, remember, how it happened. Just how it ended. Blood. Crying. Sprinting. Whose? It doesn't matter.
+(++despair)
+
+(despair 3)
+Maybe they're right. Maybe it is your time. It would be easy. They want it to be quick.
+
+You are not much of a fighter.
+You dodge, you defend, and finally, you bolt, taking off at unimaginable speed towards dense population. The crowd won't protect you; but they will obscure you.
+You reach safety. You inform peacekeepers. You hope.
+(dread x3)
+(wish)
+How much do you trust their word? Enough to bet your life?
+You shut your eyes and simply, wait. No footsteps. No sounds.
+You turn around. You walk. Eventually, you open your eyes, without looking back. You don't want to know. As far as you're concerned, this didn't happen.
+(+dread) 
+
+== MANUAL JOB ==
+After enough asking around, a large gecko, incapable of speech, gestures for you to follow as it waddles along the docks.
+It stops by an empty deck. It turns around. It glares at you. Flicks its tongue. Perhaps other gestures you did not interpret.
+Then it leaves. You... think, you are meant to wait. So you do.
+
+Startlingly, a creature breaks the surface of the water, and climbs the dock before you.
+It has been a long time since you saw Coal, but he dispels your anxiety with a wet, cold, and tight hug.
+"Holy shit, good to see you!"
+You shake your fur dry as he hauls up a net of fish from the water.
+
+It didn't take him long to get you a job. Being a (comparatively) large biped, you get to carry heavy things, which the smaller staff organize and process.
+It is exhausting, but work is plentiful.
+
+
+== COAL PASSION ==
+(Coal + passion)
+Coal is a proud slut, and has shown interest. Do you want that?
+
+As is typical of his style, he greets you at his door without clothes. It's effortless to express your needs, which are reciprocated without delay.
+He is an expert with dialogue, effortlessly establishing your bounds and prying your lust in each sentence.
+
+The house is decorated with sights and scents, short stories that conclude here, in his bed, on your back, cumming in tandem again, content, weak whines, a mess for tomorrow.
+His bed is soft. His arms are warm. His marks are reassuring. No anxieties, no dreams, no thoughts, just the soft beat of your hearts. You're happy, drifting through this moment.
+
+You return home, filled with, hope.
+(++hope ++passion +pain, Coal briefly spent, reset fatigue)
+
+== LOCKED OUT ==
+As you return home, rummaging through your clothing, you panic, unable to find your key. A fear ever since you had a lock installed.
+Your home, your workplace, most of your life remains barely out of reach.
+You need to find a way in
+
+(Get 1 cycle to decide, cycle 2 forces a decision)
+(default or anger, break door) - Out of options or patience, you take a step, take a breath, and throw your full energy into the door.
+It splinters at the hinges, you stumble onto the floor. Pedestrians glare. The lock, defeated, clacks metallic on the floor behind you.
+(-1 fatigue; pain; 2+ anger)
+
+(3 money) It will not be cheap. You know only one trained to operate these devices.
+
+(friend) you stay on their floor through the night. you keep jovial, joking, accept offers of food and company, figuring out a plan. They know someone, who knows someone.
+As you lay on their floor later, in the quiet, you cry. (despair + passion + hope)
+
+(wish)
+It feels silly. Excessive. Selfish. You close your eyes. You think, hard, believing truly in yourself. You thrust your hand back into your pocket.
+The key clicks against your stubby claws.
+You tell yourself it was always there. That the wish was never real. You try to move on.
+(+dread)
+
+(Insight)
+You focus. You bring your longest claw up to the lock, another to its edge. You, don't know how to do this, but...
+You search your mind for the vagabond in the East, where locks are plentiful. In a balance teetering between memory and embodiment, your keratin tips dance around the mechanism, until, finally, released.
+(+hope)
+
+(pet)
+You consider calling to your pet to open the door. It was a, cute, thought. And nothing more. 
 
 
 GOALS:
