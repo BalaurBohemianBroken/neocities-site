@@ -196,7 +196,7 @@ class MOH {
 
     static Unpause() {
         MOH.paused = false;
-        document.getElementById("play_layer").style.display = "";
+        document.getElementById("play_layer").style.display = "flex";
         document.getElementById("pause_layer").style.display = "none";
     }
 
