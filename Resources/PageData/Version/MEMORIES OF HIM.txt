@@ -1,3 +1,4 @@
+113.20261231 add money and stupid broken star overlay
 112.20261230 tweak pause eye
 111.20261226 tiny work on MOH thought
 110.20261226 make custom timescale slider reset to default when disabled

@@ -37,3 +37,11 @@ function RandomInt(min, max) {
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+function RandomRange(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function Lerp(from, to, t) {
+    return ((to - from) * t) + from;
+}

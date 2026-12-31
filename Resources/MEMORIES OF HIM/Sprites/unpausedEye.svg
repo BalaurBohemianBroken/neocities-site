@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#505050"
      inkscape:document-units="px"
-     inkscape:zoom="8"
-     inkscape:cx="7.25"
-     inkscape:cy="24.0625"
+     inkscape:zoom="2.8284271"
+     inkscape:cx="-10.606602"
+     inkscape:cy="-19.26866"
      inkscape:window-width="1920"
      inkscape:window-height="1006"
      inkscape:window-x="1080"
@@ -47,20 +47,22 @@
          sodipodi:nodetypes="ccc" />
     </clipPath>
   </defs>
-  <path
-     style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-     d="M 44.475636,20.114276 C 43.009646,23.731918 39.1875,28.023733 39.1875,28.023733"
-     id="path11"
-     sodipodi:nodetypes="cc" />
-  <path
-     style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-     d="m 45.050161,19.672335 c -0.235598,3.817277 -5.264692,11.769356 -5.264692,11.769356"
-     id="path12"
-     sodipodi:nodetypes="cc" />
   <g
      id="g6"
      style="display:inline"
      transform="translate(0,-3.5355339)">
+    <path
+       style="display:inline;fill:none;fill-opacity:1;stroke:#4f3456;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 30.1875,33.9375 c -4.11174,2.404791 -9.732614,0.829505 -9.732614,0.829505"
+       id="path13"
+       sodipodi:nodetypes="cc"
+       transform="translate(0,3.5355339)" />
+    <path
+       style="display:inline;fill:none;fill-opacity:1;stroke:#4f3456;stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 44.922019,19.398072 c -0.416053,3.744324 -1.711389,5.851456 -1.711389,5.851456"
+       id="path11"
+       sodipodi:nodetypes="cc"
+       transform="translate(0,3.5355339)" />
     <path
        style="display:inline;fill:#432a52;fill-opacity:1;stroke:none;stroke-width:1.515;stroke-linecap:round;stroke-linejoin:round"
        d="M 45.320007,22.404749 C 15.590975,16.520878 4.3393618,26.740233 4.3393618,26.740233 30.97162,46.766039 45.320007,22.404749 45.320007,22.404749 Z"

@@ -54,6 +54,7 @@ class Despair extends BDisposition {
 }
 customElements.define("b-despair", Despair);
 
+// Also longing, desire.
 class Passion extends BDisposition {
     constructor() {
         super();

@@ -108,7 +108,6 @@ class MOH {
                 if (!obj._enabled)
                     continue;
                 obj.Update();
-                // console.error("Cannot run update loop of object, it has none!", obj);
             }
             if (obj.DebugUpdate !== undefined) {
                 obj.DebugUpdate();
@@ -167,6 +166,7 @@ class MOH {
         new CardFitch(MOH.GetSpawnPosition());
         new CardSoulRender(MOH.GetSpawnPosition());
         new CardWish(MOH.GetSpawnPosition());
+        new Money(MOH.GetSpawnPosition());
 
         this.actionActivityController.AddActivity(new Sleep());
         this.actionActivityController.AddActivity(new Work());
@@ -188,14 +188,12 @@ class MOH {
     }
 
     static Pause() {
-        console.log("Pause!");
         MOH.paused = true;
         document.getElementById("play_layer").style.display = "none";
         document.getElementById("pause_layer").style.display = "";
     }
 
     static Unpause() {
-        console.log("Pause!");
         MOH.paused = false;
         document.getElementById("play_layer").style.display = "";
         document.getElementById("pause_layer").style.display = "none";
@@ -243,6 +241,22 @@ function StringToElement(html) {
         throw new Error("string does not represent a single element.");
     }
     return template.content.firstChild;
+}
+
+function GetSVGData(svgUrl, callback) {
+    // this shit is stupid, shouldn't be this hard
+    const my_request = new Request(svgUrl);
+    fetch(my_request)
+        .then((response) => response.text())
+        .then((data) => {
+            let parser = new DOMParser();
+            let svg_doc = parser.parseFromString(data, "image/svg+xml");
+            let path_element = svg_doc.querySelector("path");
+            let path_data = path_element.getAttribute("d");
+            callback(path_data);
+
+        })
+        .catch(console.error);
 }
 
 function PagePosition(element) {
@@ -303,8 +317,11 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Fatigue.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Wish.js",
+            "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Money.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/bg-stars.js",
+            
             "/Resources/MEMORIES OF HIM/Activities/Actions/Sleep.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Work.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Explore.js",

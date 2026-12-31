@@ -1,0 +1,175 @@
+// TODO: this star code is god awful for a game, will try to condense it in the future
+
+class StarLayer {
+    static parallaxMultiplier = 0.1;  // How much layers move
+    static lerpSpeed = 0.05;  // How fast layers move
+    
+    canvas = null;
+    parallaxRate = 1;  // How much this specific layer moves, compared to average.
+    get parallaxSpeed() { return this.parallaxRate * StarLayer.parallaxMultiplier; }
+    get position() {
+        let x = Number(this.canvas.style.left.slice(0, -2));
+        let y = Number(this.canvas.style.top.slice(0, -2));
+        return new Vector2(x, y);
+    }
+    
+    constructor(width, height, parallax_rate = 1) {
+        this.canvas = document.createElement("canvas");
+        this.canvas.style.display = "none";
+        this.canvas.width = width;
+        this.canvas.height = height;
+        this.parallaxRate = parallax_rate;
+        document.getElementById("stars").appendChild(this.canvas);
+    }
+    
+    MoveTowards(target) {
+        target = target.Multiply(this.parallaxSpeed);
+        this.canvas.style.left = Lerp(Number(this.position.x), target.x, StarLayer.lerpSpeed) + "px";
+        this.canvas.style.top = Lerp(Number(this.position.y), target.y, StarLayer.lerpSpeed) + "px";
+    }
+
+    ScatterImages(image, count, image_size_min=1, image_size_max=1) {
+        let ctx = this.canvas.getContext("2d");
+        for (let i = 0; i < count; i++) {
+            let x = RandomRange(0, this.canvas.width);
+            let y = RandomRange(0, this.canvas.height);
+            let scale = RandomRange(image_size_min, image_size_max);
+            let w = scale * image.width;
+            let h = scale * image.height;
+            ctx.drawImage(image, x, y, w, h);
+        }
+    }
+
+    // should move this to math module if i reuse it
+}
+
+class StarController {
+    _enabled = true;  // Required for update event to run.
+    stars = null;
+    starContainer = null;
+    layers = [];
+    masterCanvas = null;
+    loaded = false;
+    
+    imgAmount = 0;
+    imgLoaded = 0;
+    moneyClip = null;
+    
+    constructor() {
+        MOH.update.add(this);
+        this.LoadStars();
+    }
+    
+    Update() {
+        this.MoveToTarget(MOH.mousePosition);
+        this.Render();
+    }
+    
+    Render() {
+        return;
+        if (!this.loaded)
+            return;
+        let ctx = this.masterCanvas.getContext("2d");
+        ctx.clearRect(0, 0, this.masterCanvas.width, this.masterCanvas.height);
+
+        // Add clipping
+        for (const money of Money.instances) {
+            if (!money._enabled)
+                continue;
+            ctx.translate(money.left, money.top);
+            ctx.clip(this.moneyClip);
+            ctx.translate(-money.left, -money.top);
+        }
+
+        // Merge layers
+        for (const layer of this.layers) {
+            ctx.drawImage(layer.canvas, layer.position.x, layer.position.y);
+        }
+    }
+
+    LoadStars() {
+        if (this.loaded)
+            return;
+        this.stars = {
+            "star": "/Resources/MEMORIES OF HIM/Sprites/Stars/star.png",
+            "starRed": "/Resources/MEMORIES OF HIM/Sprites/Stars/star-red.png",
+            "starPink": "/Resources/MEMORIES OF HIM/Sprites/Stars/star-pink.png",
+            "starBlue": "/Resources/MEMORIES OF HIM/Sprites/Stars/star-blue.png",
+            "starPurple": "/Resources/MEMORIES OF HIM/Sprites/Stars/star-purple.png",
+            "starYellow": "/Resources/MEMORIES OF HIM/Sprites/Stars/star-yellow.png",
+        };
+        this.imgAmount = Object.keys(this.stars).length;
+
+        GetSVGData(Money.moneyUrl, this.ClipLoaded.bind(this));
+        this.imgAmount += 1;
+        
+        for (const key of Object.keys(this.stars)) {
+            let img = new Image();
+            img.onload = this.Loaded.bind(this);
+            img.src = this.stars[key];
+            this.stars[key] = img;
+        }
+    }
+    
+    ClipLoaded(clip_data) {
+        this.moneyClip = new Path2D(clip_data);
+        this.Loaded();
+    }
+    
+    Loaded() {
+        if (++this.imgLoaded === this.imgAmount)
+            this.Init();
+    }
+    
+    Init() {
+        AddCSS(`#stars {
+          position: relative;
+          z-index: 10000;
+        }
+        
+        #stars > canvas {
+          position: absolute;
+        }`);
+        this.starContainer = document.createElement("div");
+        this.starContainer.setAttribute("id", "stars");
+        this.starContainer.style.pointerEvents = "none";
+        
+        this.masterCanvas = document.createElement("canvas");
+        this.masterCanvas.width = 1920;
+        this.masterCanvas.height = 1080;
+        this.starContainer.appendChild(this.masterCanvas);
+        
+        document.body.prepend(this.starContainer);
+        
+        this.layers.push(new StarLayer(1920, 1080, 0.25));
+        this.layers.push(new StarLayer(1920, 1080, 0.5));
+        this.layers.push(new StarLayer(1920, 1080, 1));
+
+        this.layers[0].ScatterImages(this.stars["star"], 2 * 250, 0.1, 0.25);
+        this.layers[0].ScatterImages(this.stars["starRed"], 2 * 250, 0.1, 0.25);
+
+        this.layers[1].ScatterImages(this.stars["star"], 2 * 100, 0.25, 0.4);
+        this.layers[1].ScatterImages(this.stars["starRed"], 2 * 100, 0.25, 0.4);
+        this.layers[1].ScatterImages(this.stars["starPink"], 2 * 100, 0.2, 0.35);
+        this.layers[1].ScatterImages(this.stars["starPink"], 2 * 30, 0.35, 0.5);
+
+        this.layers[2].ScatterImages(this.stars["starPurple"], 2 * 80, 0.4, 0.6);
+        this.layers[2].ScatterImages(this.stars["starPurple"], 2 * 20, 0.6, 0.8);
+        this.layers[2].ScatterImages(this.stars["star"], 2 * 70, 0.3, 0.45);
+        this.layers[2].ScatterImages(this.stars["star"], 2 * 50, 0.45, 0.6);
+        this.layers[2].ScatterImages(this.stars["star"], 2 * 25, 0.5, 0.7);
+        this.layers[2].ScatterImages(this.stars["star"], 2 * 25, 0.7, 0.9);
+        
+        this.loaded = true;
+    }
+    
+    MoveToTarget(target) {
+        if (target === null)
+            return;
+        for (const layer of this.layers) {
+            layer.MoveTowards(target);
+        }
+    }
+}
+
+new StarController();
