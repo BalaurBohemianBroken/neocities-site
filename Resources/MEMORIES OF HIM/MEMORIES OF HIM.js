@@ -167,6 +167,7 @@ class MOH {
         new CardSoulRender(MOH.GetSpawnPosition());
         new CardWish(MOH.GetSpawnPosition());
         new Money(MOH.GetSpawnPosition());
+        new Money(MOH.GetSpawnPosition());
 
         this.actionActivityController.AddActivity(new Sleep());
         this.actionActivityController.AddActivity(new Work());

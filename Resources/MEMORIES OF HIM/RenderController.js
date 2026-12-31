@@ -55,7 +55,10 @@ class RenderController {
     }
     set position(to) {
         this._position = to;
-        this.parent.style.zIndex = this._layer.PositionToZ(to);
+        this.parent.style.zIndex = this.positionGlobal;
+    }
+    get positionGlobal() {
+        return this._layer.PositionToZ(this.position);
     }
     
     parent = null;

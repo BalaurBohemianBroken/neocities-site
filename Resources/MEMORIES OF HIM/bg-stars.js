@@ -1,7 +1,7 @@
 // TODO: this star code is god awful for a game, will try to condense it in the future
 
 class StarLayer {
-    static parallaxMultiplier = 0.1;  // How much layers move
+    static parallaxMultiplier = 0.01;  // How much layers move
     static lerpSpeed = 0.05;  // How fast layers move
     
     canvas = null;
@@ -66,6 +66,7 @@ class StarController {
         this.Render();
     }
     
+    // TODO PERF: This is probably very expensive. If I can, I should think about optimitizing it. If I can't, add a toggle for the effect.
     Render() {
         if (!this.loaded)
             return;
@@ -91,6 +92,7 @@ class StarController {
             
             let c = document.createElement("canvas");
             c.style.position = "absolute";
+            c.style.zIndex = money.renderController.positionGlobal;
             c.width = w;
             c.height = h;
             c.style.left = x + "px";
@@ -108,6 +110,8 @@ class StarController {
             
             this.starContainer.appendChild(c);
         }
+        // this.starContainer.appendChild(this.masterCanvas);
+
     }
 
     LoadStars() {
@@ -145,24 +149,18 @@ class StarController {
     }
     
     Init() {
-        AddCSS(`#stars {
-          position: relative;
-          z-index: 10000;
-        }
-        
-        #stars > canvas {
-          position: absolute;
-        }`);
         this.starContainer = document.createElement("div");
         this.starContainer.setAttribute("id", "stars");
+        this.starContainer.style.position = "absolute";
+        this.starContainer.style.top = "0";
         this.starContainer.style.pointerEvents = "none";
         
         this.masterCanvas = document.createElement("canvas");
+        // TODO: Change how bg-stars scales and positions on different resolutions.
         this.masterCanvas.width = 1920;
         this.masterCanvas.height = 1080;
-        // this.starContainer.appendChild(this.masterCanvas);
         
-        document.body.prepend(this.starContainer);
+        document.body.appendChild(this.starContainer);
         
         this.layers.push(new StarLayer(1920, 1080, 0.25));
         this.layers.push(new StarLayer(1920, 1080, 0.5));
