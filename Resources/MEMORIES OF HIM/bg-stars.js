@@ -19,7 +19,6 @@ class StarLayer {
         this.canvas.width = width;
         this.canvas.height = height;
         this.parallaxRate = parallax_rate;
-        document.getElementById("stars").appendChild(this.canvas);
     }
     
     MoveTowards(target) {
@@ -56,7 +55,9 @@ class StarController {
     moneyClip = null;
     
     constructor() {
-        MOH.update.add(this);
+        // MOH.update.add(this);
+        // document.addEventListener("mousemove", this.Update.bind(this));
+        setInterval(() => {this.Update()}, 1000/60);
         this.LoadStars();
     }
     
@@ -66,24 +67,46 @@ class StarController {
     }
     
     Render() {
-        return;
         if (!this.loaded)
             return;
         let ctx = this.masterCanvas.getContext("2d");
-        ctx.clearRect(0, 0, this.masterCanvas.width, this.masterCanvas.height);
-
-        // Add clipping
+        ctx.reset();
+        // Merge layers into master canvas.
+        for (const layer of this.layers) {
+            ctx.drawImage(layer.canvas, layer.position.x, layer.position.y);
+        }
+        this.starContainer.innerHTML = "";
+        
+        // Crop out the 90x90 regions that cover the money cards, and make these canvases.
         for (const money of Money.instances) {
             if (!money._enabled)
                 continue;
-            ctx.translate(money.left, money.top);
-            ctx.clip(this.moneyClip);
-            ctx.translate(-money.left, -money.top);
-        }
-
-        // Merge layers
-        for (const layer of this.layers) {
-            ctx.drawImage(layer.canvas, layer.position.x, layer.position.y);
+            
+            let img = money.cardArt_e.children[0];
+            let img_rect = img.getBoundingClientRect();
+            let x = img_rect.x;
+            let y = img_rect.y;
+            let w = img_rect.width;
+            let h = img_rect.height;
+            
+            let c = document.createElement("canvas");
+            c.style.position = "absolute";
+            c.width = w;
+            c.height = h;
+            c.style.left = x + "px";
+            c.style.top = y + "px";
+            
+            // Extract relevant area from master canvas.
+            let m_ctx = c.getContext("2d");
+            m_ctx.drawImage(this.masterCanvas,
+                x, y, w, h,
+                0, 0, w, h);
+            
+            // Mask the img within this much smaller canvas
+            m_ctx.globalCompositeOperation = "destination-in";
+            m_ctx.drawImage(img, 0, 0, w, h);
+            
+            this.starContainer.appendChild(c);
         }
     }
 
@@ -137,28 +160,29 @@ class StarController {
         this.masterCanvas = document.createElement("canvas");
         this.masterCanvas.width = 1920;
         this.masterCanvas.height = 1080;
-        this.starContainer.appendChild(this.masterCanvas);
+        // this.starContainer.appendChild(this.masterCanvas);
         
         document.body.prepend(this.starContainer);
         
         this.layers.push(new StarLayer(1920, 1080, 0.25));
         this.layers.push(new StarLayer(1920, 1080, 0.5));
         this.layers.push(new StarLayer(1920, 1080, 1));
+        
+        let m = 30;
+        this.layers[0].ScatterImages(this.stars["star"], m * 250, 0.1, 0.25);
+        this.layers[0].ScatterImages(this.stars["starRed"], m * 250, 0.1, 0.25);
 
-        this.layers[0].ScatterImages(this.stars["star"], 2 * 250, 0.1, 0.25);
-        this.layers[0].ScatterImages(this.stars["starRed"], 2 * 250, 0.1, 0.25);
+        this.layers[1].ScatterImages(this.stars["star"], m * 100, 0.25, 0.4);
+        this.layers[1].ScatterImages(this.stars["starRed"], m * 100, 0.25, 0.4);
+        this.layers[1].ScatterImages(this.stars["starPink"], m * 100, 0.2, 0.35);
+        this.layers[1].ScatterImages(this.stars["starPink"], m * 30, 0.35, 0.5);
 
-        this.layers[1].ScatterImages(this.stars["star"], 2 * 100, 0.25, 0.4);
-        this.layers[1].ScatterImages(this.stars["starRed"], 2 * 100, 0.25, 0.4);
-        this.layers[1].ScatterImages(this.stars["starPink"], 2 * 100, 0.2, 0.35);
-        this.layers[1].ScatterImages(this.stars["starPink"], 2 * 30, 0.35, 0.5);
-
-        this.layers[2].ScatterImages(this.stars["starPurple"], 2 * 80, 0.4, 0.6);
-        this.layers[2].ScatterImages(this.stars["starPurple"], 2 * 20, 0.6, 0.8);
-        this.layers[2].ScatterImages(this.stars["star"], 2 * 70, 0.3, 0.45);
-        this.layers[2].ScatterImages(this.stars["star"], 2 * 50, 0.45, 0.6);
-        this.layers[2].ScatterImages(this.stars["star"], 2 * 25, 0.5, 0.7);
-        this.layers[2].ScatterImages(this.stars["star"], 2 * 25, 0.7, 0.9);
+        this.layers[2].ScatterImages(this.stars["starPurple"], m * 80, 0.4, 0.6);
+        this.layers[2].ScatterImages(this.stars["starPurple"], m * 20, 0.6, 0.8);
+        this.layers[2].ScatterImages(this.stars["star"], m * 70, 0.3, 0.45);
+        this.layers[2].ScatterImages(this.stars["star"], m * 50, 0.45, 0.6);
+        this.layers[2].ScatterImages(this.stars["star"], m * 25, 0.5, 0.7);
+        this.layers[2].ScatterImages(this.stars["star"], m * 25, 0.7, 0.9);
         
         this.loaded = true;
     }

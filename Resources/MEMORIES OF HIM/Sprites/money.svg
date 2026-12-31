@@ -8,7 +8,7 @@
    version="1.1"
    id="svg1"
    xml:space="preserve"
-   sodipodi:docname="Unnamed document 1"
+   sodipodi:docname="money.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +33,7 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"><path
-       style="fill:#2d082b;fill-opacity:1;stroke:none;stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round"
+       style="fill:#1e061c;fill-opacity:1;stroke:none;stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round"
        d="m 31.741936,57.677419 33.551533,8.652432 12.38395,4.637891 4.129033,4.258064 5.870967,14.193549 -5.290322,8.258064 L 71.032258,109.35484 48.258065,97.806452 26.967742,76.83871 27.483871,70.064516 29.548387,58.967742 Z"
        id="path1"
        sodipodi:nodetypes="cccccccccccc" /></g></svg>

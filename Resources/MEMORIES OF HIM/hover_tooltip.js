@@ -25,7 +25,7 @@ function TooltipInit() {
 .Tooltip {
     display: none;
 }`);
-    document.addEventListener("mousemove", MoveTooltip)
+    document.addEventListener("mousemove", MoveTooltip);
     
     tooltip.e = document.createElement("div");
     tooltip.e.classList.add("TooltipContainer");

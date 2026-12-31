@@ -349,5 +349,3 @@ async function Start() {
 }
 
 Start();
-
-// document.addEventListener('DOMContentLoaded', function() {new MOH()});

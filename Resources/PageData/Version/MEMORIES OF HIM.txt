@@ -1,3 +1,4 @@
+114.20261231 fix broken money thingy
 113.20261231 add money and stupid broken star overlay
 112.20261230 tweak pause eye
 111.20261226 tiny work on MOH thought
