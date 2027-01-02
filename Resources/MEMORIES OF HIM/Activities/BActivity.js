@@ -225,7 +225,6 @@ class BActivity {
         // This is done in reverse because removing earlier cards can effect later slots.
         for (let i = this.cardSlots.length - 1; i >= 0; i--) {
             let slot = this.cardSlots[i];
-            console.log(slot.grabbedCard);
             if (slot.grabbedCard === null)
                 continue;
             store_on.StoreCard(slot.grabbedCard);
@@ -233,6 +232,7 @@ class BActivity {
     }
     
     StoreCard(card) {
+        card.OnUseCard();
         if (card.inCardSlot) {
             card.inCardSlot.ReleaseCard();
         }
@@ -256,6 +256,11 @@ class BActivity {
     }
     
     TransitionToActivity(next_activity, transfer_cards = true) {
+        // We're gonna be manipulating the slots, so we don't want them changing around.
+        for (const slot of this.cardSlots) {
+            slot.dontCallGrabbedCard = true;
+        }
+        
         next_activity.SetName(this.name);
         if (transfer_cards) {
             this.TransferSlotsToStored(next_activity);

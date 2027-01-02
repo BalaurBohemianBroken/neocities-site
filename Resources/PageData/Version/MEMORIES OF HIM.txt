@@ -1,3 +1,4 @@
+123.20270102 add OnUseCard + CardDisposition exhausting; add resolution for hedonic noise
 122.20270102 simplify how disposition cards are created
 121.20270102 add TransitionToActivity helper
 120.20270102 add disposition limiting for card slots

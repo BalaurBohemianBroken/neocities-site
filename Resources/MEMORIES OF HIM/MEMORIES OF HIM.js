@@ -156,7 +156,7 @@ class MOH {
     
     Testing() {
         new CardDisposition("DESPAIR", MOH.GetSpawnPosition(), [Passion, Insight, Passion, Insight]);
-        new CardDisposition("HOPE", MOH.GetSpawnPosition(), [Passion, Insight]);
+        new CardDisposition("HOPE", MOH.GetSpawnPosition(), [Passion]);
         new Fatigue(MOH.GetSpawnPosition());
         new CardFitch(MOH.GetSpawnPosition());
         new CardSoulRender(MOH.GetSpawnPosition());

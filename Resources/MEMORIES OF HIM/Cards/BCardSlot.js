@@ -19,6 +19,7 @@ class BCardSlot extends BMOH {
     // TODO: Ensure that if a disposition changes, it gets checked against its slot for validity. Or make it a rule dispositions can't change in slot.
     dispositionLimit = null;  // What dispositions are required to fulfil this slot.
     filters = new Set();  // (card) => bool. true for "allowed"
+    dontCallGrabbedCard = false;  // little hack to let me handle cleaning up these things without it causing side effects.
     onGrabbedCard = new Set();  // (slot, new_card, old_card) => null
     _grabbedCard = null;  // Set by the card.
     get grabbedCard() {
@@ -27,6 +28,8 @@ class BCardSlot extends BMOH {
     set grabbedCard(card) {
         let old = this._grabbedCard;
         this._grabbedCard = card;
+        if (this.dontCallGrabbedCard)
+            return;
         for (const event of this.onGrabbedCard) {
             event(this, card, old);
         }
@@ -83,6 +86,7 @@ class BCardSlot extends BMOH {
                 let gc = this.grabbedCard;
                 this.ReleaseCard();
                 gc.MoveToSpawn();
+                gc.OnUseCard();
             }
         }
         catch (e) {

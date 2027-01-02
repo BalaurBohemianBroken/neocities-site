@@ -76,6 +76,7 @@ class BCard extends BMOH {
     Destroy() {
         this.remove();
         BCard.cardRegistry.delete(this);
+        this.LeaveSlot();
         try {
             this.collider.Destroy();
         } catch (e) {
@@ -220,6 +221,10 @@ class BCard extends BMOH {
         p.style.textAlign = "center";
         p.innerText = text;
         this.cardArt_e.appendChild(p);
+    }
+
+    OnUseCard() {
+        
     }
 }
 customElements.define("b-card", BCard);

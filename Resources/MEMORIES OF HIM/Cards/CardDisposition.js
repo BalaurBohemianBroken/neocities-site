@@ -22,7 +22,16 @@ class CardDisposition extends BCard {
                 return d;
             }
         }
-        console.error("Tried to get Disposition from CardDisposition, but it is exhausted!", this);
+        return null;
+    }
+    
+    OnUseCard() {
+        super.OnUseCard();
+        
+        let d = this.NextDisposition();
+        d.exhausted = true;
+        if (this.NextDisposition() === null)
+            this.Destroy();
     }
 }
 customElements.define("b-card-disposition", CardDisposition);
