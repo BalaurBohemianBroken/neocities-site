@@ -101,11 +101,8 @@ class Sleep extends SleepBase {
     constructor() {
         super(...arguments);
         this.SetContent(Sleep.ProgressSleepText());
-        let s1 = this.AddCardSlot();
+        let s1 = this.AddCardSlot([Fatigue]);
         s1.AddName("fatigue");
-        s1.filters.add((card) => {
-            return card instanceof Fatigue;
-        });
         
         s1.onGrabbedCard.add(this.OnFatigueGrabbed.bind(this));
         this.fatigueChangedEvent = this.OnFatigueChange.bind(this);

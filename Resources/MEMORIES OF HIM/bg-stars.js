@@ -50,7 +50,6 @@ class StarController {
     
     imgAmount = 0;
     imgLoaded = 0;
-    moneyClip = null;
     
     constructor() {
         // MOH.update.add(this);
@@ -125,9 +124,6 @@ class StarController {
             "starYellow": "/Resources/MEMORIES OF HIM/Sprites/Stars/star-yellow.png",
         };
         this.imgAmount = Object.keys(this.stars).length;
-
-        GetSVGData(Money.moneyUrl, this.ClipLoaded.bind(this));
-        this.imgAmount += 1;
         
         for (const key of Object.keys(this.stars)) {
             let img = new Image();
@@ -135,11 +131,6 @@ class StarController {
             img.src = this.stars[key];
             this.stars[key] = img;
         }
-    }
-    
-    ClipLoaded(clip_data) {
-        this.moneyClip = new Path2D(clip_data);
-        this.Loaded();
     }
     
     Loaded() {

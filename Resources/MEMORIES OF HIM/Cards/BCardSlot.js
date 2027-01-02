@@ -16,6 +16,7 @@ class BCardSlot extends BMOH {
     nameElement = null;
     collider = null;
     
+    typeLimits = null;  // A default type of filter. When set, only these types are allowed
     filters = new Set();  // (card) => bool. true for "allowed"
     onGrabbedCard = new Set();  // (slot, card) => null
     _grabbedCard = null;  // Set by the card.
@@ -38,7 +39,7 @@ class BCardSlot extends BMOH {
     get lock() { return this._lock;}
     set lock(state) { this._lock = state; this._UpdateBorder(); }
 
-    constructor() {
+    constructor(type_limits = null) {
         super();
         this.style.display = "inline-block";
         this.style.position = "absolute";
@@ -50,6 +51,8 @@ class BCardSlot extends BMOH {
         this.style.borderRadius = "10px";
         this.style.border = `${BCardSlot._border_thickness}px solid ${BCardSlot._borderNormal}`;
         this.style.backgroundColor = "#1d0d36";
+        
+        this.typeLimits = type_limits;
         
         MOH.update.add(this);
     }
@@ -129,11 +132,26 @@ class BCardSlot extends BMOH {
     }
     
     CanEnterSlot(card) {
+        if (!this._CardMatchingType(card))
+            return false;
+        
         for (const filter of this.filters) {
             if (!filter(card))
                 return false;
         }
         return true;
+    }
+    
+    _CardMatchingType(card) {
+        if (this.typeLimits === null)  // No limits
+            return false;
+        
+        // Whitelist
+        for (const t of this.typeLimits) {
+            if (card instanceof t)
+                return true;
+        }
+        return false;
     }
     
     TryMagnet() {

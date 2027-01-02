@@ -292,7 +292,6 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Activities/Thoughts/Crash.js",
             "/Resources/MEMORIES OF HIM/Activities/Thoughts/Down.js",
             "/Resources/MEMORIES OF HIM/Activities/Thoughts/MANIA.js",
-            "/Resources/MEMORIES OF HIM/Activities/Thoughts/HedonicNoise.js",
 
             "/Resources/MEMORIES OF HIM/Activities/Thoughts/Impulse.js",
             "/Resources/MEMORIES OF HIM/Activities/Thoughts/Longing.js",
@@ -304,8 +303,11 @@ async function LoadScripts() {
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Clients.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Wish.js",
             "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Money.js",
+            
+            "/Resources/MEMORIES OF HIM/Cards/SpecialCards/Coal.js",
         ],
         [
+            "/Resources/MEMORIES OF HIM/Activities/Actions/HedonicNoise.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Sleep.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Work.js",
             "/Resources/MEMORIES OF HIM/Activities/Actions/Explore.js",

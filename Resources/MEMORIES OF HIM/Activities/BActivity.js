@@ -141,12 +141,12 @@ class BActivity {
     DebugUpdate() {}
     
     // Add a card slot to the description section of this activity.
-    AddCardSlot() {
+    AddCardSlot(type_filters = null) {
         if (!this.cardContainerVisible) {
             this.cardContainerVisible = true;
             this.cardContainer.style.display = "block";
         }
-        let s = new BCardSlot();
+        let s = new BCardSlot(type_filters);
         if (this.cardSlots.length % 2 === 0)
             s.style.left = "0";
         else
