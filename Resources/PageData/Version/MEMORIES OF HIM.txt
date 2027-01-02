@@ -1,3 +1,4 @@
+119.20270102 add "MainCardTemplate" for activities; clean up BCardSlot visibility logic
 118.20270102 add cleaner way to do card filtering on slots
 117.20261231 tweak fragment appearance, wip writings
 116.20261231 fix pausing breaking play_layer sizing

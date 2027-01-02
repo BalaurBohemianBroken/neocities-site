@@ -168,16 +168,17 @@ class MOH {
         new CardWish(MOH.GetSpawnPosition());
         new Money(MOH.GetSpawnPosition());
         new Money(MOH.GetSpawnPosition());
+        new Coal(MOH.GetSpawnPosition());
 
         this.actionActivityController.AddActivity(new Sleep());
         this.actionActivityController.AddActivity(new Work());
-        this.thoughtActivityController.AddActivity(new Work());
+        this.actionActivityController.AddActivity(new HedonicNoise());
+        
         let a = new BActivity();
         a.SetName("owo");
         a.SetContent(":3c");
         this.thoughtActivityController.AddActivity(a);
         this.thoughtActivityController.AddActivity(new MEMORIESOFHIM());
-        this.thoughtActivityController.AddActivity(new HedonicNoise());
         // this.thoughtActivityController.AddActivity(new Sleep(false));
 
         this.actionActivityController.SelectFirstAvailable();

@@ -120,6 +120,10 @@ class BActivity {
     
     // Code to run when time progresses on this activity.
     OnProgress() {
+        if (!this.usingMCT)
+            return;
+        if (this._currentTemplate.onprogress !== null)
+            this._currentTemplate.onprogress();
     }
 
     Destroy() {
@@ -146,19 +150,34 @@ class BActivity {
             this.cardContainerVisible = true;
             this.cardContainer.style.display = "block";
         }
-        let s = new BCardSlot(type_filters);
-        if (this.cardSlots.length % 2 === 0)
-            s.style.left = "0";
-        else
-            s.style.right = "0";
-        if (Math.floor(this.cardSlots.length / 2) === 0)
-            s.style.top = "0";
-        else
-            s.style.bottom = "0";
         
-        this.cardContainer.appendChild(s);
-        this.cardSlots.push(s);
+        let s = new BCardSlot(type_filters);
+        this.DisplayCardSlot(s);
+        
         return s;
+    }
+    
+    DisplayCardSlot(card_slot) {
+        if (!this.cardContainerVisible) {
+            this.cardContainerVisible = true;
+            this.cardContainer.style.display = "block";
+        }
+
+        if (this.cardSlots.length % 2 === 0)
+            card_slot.style.left = "0";
+        else
+            card_slot.style.right = "0";
+        if (Math.floor(this.cardSlots.length / 2) === 0)
+            card_slot.style.top = "0";
+        else
+            card_slot.style.bottom = "0";
+
+        this.cardContainer.appendChild(card_slot);
+        this.cardSlots.push(card_slot);
+        card_slot.SetEnabled(true); 
+        if (!this.selected)
+            card_slot.ClaimHidden(this);
+        return card_slot;
     }
     
     // A collection of options to click on and select one.
@@ -177,7 +196,11 @@ class BActivity {
             this.displayElement.style.visibility = "hidden";
         
         for (const slot of this.cardSlots) {
-            slot.SetVisible(this.selected);
+            if (selected)
+                slot.ReleaseClaimHidden(this);
+            else
+                slot.ClaimHidden(this);
+            
             if (slot.grabbedCard === null)
                 continue;
             
@@ -235,5 +258,92 @@ class BActivity {
         else if (alignment === "right")
             return `radial-gradient(ellipse at 30%, rgba(119, 42, 155, ${opacity}) 0%, rgba(119, 42, 155, 0) 100%)`;
         throw new Error(`Unknown alignment: ${alignment}`);
+    }
+    
+    // stuff used for MainCardTemplate
+    usingMCT = false;
+    slotMain = null;  // Used for a standardized setup, where the main slot decides the action and others fund it.
+    _transitionDefault = null;
+    _currentTemplate = null;
+    _transitions = [];
+    _transitionInitTypes = [];
+    
+    SetupMainCardTemplate(transition_default, activity_transition_templates) {
+        this.usingMCT = true;
+        this._transitionDefault = transition_default;
+        
+        this._transitions = activity_transition_templates;
+        for (const transition of this._transitions) {
+            this._transitionInitTypes.push(transition.initType);
+        }
+        
+        this.slotMain = this.AddCardSlot(this._transitionInitTypes);
+        this.slotMain.onGrabbedCard.add(this._OnCardGrabbedMCT.bind(this));
+        
+        this._ApplyMCTTemplate(transition_default);
+    }
+    
+    _ApplyMCTTemplate(template) {
+        // Remove all but main card slot, and empty slots.
+        for (let i = this.cardSlots.length - 1; i > 0; i--) {
+            let slot = this.cardSlots[i];
+            slot.SetEnabled(false);
+            slot.TryEjectCard(true);
+            this.cardContainer.removeChild(slot);
+        }
+        this.cardSlots.splice(1);
+        
+        // Add slots if necessary.
+        if (template.slots !== undefined) {
+            for (const slot of template.slots) {
+                this.DisplayCardSlot(slot);
+            }
+        }
+        
+        this.SetContent(template.content);
+        this._currentTemplate = template;
+    }
+    
+    _OnCardGrabbedMCT(slot, card) {
+        // MCT only cares about changes to the main slot. Others are to fund.
+        if (slot !== this.cardSlots[0])
+            return;
+        
+        if (card === null) {
+            this._ApplyMCTTemplate(this._transitionDefault);
+            return;
+        }
+        
+        for (let i = 0; i < this._transitionInitTypes.length; i++) {
+            let type = this._transitionInitTypes[i];
+            let transition = this._transitions[i];
+            if (card instanceof type) {
+                this._ApplyMCTTemplate(transition);
+                return;
+            }
+        }
+        console.trace("Could not find transition type matching card type!", card);
+    }
+}
+
+class ActivityTransitionTemplateDefault {
+    content = null;  // Displayed in content box.
+    onprogress = null;  // Callback to run during OnProgress.
+
+    constructor(content, onprogress = null) {
+        this.content = content;
+        this.onprogress = onprogress;
+    }
+}
+
+// This is used for a template setup, in which slotMain decides what action is done, and creates transition states.
+class ActivityTransitionTemplate extends ActivityTransitionTemplateDefault {
+    initType = null;  // A type that triggers this template to be used.
+    slots = [];  // Card slots to add when this state is used.
+    
+    constructor(init_type, content, slots, onprogress = null) {
+        super(content, onprogress)
+        this.initType = init_type;
+        this.slots = slots;
     }
 }

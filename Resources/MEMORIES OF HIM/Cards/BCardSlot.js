@@ -14,19 +14,19 @@ class BCardSlot extends BMOH {
 
     slotName = null;
     nameElement = null;
-    collider = null;
     
     typeLimits = null;  // A default type of filter. When set, only these types are allowed
     filters = new Set();  // (card) => bool. true for "allowed"
-    onGrabbedCard = new Set();  // (slot, card) => null
+    onGrabbedCard = new Set();  // (slot, new_card, old_card) => null
     _grabbedCard = null;  // Set by the card.
     get grabbedCard() {
         return this._grabbedCard;
     }
     set grabbedCard(card) {
+        let old = this._grabbedCard;
         this._grabbedCard = card;
         for (const event of this.onGrabbedCard) {
-            event(this, card);
+            event(this, card, old);
         }
     }
     
@@ -53,21 +53,10 @@ class BCardSlot extends BMOH {
         this.style.backgroundColor = "#1d0d36";
         
         this.typeLimits = type_limits;
+        this.GenericCollider("CardSlot");
+        this.SetEnabled(false);
         
         MOH.update.add(this);
-    }
-    
-    SetVisible(state) {
-        if (state) {
-            if (this.collider === null)
-                this.GenericCollider("CardSlot");
-        }
-        else {
-            if (this.collider !== null) {
-                this.collider.Destroy();
-                this.collider = null;
-            }
-        }
     }
     
     OnProgress() {
@@ -100,11 +89,12 @@ class BCardSlot extends BMOH {
     
     // Check if it is allowed; if so, kick the card to spawn.
     // Returns whether this slot is now empty.
-    TryEjectCard() {
+    // Force makes it work even on a locked slot.
+    TryEjectCard(force = false) {
         if (this.grabbedCard == null) {
             return true;
         }
-        if (this.lock) {
+        if (!force && this.lock) {
             return false;
         }
         let ejected = this.grabbedCard; 
@@ -132,6 +122,9 @@ class BCardSlot extends BMOH {
     }
     
     CanEnterSlot(card) {
+        if (!this._enabled)
+            return false;
+        
         if (!this._CardMatchingType(card))
             return false;
         

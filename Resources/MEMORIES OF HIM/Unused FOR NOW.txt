@@ -181,6 +181,18 @@ You search your mind for the vagabond in the East, where locks are plentiful. In
 You consider calling to your pet to open the door. It was a, cute, thought. And nothing more. 
 
 
+Heart-to-heart with a friend. Moves to a text-adventure style, full screen.
+"I feel..."
+Weak
+Scared
+Tired
+Hurt
+Alone
+Could you have realized they feel it, too? They share a memory with you, of someone they keep accidentally calling a friend.
+You're shown someone you've never seen in your years of friendship. Someone with a capacity for flattering romance. Someone weak, who still cries when they remember certain days. A person decorated in scars, full of guilt, and doubt, and hope, and strength. Someone, much like you. They almost didn't make it. You never knew.
+Things don't feel as lonely as they did before.
+
+
 GOALS:
 Finding another of your species
 Gaining greater control over your power. This could have a medical, emotional, or paranormal solution.
