@@ -14,5 +14,14 @@ class CardDisposition extends BCard {
             this.disposition.push(d);
         }
     }
+    
+    NextDisposition() {
+        for (const d of this.disposition) {
+            if (!d.exhausted) {
+                return d;
+            }
+        }
+        console.error("Tried to get Disposition from CardDisposition, but it is exhausted!", this);
+    }
 }
 customElements.define("b-card-disposition", CardDisposition);

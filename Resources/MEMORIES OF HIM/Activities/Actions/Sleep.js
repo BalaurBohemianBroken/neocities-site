@@ -175,9 +175,7 @@ class Sleep extends SleepBase {
             transfer_to = new SleepExhausted();
         else
             transfer_to = new SleepWithoutDream();
-        this.TransferSlotsToStored(transfer_to);
-        this.activityController.AddActivity(transfer_to);
-        this.Destroy();
+        this.TransitionToActivity(transfer_to);
     }
 }
 

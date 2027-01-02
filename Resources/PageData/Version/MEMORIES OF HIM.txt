@@ -1,3 +1,4 @@
+121.20270102 add TransitionToActivity helper
 120.20270102 add disposition limiting for card slots
 119.20270102 add "MainCardTemplate" for activities; clean up BCardSlot visibility logic
 118.20270102 add cleaner way to do card filtering on slots

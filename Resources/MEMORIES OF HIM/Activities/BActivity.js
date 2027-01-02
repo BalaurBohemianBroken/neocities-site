@@ -222,7 +222,10 @@ class BActivity {
     }
     
     TransferSlotsToStored(store_on) {
-        for (const slot of this.cardSlots) {
+        // This is done in reverse because removing earlier cards can effect later slots.
+        for (let i = this.cardSlots.length - 1; i >= 0; i--) {
+            let slot = this.cardSlots[i];
+            console.log(slot.grabbedCard);
             if (slot.grabbedCard === null)
                 continue;
             store_on.StoreCard(slot.grabbedCard);
@@ -250,6 +253,20 @@ class BActivity {
         if (this.selected) {
             this.listElement.style.background = BActivity.GetGradient(this._alignment, 1);
         }
+    }
+    
+    TransitionToActivity(next_activity, transfer_cards = true) {
+        next_activity.SetName(this.name);
+        if (transfer_cards) {
+            this.TransferSlotsToStored(next_activity);
+            next_activity.storedCards = next_activity.storedCards.concat(this.storedCards);
+            this.storedCards = [];
+        }
+        this.activityController.AddActivity(next_activity);
+        if (this.selected) {
+            this.activityController.SelectActivity(next_activity);
+        }
+        this.Destroy();
     }
     
     static GetGradient(alignment, opacity = 1) {
