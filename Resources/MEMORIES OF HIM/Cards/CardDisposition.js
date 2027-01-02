@@ -10,8 +10,9 @@ class CardDisposition extends BCard {
 
     AddDispositions(disposition = []) {
         for (const d of disposition) {
-            this.cardArt_e.appendChild(d);
-            this.disposition.push(d);
+            let di = new d();
+            this.cardArt_e.appendChild(di);
+            this.disposition.push(di);
         }
     }
     

@@ -29,6 +29,6 @@ class MEMORIESOFHIM extends BActivity {
         //     Lost breath. Laughter.
         //     Irrevocably marked.`
         // );
-        new CardDisposition("love lost", MOH.GetSpawnPosition(), [new Passion(), new Passion(), new Passion()]);
+        new CardDisposition("love lost", MOH.GetSpawnPosition(), [Passion, Passion, Passion]);
     }
 }

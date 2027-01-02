@@ -209,7 +209,7 @@ class SleepExhausted extends SleepBase {
     constructor() {
         super(...arguments);
         this.SetContent(this.content);
-        let c = new CardDisposition("fleeting dream", new Vector2(0, 0), [new Dread()])
+        let c = new CardDisposition("fleeting dream", new Vector2(0, 0), [Dread])
         this.StoreCard(c);
         this.FallAsleep();
     }

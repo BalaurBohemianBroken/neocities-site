@@ -155,13 +155,8 @@ class MOH {
     }
     
     Testing() {
-        let d = new Passion();
-        let d2 = new Insight();
-        d.exhausted = true;
-        d2.exhausted = true;
-        
-        new CardDisposition("DESPAIR", MOH.GetSpawnPosition(), [d, new Insight(), new Passion(), new Insight()]);
-        new CardDisposition("HOPE", MOH.GetSpawnPosition(), [new Passion(), d2]);
+        new CardDisposition("DESPAIR", MOH.GetSpawnPosition(), [Passion, Insight, Passion, Insight]);
+        new CardDisposition("HOPE", MOH.GetSpawnPosition(), [Passion, Insight]);
         new Fatigue(MOH.GetSpawnPosition());
         new CardFitch(MOH.GetSpawnPosition());
         new CardSoulRender(MOH.GetSpawnPosition());
