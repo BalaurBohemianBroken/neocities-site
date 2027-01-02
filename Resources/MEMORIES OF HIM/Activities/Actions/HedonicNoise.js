@@ -14,7 +14,14 @@ You want euphoria. Treats, nectar, climax.`,
                     `Coal is a proud slut, and has shown interest. Do you want that?`,
                     [new BCardSlot([CardDisposition], [Passion])],
                     this.StateCoal.bind(this)
-                    )
+                ),
+                
+                new ActivityTransitionTemplate(
+                    Money,
+                    `A little indulgence would help... A lot might cure.`,
+                    [new BCardSlot([Money]), new BCardSlot([Money])],
+                    this.StateMoney.bind(this)
+                ),
             ]
         );
         
@@ -28,7 +35,36 @@ You want euphoria. Treats, nectar, climax.`,
         if (this.cardSlots[1].grabbedCard !== null)
             this.TransitionToActivity(new CoalPassion1());
     }
+    
+    StateMoney() {
+        this.TransitionToActivity(new MoneySmall1());
+    }
 }
+
+class MoneySmall1 extends Action {
+    constructor() {
+        super(...arguments);
+        this.SetContent(`You leave on your hero's journey, off to acquire a little treat.`);
+    }
+
+    OnProgress() {
+        this.TransitionToActivity(new MoneySmall2());
+    }
+}
+
+class MoneySmall2 extends Action {
+    constructor() {
+        super(...arguments);
+        this.SetContent(`It was, pleasant. Not as much as usual. You still need more.`);
+        this.ProduceDispositionCard("a little treat", [Passion]);
+    }
+
+    OnProgress() {
+        this.TransitionToActivity(new HedonicNoise());
+    }
+}
+
+// TODO: MoneyLarge.
 
 class CoalPassion1 extends Action {
     constructor() {

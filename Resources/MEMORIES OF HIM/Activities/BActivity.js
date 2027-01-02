@@ -248,6 +248,12 @@ class BActivity {
         this.storedCards = [];
     }
     
+    ProduceDispositionCard(name, dispositions) {
+        // TODO: Spawn the card at the list element. 
+        let c = new CardDisposition(name, new Vector2(0, 0), dispositions);
+        c.MoveToSpawn();
+    }
+    
     UpdateBackground() {
         this.listElement.style.background = "";
         if (this.selected) {
