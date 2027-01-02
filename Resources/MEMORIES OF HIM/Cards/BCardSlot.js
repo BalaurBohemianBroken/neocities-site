@@ -16,6 +16,8 @@ class BCardSlot extends BMOH {
     nameElement = null;
     
     typeLimits = null;  // A default type of filter. When set, only these types are allowed
+    // TODO: Ensure that if a disposition changes, it gets checked against its slot for validity. Or make it a rule dispositions can't change in slot.
+    dispositionLimit = null;  // What dispositions are required to fulfil this slot.
     filters = new Set();  // (card) => bool. true for "allowed"
     onGrabbedCard = new Set();  // (slot, new_card, old_card) => null
     _grabbedCard = null;  // Set by the card.
@@ -39,7 +41,7 @@ class BCardSlot extends BMOH {
     get lock() { return this._lock;}
     set lock(state) { this._lock = state; this._UpdateBorder(); }
 
-    constructor(type_limits = null) {
+    constructor(type_limits = null, disposition_limits = null) {
         super();
         this.style.display = "inline-block";
         this.style.position = "absolute";
@@ -53,6 +55,7 @@ class BCardSlot extends BMOH {
         this.style.backgroundColor = "#1d0d36";
         
         this.typeLimits = type_limits;
+        this.dispositionLimit = disposition_limits;
         this.GenericCollider("CardSlot");
         this.SetEnabled(false);
         
@@ -138,6 +141,18 @@ class BCardSlot extends BMOH {
     _CardMatchingType(card) {
         if (this.typeLimits === null)  // No limits
             return false;
+        
+        if (card instanceof CardDisposition && this.dispositionLimit !== null) {
+            let matched = false;
+            for (const d of this.dispositionLimit) {
+                if (card.NextDisposition() instanceof d) {
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched)
+                return false;
+        }
         
         // Whitelist
         for (const t of this.typeLimits) {
